@@ -27,4 +27,19 @@ const Op = PCP.operacao(M, "2026-11-06"); Op.postos.forEach(p => console.log(p.p
 const Z = PCP.zonas(M, "2026-11-06"); console.log("Zonas:", Z.map(z => `${z.id}:${z.av == null ? "–" : (100*z.av).toFixed(0)+"%"}`).join(" "));
 const Al = PCP.alertas(M, "2026-11-13"); console.log("Alertas 13/11:", Al.length, Al.reduce((m, a) => (m[a.area] = (m[a.area] || 0) + 1, m), {}));
 const cs = PCP.curvaS(M, "2026-11-06"); ok("curva S monotônica e termina em 100% do BAC", cs.vp[cs.vp.length - 1] > 0.99 * E13.bac, `último VP=${cs.vp[cs.vp.length-1].toFixed(0)}`);
+
+// ---------- conferência com o caderno manuscrito (enunciado, seção 5) ----------
+const S = PCP.subrede(M);
+ok("M1 · caminho crítico A23→A26→A35→A36", S.criticas.join(">") === "A23>A26>A35>A36", S.criticas.join(">"));
+ok("M1 · duração da sub-rede 117 du", S.fim === 117, `fim=${S.fim}`);
+ok("M1 · A30 quase crítica (folga 5)", (S.lista.find(a => a.id === "A30") || {}).folga === 5);
+const O = PCP.oeeTurno(M, "PT03", "2026-09-29", 1);
+ok("M3 · OEE PT03 29/09 turno 1 = 30,8%", O && near(O.oee, 0.3084, 0.0005), O ? `A=${O.A.toFixed(4)} E=${O.E.toFixed(4)} Q=${O.Q.toFixed(4)} OEE=${O.oee.toFixed(4)}` : "turno não achado");
+const F16 = PCP.porFase(PCP.evm(M, "2026-10-16")), M4 = { "Projetos e licenças": [554, 98.9, 98.3, 559], "Canteiro e infraestrutura": [949, 100, 100, 1128], "Estrutura e edificação": [8035, 39.0, 6.8, 563],
+  "Instalações prediais e utilidades": [2006, 0, 0, 0], "Equipamentos de processo": [27221, 19.0, 8.5, 2723], "Sistemas e pessoas": [1920, 72.6, 65.0, 1271], "Comissionamento e partida": [541, 0, 0, 0] };
+F16.forEach(f => { const r = M4[f.fase]; ok("M4 · 16/10 · " + f.fase, r && near(f.bac / 1e3, r[0], 0.5) && near(100 * f.plan, r[1], 0.05) && near(100 * f.av, r[2], 0.05) && near(f.cr / 1e3, r[3], 0.5),
+  `orç ${(f.bac/1e3).toFixed(0)} prev ${(100*f.plan).toFixed(1)}% fís ${(100*f.av).toFixed(1)}% CR ${(f.cr/1e3).toFixed(0)}`); });
+// controles de 13/11: só fecham depois de lançar B1 a B10 pelas telas. Rode com SEMANA=1 quando os CSV exportados do banco estiverem em dados/.
+const C13 = PCP.conferir(M, "2026-11-13", { "2026-11-13": { hh: 42194.4, custo: 10055668.57 } }) || [];
+C13.forEach(r => console.log(process.env.SEMANA ? (r.ok ? "OK   " : (falhas++, "FALHA")) : "PEND ", "controle 13/11 · " + r.k, `sistema=${r.sistema} esperado=${r.esperado}`));
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo."); process.exit(falhas ? 1 : 0);

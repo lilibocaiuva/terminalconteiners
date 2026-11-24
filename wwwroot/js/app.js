@@ -69,6 +69,17 @@
     $("#tConf").innerHTML = c ? tab(["Item", "Sistema", "Esperado", "Situação"], c.map(r => [nm[r.k], br(r.sistema, r.k === "custo" || r.k === "hh" ? 2 : 0), br(r.esperado, r.k === "custo" || r.k === "hh" ? 2 : 0), r.ok ? chip("confere", "green") : chip("difere", "red")]))
       + (D === "2026-11-13" ? '<p class="section-sub" style="padding-top:8px">Em 13/11 só fecha depois de lançar os boletins B1 a B10 da semana de campo (tela Lançamentos).</p>' : "")
       : '<p class="section-sub">Há números de controle do dossiê para 06/11/2026 e 13/11/2026. Escolha uma dessas datas.</p>';
+    desenharCaderno();
+  }
+  function desenharCaderno() { // enunciado, seção 5: M1, M3 e M4 têm de bater com o caderno
+    const S = P.subrede(M), O = P.oeeTurno(M, "PT03", "2026-09-29", 1), E16 = P.evm(M, "2026-10-16"), F = P.porFase(E16);
+    const pct = v => (100 * v).toFixed(1).replace(".", ",") + "%", mil = v => br(v / 1000, 0);
+    $("#tCad").innerHTML =
+      `<p class="section-sub"><b>M1 · Sub-rede de 11 atividades</b> (tudo o que vem antes liberado no dia 0; tabelas 03, 04 e 07). Caminho crítico: <b>${S.criticas.join(" → ")}</b>, duração <b>${S.fim} du</b>. Quase críticas (folga ≤ 5 du): ${S.quaseCriticas.join(", ") || "nenhuma"}.</p>` +
+      tab(["Ativ.", "Duração (du)", "Início cedo", "Término cedo", "Início tarde", "Término tarde", "Folga total", "Predecessoras"], S.lista.map(a => [a.id, a.dur, a.es, a.ef, a.ls, a.lf, a.folga === 0 ? chip("0 · crítica", "red") : a.folga, esc(a.preds || "—")])) +
+      (O ? `<p class="section-sub" style="padding-top:12px"><b>M3 · OEE do ${O.posto} em 29/09/2026, turno 1</b> (tabela 27). Tempo operando = ${O.prog} − ${O.pl} − ${O.np} − ${O.su} = ${O.oper} min · disponibilidade ${pct(O.A)} · eficiência ${pct(O.E)} · qualidade ${pct(O.Q)} · <b>OEE ${pct(O.oee)}</b>. Maior perda: ${O.maiorPerda}.</p>` : '<p class="section-sub">M3: turno não encontrado na tabela 27.</p>') +
+      `<p class="section-sub" style="padding-top:12px"><b>M4 · Valor agregado por fase em 16/10/2026</b> (R$ mil; tabelas 12, 16 e 20)</p>` +
+      tab(["Fase", "Orçamento", "% previsto", "% físico", "VP", "VA", "CR", "IDP", "IDC"], F.map(f => [esc(f.fase), mil(f.bac), pct(f.plan), pct(f.av), mil(f.vp), mil(f.va), mil(f.cr), f.vp ? (f.va / f.vp).toFixed(2) : "—", f.cr ? (f.va / f.cr).toFixed(2) : "—"]).concat([["<b>Total</b>", mil(E16.bac), pct(E16.avancoPlan), pct(E16.avancoReal), mil(E16.vp), mil(E16.va), mil(E16.cr), E16.idp.toFixed(2), E16.idc.toFixed(2)]]));
   }
   function graficoPPC(id) {
     const Q = R.PPC, lab = Q.semanas.map(w => w.semana.slice(5));
