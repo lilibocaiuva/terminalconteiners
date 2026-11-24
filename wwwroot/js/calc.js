@@ -347,6 +347,14 @@
   }
 
 
+  /* R10: indicadores agregados por tipo de equipamento (soma das horas das unidades do tipo; Anexo D). */
+  function equipamentosPorTipo(M, D) {
+    const t = {}; equipamentos(M, D).forEach(e => { const o = (t[e.tipo] ||= { tipo: e.tipo, descricao: e.descricao, unidades: 0, dias: 0, disp: 0, op: 0, corr: 0, prev: 0, oc: 0, falhas: 0, custoOcioso: 0 });
+      o.unidades++; o.dias += e.dias; o.disp += e.disp; o.op += e.op; o.corr += e.corr; o.prev += e.prev; o.oc += e.oc; o.falhas += e.falhas; o.custoOcioso += e.custoOcioso || 0; });
+    return Object.values(t).map(o => ({ ...o, disponibilidade: 1 - (o.corr + o.prev) / o.disp, utilizacao: o.op / o.disp, ociosidade: o.oc / o.disp,
+      mtbf: o.falhas ? o.op / o.falhas : Infinity, mttr: o.falhas ? o.corr / o.falhas : 0 })).sort((a, b) => a.disponibilidade - b.disponibilidade);
+  }
+
   /* ---------- conferência com o caderno manuscrito (enunciado, seção 5) ----------
    * M1: rede só com as atividades da folha e só com as ligações entre elas; tudo o que vem antes já liberado no dia 0.
    *     Início cedo = 0 sem predecessora na sub-rede; TI: início >= término da predecessora + defasagem; II: início >= início da predecessora + defasagem.
@@ -377,6 +385,6 @@
       maiorPerda: [["disponibilidade", A], ["eficiência", E], ["qualidade", Q]].sort((a, b) => a[1] - b[1])[0][0] };
   }
 
-  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES };
+  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES, equipamentosPorTipo };
   if (typeof module !== "undefined" && module.exports) module.exports = root.PCP;
 })(typeof window !== "undefined" ? window : globalThis);
