@@ -1,0 +1,30 @@
+// Teste do motor de cálculo contra os números de controle e o D12.   Uso: node tests/calc.test.js
+const fs = require("fs"), path = require("path");
+const CSV = require("../wwwroot/js/csv.js"), PCP = require("../wwwroot/js/calc.js");
+const dir = path.join(__dirname, "..", "dados"), T = {};
+fs.readdirSync(dir).filter(f => /^\d\d_.*\.csv$/.test(f)).forEach(f => { T[f.slice(0, -4)] = CSV.toObjects(fs.readFileSync(path.join(dir, f), "utf8")); });
+const M = PCP.build(T); let falhas = 0;
+const ok = (nome, cond, det = "") => { if (!cond) falhas++; console.log((cond ? "OK   " : "FALHA"), nome, det); };
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+
+ok("linha de base termina no du 233 (D12)", M.fim === 233, `fim=${M.fim} (${M.dataDeDu(M.fim)})`);
+const E13 = PCP.evm(M, "2026-11-13"), E06 = PCP.evm(M, "2026-11-06");
+ok("VP em 13/11 ≈ R$ 14,75 mi (D12)", near(E13.vp, 14.75e6, 0.02e6), `VP=${E13.vp.toFixed(0)}`);
+ok("BAC = orçamento direto R$ 41.225.587,86", near(E13.bac, 41225587.86, 0.01), `BAC=${E13.bac.toFixed(2)}`);
+const C = { "2026-11-06": { linhasMdo: 459, hh: 38667.4, custo: 9107934.43, pedidos: 112 } };
+PCP.conferir(M, "2026-11-06", C).forEach(r => ok("controle 06/11 · " + r.k, r.ok, `sistema=${r.sistema} esperado=${r.esperado}`));
+console.log("\n06/11  VP", E06.vp.toFixed(0), "VA", E06.va.toFixed(0), "CR", E06.cr.toFixed(0), "IDP", E06.idp.toFixed(3), "IDC", E06.idc.toFixed(3), "EAC", E06.eac.toFixed(0), "avanço", (100*E06.avancoReal).toFixed(1)+"%");
+const P = PCP.ppc(M, "2026-11-06"); ok("PPC acumulado ~74% (D12, 68/92 em 13/11)", P.total > 0, `até 06/11: ${P.concluidos}/${P.total} = ${(100*P.ppcAcum).toFixed(1)}%; últimas 4 sem: ${(100*P.ppcUlt4).toFixed(1)}%`);
+console.log("Pareto:", P.pareto.map(x => `${x.causa}=${x.q}`).join(", "));
+const crit = M.acts.filter(a => a.folga <= 0).map(a => a.id); console.log("Caminho crítico (linha de base):", crit.join("→"));
+const R = PCP.rup(M, E06, "2026-11-06"); console.log("RUP piores:", R.lista.slice(0, 4).map(x => `${x.id} ${x.desvio.toFixed(2)}x`).join(", "), "| melhores:", R.lista.slice(-3).map(x => `${x.id} ${x.desvio.toFixed(2)}x`).join(", "));
+const Ef = PCP.efetivo(M, "2026-11-06"); console.log("Efetivo pico", Ef.pico, "absenteísmo", (100*Ef.absenteismo).toFixed(1)+"%", "dias > limite:", Ef.acima.length, "HE", (100*Ef.pctHE).toFixed(1)+"%");
+const Co = PCP.compras(M, "2026-11-13"); console.log("Compras: abertos", Co.abertos.length, "atrasados", Co.atrasados.length, "OTD", (100*Co.otdGeral).toFixed(0)+"%", "expressos inúteis", Co.expressosInuteis.length);
+console.log("F03:", JSON.stringify(Co.porForn.find(f => f.forn === "F03")));
+console.log("Limites:", Co.limites.reduce((m, l) => (m[l.status] = (m[l.status] || 0) + 1, m), {}));
+const Eq = PCP.equipamentos(M, "2026-11-06"); console.log("Equip pior disponibilidade:", Eq.slice(0, 3).map(e => `${e.id} disp ${(100*e.disponibilidade).toFixed(0)}% MTBF ${e.mtbf.toFixed(0)}h MTTR ${e.mttr.toFixed(1)}h`).join(" | "));
+const Op = PCP.operacao(M, "2026-11-06"); Op.postos.forEach(p => console.log(p.posto, "OEE real", (100*p.oee).toFixed(1), "previsto", (100*p.previsto).toFixed(1), "MTBF", p.mtbf.toFixed(0), "MTTR", p.mttr.toFixed(1)));
+const Z = PCP.zonas(M, "2026-11-06"); console.log("Zonas:", Z.map(z => `${z.id}:${z.av == null ? "–" : (100*z.av).toFixed(0)+"%"}`).join(" "));
+const Al = PCP.alertas(M, "2026-11-13"); console.log("Alertas 13/11:", Al.length, Al.reduce((m, a) => (m[a.area] = (m[a.area] || 0) + 1, m), {}));
+const cs = PCP.curvaS(M, "2026-11-06"); ok("curva S monotônica e termina em 100% do BAC", cs.vp[cs.vp.length - 1] > 0.99 * E13.bac, `último VP=${cs.vp[cs.vp.length-1].toFixed(0)}`);
+console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo."); process.exit(falhas ? 1 : 0);

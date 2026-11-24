@@ -1,0 +1,17 @@
+id_zona,nome_zona,tipo_zona,id_zona_pai,x_m,y_m,largura_x_m,comprimento_y_m,altura_m
+TERRENO,Terreno do empreendimento,TERRENO,,0.0,0.0,190.9,472.0,0.0
+GALPAO,Edificação principal (envoltória),EDIFICACAO,TERRENO,40.0,103.0,105.9,66.1,10.0
+PATIO,Pátio de manobras e acessos,PATIO,TERRENO,40.0,10.0,105.9,85.0,0.2
+DOCAS,Plataforma de docas,PATIO,TERRENO,40.0,95.0,105.9,8.0,1.2
+APOIO,"Áreas de apoio (escritório, vestiários, refeitório)",APOIO,TERRENO,155.9,103.0,22.0,40.0,7.0
+UTIL,Central de utilidades e subestação,UTILIDADES,TERRENO,155.9,151.0,22.0,26.0,6.0
+CANTEIRO,Canteiro de obras (provisório),CANTEIRO,TERRENO,5.0,103.0,30.0,40.0,3.0
+DES,Desova (CFS),PROCESSO,GALPAO,40.0,103.0,53.0,33.0,8.0
+OVA,Ova e consolidação (CFS),PROCESSO,GALPAO,93.0,103.0,53.0,33.0,8.0
+ADU,Área de inspeção aduaneira,PROCESSO,GALPAO,40.0,136.1,39.7,33.0,8.0
+ACS,Armazenagem de carga solta,PROCESSO,GALPAO,79.7,136.1,66.2,33.0,8.0
+GAT,Gates de entrada e saída,PROCESSO,TERRENO,10.0,181.1,10.3,280.9,0.3
+PCH,Quadras de contêineres cheios,PROCESSO,TERRENO,20.3,181.1,75.2,280.9,0.3
+PVZ,Quadras de contêineres vazios,PROCESSO,TERRENO,95.5,181.1,44.4,280.9,0.3
+REF,Quadra reefer,PROCESSO,TERRENO,139.9,181.1,20.5,280.9,0.3
+OFI,Oficina e abastecimento,PROCESSO,TERRENO,160.4,181.1,20.5,280.9,7.0

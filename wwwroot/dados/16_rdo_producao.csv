@@ -1,0 +1,209 @@
+data,id_atividade,quantidade_executada,ocorrencia,horas_perdidas_chuva,horas_perdidas_equipamento,horas_paradas_material,hh_retrabalho,observacao
+2026-04-30,A01,19.05,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-04-30,A03,8.7,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-04-30,A04,6.25,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-08,A01,23.81,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-08,A02,22.22,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-08,A03,10.87,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-08,A04,31.25,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-12,A06,27.577,,0.0,0.0,0,0.0,
+2026-05-13,A06,21.784,CHUVA,20.8,0.0,0,0.0,
+2026-05-14,A06,29.014,,0.0,0.0,0,0.0,
+2026-05-15,A01,23.81,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-15,A02,27.78,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-15,A03,10.86,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-15,A04,31.25,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-15,A06,26.458,,0.0,0.0,0,0.0,
+2026-05-18,A06,24.96,,0.0,0.0,0,0.0,
+2026-05-19,A06,21.279,,0.0,0.0,0,0.0,
+2026-05-20,A06,30.564,,0.0,0.0,0,0.0,
+2026-05-21,A06,26.522,,0.0,0.0,0,0.0,
+2026-05-22,A01,23.81,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-22,A02,27.78,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-22,A03,10.87,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-22,A04,31.25,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-22,A06,30.874,,0.0,0.0,0,0.0,
+2026-05-25,A06,25.792,,0.0,0.0,0,0.0,
+2026-05-26,A06,28.639,,0.0,0.0,0,0.0,
+2026-05-27,A06,29.154,,0.0,0.0,0,0.0,
+2026-05-28,A06,21.032,CHUVA,19.2,0.0,0,0.0,
+2026-05-29,A01,9.52,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-29,A02,22.22,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-29,A03,10.87,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-29,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-05-29,A06,25.187,,0.0,0.0,0,0.0,
+2026-06-01,A06,28.87,,0.0,0.0,0,0.0,
+2026-06-02,A06,22.295,,0.0,0.0,0,0.0,
+2026-06-05,A03,8.7,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-05,A05,3.07,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-12,A03,10.87,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-12,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-19,A03,10.87,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-19,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-26,A03,8.69,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-06-26,A05,3.07,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-03,A03,8.7,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-03,A05,3.08,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-06,A07,696.143,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-07,A07,304.998,FALHA_EQUIPAMENTO,0.0,70.2,0,0.0,Hora extra autorizada
+2026-07-08,A07,729.759,,0.0,2.2,0,0.0,Hora extra autorizada
+2026-07-09,A07,704.156,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-10,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-10,A07,762.412,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-13,A07,744.932,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-14,A07,798.846,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-15,A07,737.444,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-16,A07,0.0,CHUVA,117.0,0.0,0,0.0,Hora extra autorizada
+2026-07-17,A05,3.84,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-17,A07,0.0,CHUVA,108.0,0.0,0,0.0,Hora extra autorizada
+2026-07-20,A07,591.667,CHUVA,23.4,0.0,0,0.0,Hora extra autorizada
+2026-07-21,A07,763.914,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-22,A07,666.203,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-23,A07,875.212,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-24,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-24,A07,816.075,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-27,A07,562.437,FALHA_EQUIPAMENTO,0.0,24.6,0,0.0,Hora extra autorizada
+2026-07-28,A07,532.666,FALHA_EQUIPAMENTO,0.0,33.9,0,0.0,Hora extra autorizada
+2026-07-29,A07,696.73,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-07-30,A07,363.592,CHUVA,49.5,0.0,0,0.0,Hora extra autorizada
+2026-07-31,A05,3.84,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-07-31,A07,542.874,FALHA_EQUIPAMENTO,0.0,41.0,0,0.0,Hora extra autorizada
+2026-08-03,A07,591.405,,0.0,9.7,0,0.0,Hora extra autorizada
+2026-08-04,A07,749.806,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-05,A07,549.687,CHUVA,21.6,0.0,0,0.0,Hora extra autorizada
+2026-08-06,A07,626.334,,0.0,0.0,0,0.0,
+2026-08-07,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-08-07,A07,581.845,,0.0,0.0,0,0.0,
+2026-08-10,A07,320.864,,0.0,0.0,0,0.0,
+2026-08-14,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-08-17,A08,10.784,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-18,A08,11.119,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-19,A08,11.947,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-20,A08,8.575,CHUVA,55.8,0.0,0,0.0,Hora extra autorizada
+2026-08-20,A23,552.372,CHUVA,75.2,0.0,0,0.0,
+2026-08-21,A05,3.84,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-08-21,A08,10.282,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-21,A23,613.018,,0.0,0.0,0,0.0,
+2026-08-21,A32,4.08,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-08-24,A08,9.003,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-24,A23,578.665,,0.0,0.0,0,0.0,
+2026-08-25,A08,10.622,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-25,A23,715.083,,0.0,0.0,0,0.0,
+2026-08-26,A08,12.283,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-26,A23,616.935,,0.0,0.0,0,0.0,
+2026-08-27,A08,12.741,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-27,A23,638.85,,0.0,0.0,0,0.0,
+2026-08-28,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-08-28,A08,10.463,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-08-28,A23,595.669,FALHA_EQUIPAMENTO,0.0,80.4,0,0.0,
+2026-08-28,A32,10.21,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-08-31,A08,5.904,FALHA_EQUIPAMENTO,0.0,125.3,0,0.0,Hora extra autorizada
+2026-08-31,A23,667.8,,0.0,0.0,0,0.0,
+2026-09-01,A08,10.633,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-01,A23,480.374,FALHA_EQUIPAMENTO,0.0,69.6,0,0.0,
+2026-09-02,A08,7.91,FALHA_EQUIPAMENTO,0.0,80.9,0,0.0,Hora extra autorizada
+2026-09-02,A23,564.218,FALHA_EQUIPAMENTO,0.0,81.0,0,0.0,
+2026-09-03,A08,10.115,FALHA_EQUIPAMENTO,0.0,37.8,0,0.0,Hora extra autorizada
+2026-09-03,A23,504.641,FALHA_EQUIPAMENTO,0.0,49.1,0,0.0,
+2026-09-04,A05,3.84,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-04,A08,10.388,,0.0,30.7,0,0.0,Hora extra autorizada
+2026-09-04,A23,563.817,FALHA_EQUIPAMENTO,0.0,50.1,0,0.0,
+2026-09-04,A32,10.2,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-08,A08,2.049,FALHA_EQUIPAMENTO,0.0,201.6,0,0.0,Hora extra autorizada
+2026-09-08,A23,553.773,,0.0,0.0,0,0.0,
+2026-09-09,A08,6.578,FALHA_EQUIPAMENTO,0.0,121.5,0,0.0,Hora extra autorizada
+2026-09-09,A23,610.318,,0.0,0.0,0,0.0,
+2026-09-10,A08,6.379,FALHA_EQUIPAMENTO,0.0,124.2,0,0.0,Hora extra autorizada
+2026-09-10,A23,603.284,,0.0,0.0,0,0.0,
+2026-09-11,A05,3.08,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-11,A08,0.0,CHUVA,261.0,0.0,0,0.0,Hora extra autorizada
+2026-09-11,A23,0.0,CHUVA,368.0,0.0,0,0.0,
+2026-09-11,A32,8.16,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-14,A08,10.251,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-14,A23,573.127,,0.0,0.0,0,0.0,
+2026-09-15,A08,11.454,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-15,A23,684.256,,0.0,0.0,0,0.0,
+2026-09-16,A08,11.941,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-16,A23,426.683,FALHA_EQUIPAMENTO,0.0,117.8,0,0.0,
+2026-09-17,A08,12.623,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-17,A23,607.43,,0.0,15.4,0,0.0,
+2026-09-18,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-18,A08,5.005,CHUVA,126.0,0.0,0,0.0,Hora extra autorizada
+2026-09-18,A23,272.41,CHUVA,196.0,16.7,0,0.0,
+2026-09-18,A32,10.21,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-21,A08,8.628,CHUVA,50.4,0.0,0,0.0,Hora extra autorizada
+2026-09-21,A23,451.953,CHUVA,70.4,23.9,0,0.0,
+2026-09-22,A08,10.955,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-22,A23,559.213,,0.0,0.0,0,0.0,
+2026-09-23,A08,6.411,RETRABALHO,0.0,0.0,0,91.0,Hora extra autorizada
+2026-09-23,A23,646.126,,0.0,0.0,0,0.0,
+2026-09-24,A08,10.751,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-24,A23,536.097,FALHA_EQUIPAMENTO,0.0,62.7,0,0.0,
+2026-09-25,A05,3.84,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-25,A08,8.564,FALHA_EQUIPAMENTO,0.0,40.3,0,0.0,Hora extra autorizada
+2026-09-25,A23,627.32,,0.0,37.9,0,0.0,
+2026-09-25,A32,10.2,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-09-28,A08,7.973,CHUVA,48.6,9.7,0,0.0,Hora extra autorizada
+2026-09-28,A23,377.202,CHUVA,75.2,64.7,0,0.0,
+2026-09-29,A08,11.474,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-09-29,A23,690.796,,0.0,0.0,0,0.0,
+2026-09-30,A08,8.966,,0.0,0.0,0,0.0,
+2026-09-30,A23,650.934,,0.0,0.0,0,0.0,
+2026-10-01,A08,9.044,CHUVA,41.6,0.0,0,0.0,
+2026-10-01,A23,560.414,CHUVA,73.6,0.0,0,0.0,
+2026-10-02,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-02,A08,9.779,,0.0,0.0,0,0.0,
+2026-10-02,A23,656.575,,0.0,0.0,0,0.0,
+2026-10-02,A32,10.21,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-05,A08,3.405,,0.0,0.0,0,0.0,
+2026-10-05,A23,455.076,FALHA_EQUIPAMENTO,0.0,56.8,0,0.0,
+2026-10-06,A23,388.645,CHUVA,68.8,44.9,0,0.0,
+2026-10-07,A23,429.922,FALHA_EQUIPAMENTO,0.0,153.6,0,0.0,
+2026-10-08,A23,660.205,,0.0,0.0,0,0.0,
+2026-10-09,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-09,A09,8.19,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-09,A23,522.325,FALHA_EQUIPAMENTO,0.0,68.4,0,0.0,
+2026-10-09,A32,10.2,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-13,A09,7.81,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-13,A23,524.489,FALHA_EQUIPAMENTO,0.0,95.9,0,0.0,
+2026-10-14,A09,8.174,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-14,A23,712.518,,0.0,0.0,0,0.0,
+2026-10-15,A09,3.965,CHUVA,144.0,0.0,0,0.0,Hora extra autorizada
+2026-10-15,A23,303.985,CHUVA,188.0,9.4,0,0.0,
+2026-10-16,A05,3.07,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-16,A09,4.311,RETRABALHO,0.0,0.0,0,102.7,Hora extra autorizada
+2026-10-16,A23,601.54,,0.0,0.0,0,0.0,
+2026-10-16,A32,8.16,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-19,A09,7.216,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-19,A23,395.931,FALHA_EQUIPAMENTO,0.0,122.4,0,0.0,
+2026-10-20,A09,3.86,CHUVA,144.0,0.0,0,0.0,Hora extra autorizada
+2026-10-20,A23,322.576,CHUVA,188.0,0.0,0,0.0,
+2026-10-21,A09,5.809,CHUVA,55.8,0.0,0,0.0,Hora extra autorizada
+2026-10-21,A23,412.406,FALHA_EQUIPAMENTO,76.8,79.9,0,0.0,
+2026-10-22,A09,7.69,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-22,A23,715.451,,0.0,0.0,0,0.0,
+2026-10-23,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-23,A09,6.797,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-23,A23,602.588,,0.0,0.0,0,0.0,
+2026-10-23,A32,10.21,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-26,A09,7.258,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-26,A23,609.991,,0.0,0.0,0,0.0,
+2026-10-27,A09,7.59,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-27,A23,515.347,FALHA_EQUIPAMENTO,0.0,46.9,0,0.0,
+2026-10-28,A09,7.013,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-28,A23,485.975,FALHA_EQUIPAMENTO,0.0,78.7,0,0.0,
+2026-10-29,A09,7.081,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-10-29,A23,621.723,,0.0,0.0,0,0.0,
+2026-10-30,A05,3.85,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-10-30,A09,5.3,CHUVA,55.8,0.0,0,0.0,Hora extra autorizada
+2026-10-30,A23,486.722,CHUVA,75.2,40.1,0,0.0,
+2026-10-30,A32,8.16,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-11-03,A09,7.624,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-11-03,A23,700.936,,0.0,0.0,0,0.0,
+2026-11-04,A09,7.043,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-11-04,A23,414.087,FALHA_EQUIPAMENTO,0.0,151.2,0,0.0,
+2026-11-05,A09,8.992,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-11-05,A23,682.715,,0.0,0.0,0,0.0,
+2026-11-06,A05,3.07,,0.0,0.0,0,0.0,Avanço semanal informado pela contratada (%)
+2026-11-06,A09,7.025,,0.0,0.0,0,0.0,Hora extra autorizada
+2026-11-06,A23,607.381,,0.0,0.0,0,0.0,

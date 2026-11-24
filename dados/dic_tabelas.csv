@@ -1,0 +1,31 @@
+tabela,titulo,bloco,descricao,granularidade,linhas
+01_projeto_parametros,Parâmetros do projeto,A. Planejamento,"Ficha do empreendimento em formato parâmetro–valor: datas, contrato, regras de trabalho e metas da operação.",Uma linha por parâmetro (chave: parametro).,25
+02_eap,Estrutura Analítica do Projeto (EAP),A. Planejamento,"Hierarquia do escopo: projeto → fases → pacotes de trabalho. O item 1.9 (administração local) é custo indireto, não tem atividade.",Uma linha por item da EAP (chave: codigo_eap).,48
+03_atividades,Atividades (pacotes de trabalho),A. Planejamento,"Cadastro das atividades com quantidade, produtividade orçada e regime de execução. A duração NÃO é informada para atividades por esforço: calcule pela RUP.",Uma linha por atividade (chave: id_atividade).,39
+04_dependencias,Rede de precedências,A. Planejamento,Ligações lógicas entre atividades para montar a rede e calcular o caminho crítico.,Uma linha por ligação (chave: sucessora + predecessora).,67
+05_funcoes_mao_de_obra,Funções de mão de obra,A. Planejamento,Tabela de custo horário por função.,Uma linha por função (chave: funcao).,12
+06_equipamentos,Equipamentos de obra (unidades locadas),A. Planejamento,"Cadastro de cada unidade de equipamento disponível para a obra, com dados para a decisão locar × comprar.",Uma linha por unidade (chave: id_equipamento).,22
+07_atividade_recursos,Recursos por atividade,A. Planejamento,Composição da equipe direta e dos equipamentos de cada atividade (por dia de trabalho).,Uma linha por atividade × recurso.,108
+08_materiais,Materiais e equipamentos de processo,A. Planejamento,"Cadastro de insumos, inclusive os equipamentos de processo que serão instalados.",Uma linha por material (chave: id_material).,34
+09_atividade_materiais,Consumo de materiais por atividade,A. Planejamento,Coeficientes de consumo: quanto de cada material é necessário por unidade de serviço.,Uma linha por atividade × material.,39
+10_fornecedores,Fornecedores,A. Planejamento,Cadastro dos fornecedores de materiais e equipamentos de processo.,Uma linha por fornecedor (chave: id_fornecedor).,11
+11_calendario,Calendário do projeto,A. Planejamento,"Todos os dias corridos do início do projeto até set/2027, com dias úteis, feriados e chuva observada.",Uma linha por dia (chave: data).,522
+12_orcamento_linha_de_base,Orçamento da linha de base,A. Planejamento,"Custo direto orçado de cada atividade, aberto por natureza. A soma é o orçamento no término (ONT) de custo direto.",Uma linha por atividade (chave: id_atividade).,39
+13_layout_zonas,Layout: zonas do empreendimento,A. Planejamento,"Geometria simplificada do terreno, das edificações e das zonas de processo. Base do croqui e do modelo 3D.",Uma linha por zona (chave: id_zona).,16
+14_fluxo_zonas,Fluxos entre zonas,A. Planejamento,Intensidade de movimentação prevista entre zonas na operação da nova unidade. Base da análise de layout (carga × distância).,Uma linha por par origem → destino.,14
+15_rdo_mao_de_obra,RDO: mão de obra,B. Execução,"Efetivo e horas apontados no Relatório Diário de Obra, por atividade e função.",Uma linha por dia × atividade × função.,467
+16_rdo_producao,RDO: produção e ocorrências,B. Execução,"Quantidade de serviço executada por dia e principais perdas. Em atividades CONTRATADAS (unidade %), o avanço é informado uma vez por semana.",Uma linha por dia × atividade com equipe mobilizada.,208
+17_equipamentos_apontamento,Apontamento diário de equipamentos de obra,B. Execução,Horas de cada equipamento locado em cada dia em que esteve mobilizado (e sendo cobrado).,Uma linha por dia × equipamento mobilizado.,647
+18_compras_pedidos,Pedidos de compra,B. Execução,"Histórico de pedidos de materiais e equipamentos de processo, do pedido à inspeção de recebimento (FVM).",Uma linha por pedido (chave: id_pedido).,112
+19_estoque_movimentos,Movimentos de estoque,B. Execução,Entradas (recebimentos aceitos) e saídas (requisições de material aplicadas nas atividades) do almoxarifado da obra.,Uma linha por movimento. Saídas são consolidadas por semana.,133
+20_custos_apropriados,Custos apropriados,B. Execução,"Custo real lançado por item da EAP. Materiais são apropriados quando aplicados (saída do estoque), não quando comprados.",Uma linha por lançamento (chave: id_lancamento).,337
+21_plano_semanal,Plano semanal (Last Planner),B. Execução,Pacotes comprometidos em cada semana e resultado ao fim dela. Base do PPC.,Uma linha por semana × pacote (chave: id_pacote).,87
+22_restricoes,Restrições do lookahead,B. Execução,Lista de restrições identificadas no planejamento de médio prazo e seu tratamento.,Uma linha por restrição (chave: id_restricao).,94
+23_inspecoes_qualidade,Inspeções de serviço (FVS),B. Execução,Fichas de Verificação de Serviço aplicadas por lote concluído.,Uma linha por inspeção (chave: id_inspecao).,30
+24_ocorrencias_seguranca,Ocorrências de segurança,B. Execução,Registro de quase acidentes e acidentes.,Uma linha por ocorrência (chave: id_ocorrencia).,2
+25_demanda_historica,Demanda histórica da operação,C. Operação,"36 meses de demanda e nível de serviço do site atual da empresa, por família de produto.",Uma linha por mês × família.,108
+26_processo_postos,Postos do processo da nova unidade,C. Operação,"Sequência de postos do processo com tempos de ciclo e o número de recursos previsto no projeto. Base de takt, capacidade e gargalo.",Uma linha por posto (chave: id_posto).,7
+27_producao_apontamento,Apontamento de produção do site atual,C. Operação,Apontamento por turno e por posto do site atual da empresa nas últimas semanas. Base do OEE real.,Uma linha por dia × turno × posto.,987
+28_manutencao_os,Ordens de serviço de manutenção do site atual,C. Operação,Doze meses de ordens de manutenção dos recursos do site atual.,Uma linha por ordem de serviço (chave: id_os).,482
+29_pontos_logisticos,Pontos logísticos e terrenos candidatos,C. Operação,"Clientes, fornecedores e terrenos candidatos em coordenadas planas. Base do centro de gravidade.",Uma linha por ponto (chave: id_ponto).,11
+30_localizacao_fatores,Fatores qualitativos de localização,C. Operação,Pesos e notas dos três terrenos candidatos para o método da pontuação ponderada.,Uma linha por fator.,6

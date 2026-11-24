@@ -1,0 +1,35 @@
+id_material,descricao,unidade,categoria,preco_orcado_rs,lead_time_du,perda_orcada_pct
+ACO,Aço CA-50 cortado e dobrado,kg,CIVIL,7.2,12,6
+ARG,Argamassa industrializada,kg,CIVIL,0.62,6,8
+BIN,Conjunto de bombas de incêndio,un,INCENDIO,148000.0,50,0
+BLO,Bloco de concreto 14x19x39,un,CIVIL,3.4,8,5
+BRI,Brita graduada,m³,CIVIL,115.0,4,6
+CAB,Cabo de cobre isolado (média),m,ELETRICA,14.5,15,4
+CCR,Pavimento de concreto compactado a rolo,m²,PROCESSO,59.0,10,2
+CER,Revestimento cerâmico/porcelanato,m²,ACABAMENTO,48.0,20,7
+CON,Concreto usinado fck 30 MPa,m³,CIVIL,520.0,2,4
+ECA,Eletrocalha perfurada com acessórios,m,ELETRICA,58.0,18,3
+EMT,Estrutura metálica fabricada,t,ESTRUTURA,14500.0,45,1
+END,Endurecedor de superfície,kg,CIVIL,2.9,12,5
+FBR,"Ponto de rede de pátio (fibra, RF, CFTV)",pontos,PROCESSO,1150.0,35,0
+FOR,Fôrma de madeira compensada,m²,CIVIL,55.0,6,10
+GTE,"Gate automatizado (OCR, balança, cancela)",faixa,PROCESSO,155000.0,80,0
+KOF,Kit construtivo de oficina,m²,PROCESSO,475.0,30,2
+LUM,Luminária LED industrial,un,ELETRICA,420.0,25,1
+PAV,Pavimento intertravado 8 cm,m²,CIVIL,62.0,15,4
+PFE,Painel de fechamento lateral,m²,ESTRUTURA,118.0,28,3
+PVC,Tubo PVC e conexões,m,HIDRAULICA,31.0,6,5
+QGB,Painel elétrico (QGBT/CCM),un,ELETRICA,62000.0,55,0
+RED,"Ponto de rede (cabo, conector, patch)",un,TI,310.0,12,3
+RFR,Tomada reefer com proteção,pontos,PROCESSO,1950.0,40,0
+RTG,Equipamento de pátio (RTG/reach stacker),un,PROCESSO,1450000.0,110,0
+SCN,Scanner de contêineres,un,PROCESSO,3200000.0,120,0
+SPK,Bico de sprinkler com acessórios,un,INCENDIO,68.0,20,2
+TAI,Tubo de aço ranhurado p/ incêndio,m,INCENDIO,96.0,18,4
+TDM,Tinta de demarcação viária,m²,PROCESSO,2.1,10,2
+TEL,Tela soldada e fibras para piso,kg,CIVIL,8.4,10,5
+TIL,Torre de iluminação com SPDA,un,PROCESSO,23000.0,50,0
+TIN,Tinta acrílica/epóxi,L,ACABAMENTO,21.0,7,6
+TLH,Telha termoacústica,m²,ESTRUTURA,135.0,30,3
+TRF,Transformador a seco 1.500 kVA,un,ELETRICA,185000.0,70,0
+TUT,Tubulação de utilidades com suportes,m,UTILIDADES,140.0,16,4

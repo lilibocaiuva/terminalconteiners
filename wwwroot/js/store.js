@@ -1,0 +1,84 @@
+/* Camada de dados.
+ *  - Com Supabase configurado (env.js): tudo vai para o banco na nuvem, tabela `dados` (uma linha por registro, JSON em `d`), com login.
+ *  - Sem Supabase (modo demonstração): lê os CSV tratados de dados/ e guarda os lançamentos novos no navegador (localStorage).
+ * Os nomes de tabela e de coluna são os do dossiê (01_projeto_parametros ... 30_localizacao_fatores).
+ */
+(function (root) {
+  "use strict";
+  const TABELAS = ["01_projeto_parametros", "02_eap", "03_atividades", "04_dependencias", "05_funcoes_mao_de_obra", "06_equipamentos", "07_atividade_recursos", "08_materiais",
+    "09_atividade_materiais", "10_fornecedores", "11_calendario", "12_orcamento_linha_de_base", "13_layout_zonas", "14_fluxo_zonas", "15_rdo_mao_de_obra", "16_rdo_producao",
+    "17_equipamentos_apontamento", "18_compras_pedidos", "19_estoque_movimentos", "20_custos_apropriados", "21_plano_semanal", "22_restricoes", "23_inspecoes_qualidade",
+    "24_ocorrencias_seguranca", "25_demanda_historica", "26_processo_postos", "27_producao_apontamento", "28_manutencao_os", "29_pontos_logisticos", "30_localizacao_fatores"];
+  const C = root.CFG || {};
+  const configurado = !!(C.SUPABASE_URL && C.SUPABASE_KEY && !/SEU-PROJETO|SUA-CHAVE/.test(C.SUPABASE_URL + C.SUPABASE_KEY));
+  let sb = null, usuario = "demonstração";
+  const LS = "pcp_tbn_local_v1";
+
+  function hashRow(d) { // assinatura estável do registro (evita lançar a mesma linha duas vezes)
+    const s = JSON.stringify(Object.keys(d).filter(k => !k.startsWith("_")).sort().map(k => [k, String(d[k] == null ? "" : d[k]).trim()]));
+    let a = 5381, b = 0;
+    for (let i = 0; i < s.length; i++) { a = ((a << 5) + a) ^ s.charCodeAt(i); b = (Math.imul(b, 31) + s.charCodeAt(i)) | 0; }
+    return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+  }
+  const lerLocal = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
+  const gravarLocal = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { /* navegador sem storage: segue só em memória */ } };
+  let memoria = {}, baseHash = {};
+
+  async function iniciar() {
+    if (!configurado) return { modo: "demonstracao", usuario };
+    sb = root.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
+    const { data } = await sb.auth.getSession();
+    if (!data.session) return { modo: "nuvem", usuario: null };
+    usuario = data.session.user.email; return { modo: "nuvem", usuario };
+  }
+  async function sair() { if (sb) await sb.auth.signOut(); root.location.href = "login.html"; }
+
+  async function carregar(progresso) {
+    const T = {};
+    if (!configurado) {
+      const loc = Object.assign({}, lerLocal(), memoria);
+      await Promise.all(TABELAS.map(async t => {
+        try { const r = await fetch(`dados/${t}.csv`); T[t] = r.ok ? root.CSV.toObjects(await r.text()) : []; } catch (e) { T[t] = []; }
+        baseHash[t] = new Set(T[t].map(r => hashRow(r)));
+        (loc[t] || []).forEach(x => T[t].push({ ...x.d, _key: x.h, _manual: true, _by: x.by }));
+        if (progresso) progresso(t);
+      }));
+      return T;
+    }
+    TABELAS.forEach(t => { T[t] = []; });
+    for (let de = 0; ; de += 1000) {
+      const { data, error } = await sb.from("dados").select("id,tabela,d,criado_por").order("id").range(de, de + 999);
+      if (error) throw new Error(error.message);
+      data.forEach(r => (T[r.tabela] ||= []).push({ ...r.d, _id: r.id, _by: r.criado_por, _manual: !/^importa/.test(r.criado_por || "") }));
+      if (progresso) progresso(de + data.length);
+      if (data.length < 1000) break;
+    }
+    return T;
+  }
+
+  // adiciona vários registros; devolve quantos entraram e quantos já existiam (duplicados)
+  async function adicionar(tabela, linhas, origem) {
+    const por = (origem === "importacao" ? "importação: " : "") + usuario;
+    const regs = linhas.map(d => { const c = {}; Object.keys(d).filter(k => !k.startsWith("_")).forEach(k => { c[k] = d[k]; }); return { tabela, d: c, hash: hashRow(c), criado_por: por }; });
+    if (!configurado) {
+      const loc = lerLocal(); const base = loc[tabela] || [], vistos = new Set([...(baseHash[tabela] || []), ...base.map(x => x.h)]); let novos = 0;
+      regs.forEach(r => { if (!vistos.has(r.hash)) { vistos.add(r.hash); base.push({ d: r.d, h: r.hash, by: por }); novos++; } });
+      loc[tabela] = base; memoria[tabela] = base; gravarLocal(loc); return { inseridas: novos, duplicadas: regs.length - novos };
+    }
+    let novos = 0;
+    for (let i = 0; i < regs.length; i += 400) {
+      const { data, error } = await sb.from("dados").upsert(regs.slice(i, i + 400), { onConflict: "tabela,hash", ignoreDuplicates: true }).select("id");
+      if (error) throw new Error(error.message); novos += data.length;
+    }
+    return { inseridas: novos, duplicadas: regs.length - novos };
+  }
+  async function remover(tabela, linha) {
+    if (!configurado) {
+      const loc = lerLocal(); loc[tabela] = (loc[tabela] || []).filter(x => x.h !== linha._key); memoria[tabela] = loc[tabela]; gravarLocal(loc); return;
+    }
+    const { error } = await sb.from("dados").delete().eq("id", linha._id); if (error) throw new Error(error.message);
+  }
+  async function dadosDoRepositorio(t) { const r = await fetch(`dados/${t}.csv`); return r.ok ? root.CSV.toObjects(await r.text()) : []; }
+
+  root.Store = { TABELAS, configurado, iniciar, sair, carregar, adicionar, remover, dadosDoRepositorio, hashRow, get usuario() { return usuario; }, get client() { return sb; } };
+})(window);

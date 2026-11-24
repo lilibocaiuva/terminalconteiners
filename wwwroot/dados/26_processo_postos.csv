@@ -1,0 +1,8 @@
+id_posto,sequencia,nome_posto,id_zona,tempo_ciclo_padrao_s,recursos_site_atual,recursos_projeto,operadores_por_recurso,disponibilidade_prevista,eficiencia_prevista,qualidade_prevista,investimento_por_recurso_rs
+PT01,1,Gate de entrada (OCR e balança),GAT,118.0,3,4,1,0.93,0.88,0.99,310000
+PT02,2,Inspeção e scanner,ADU,68.1,2,2,3,0.85,0.86,0.995,6400000
+PT03,3,Descarga no pátio (RTG/reach stacker),PCH,156.0,6,8,1,0.84,0.85,0.997,2900000
+PT04,4,Posicionamento em quadra,PCH,96.3,3,5,1,0.88,0.86,0.998,520000
+PT05,5,Ova e desova no CFS,DES,243.0,7,8,4,0.93,0.82,0.985,95000
+PT06,6,Carregamento de saída,PVZ,106.0,3,6,1,0.86,0.86,0.997,2900000
+PT07,7,Gate de saída,GAT,83.1,2,3,1,0.94,0.9,0.995,310000

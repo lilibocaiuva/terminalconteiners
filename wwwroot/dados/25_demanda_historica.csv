@@ -1,0 +1,109 @@
+mes,familia,unidade,demanda,volume_atendido,pedidos_no_prazo_pct,dias_uteis
+2023-12,Contêineres cheios de importação,contêineres,11130,10974,98.2,20
+2023-12,Contêineres cheios de exportação,contêineres,8305,8241,97.7,20
+2023-12,Contêineres vazios,contêineres,7131,7089,97.9,20
+2024-01,Contêineres cheios de importação,contêineres,11216,11143,97.3,22
+2024-01,Contêineres cheios de exportação,contêineres,8516,8514,98.2,22
+2024-01,Contêineres vazios,contêineres,7925,7906,96.7,22
+2024-02,Contêineres cheios de importação,contêineres,10957,10871,96.8,21
+2024-02,Contêineres cheios de exportação,contêineres,8213,8194,98.9,21
+2024-02,Contêineres vazios,contêineres,7580,7505,98.3,21
+2024-03,Contêineres cheios de importação,contêineres,11735,11722,96.5,21
+2024-03,Contêineres cheios de exportação,contêineres,9486,9403,98.3,21
+2024-03,Contêineres vazios,contêineres,8104,7985,97.3,21
+2024-04,Contêineres cheios de importação,contêineres,12994,12909,98.7,22
+2024-04,Contêineres cheios de exportação,contêineres,9297,9201,97.6,22
+2024-04,Contêineres vazios,contêineres,8166,8075,97.0,22
+2024-05,Contêineres cheios de importação,contêineres,12955,12841,94.0,22
+2024-05,Contêineres cheios de exportação,contêineres,9170,9127,94.5,22
+2024-05,Contêineres vazios,contêineres,8496,8451,95.6,22
+2024-06,Contêineres cheios de importação,contêineres,11358,11349,96.8,20
+2024-06,Contêineres cheios de exportação,contêineres,9625,9572,98.1,20
+2024-06,Contêineres vazios,contêineres,8141,8022,96.1,20
+2024-07,Contêineres cheios de importação,contêineres,12209,12075,98.9,22
+2024-07,Contêineres cheios de exportação,contêineres,9280,9245,97.6,22
+2024-07,Contêineres vazios,contêineres,8649,8566,97.9,22
+2024-08,Contêineres cheios de importação,contêineres,13407,13332,97.0,22
+2024-08,Contêineres cheios de exportação,contêineres,9862,9725,97.2,22
+2024-08,Contêineres vazios,contêineres,8381,8354,96.6,22
+2024-09,Contêineres cheios de importação,contêineres,12457,12280,97.4,21
+2024-09,Contêineres cheios de exportação,contêineres,9484,9435,96.5,21
+2024-09,Contêineres vazios,contêineres,8732,8680,96.8,21
+2024-10,Contêineres cheios de importação,contêineres,13493,13456,96.4,23
+2024-10,Contêineres cheios de exportação,contêineres,10020,9984,96.4,23
+2024-10,Contêineres vazios,contêineres,9122,9077,96.9,23
+2024-11,Contêineres cheios de importação,contêineres,12252,12143,95.8,20
+2024-11,Contêineres cheios de exportação,contêineres,9796,9748,98.0,20
+2024-11,Contêineres vazios,contêineres,8713,8699,98.1,20
+2024-12,Contêineres cheios de importação,contêineres,12414,12234,98.2,21
+2024-12,Contêineres cheios de exportação,contêineres,8457,8424,99.1,21
+2024-12,Contêineres vazios,contêineres,8041,8022,97.3,21
+2025-01,Contêineres cheios de importação,contêineres,12234,12234,96.8,22
+2025-01,Contêineres cheios de exportação,contêineres,9054,8937,96.8,22
+2025-01,Contêineres vazios,contêineres,8678,8591,97.9,22
+2025-02,Contêineres cheios de importação,contêineres,12480,12415,96.3,20
+2025-02,Contêineres cheios de exportação,contêineres,9290,9176,96.8,20
+2025-02,Contêineres vazios,contêineres,7775,7774,97.4,20
+2025-03,Contêineres cheios de importação,contêineres,13147,13011,97.6,21
+2025-03,Contêineres cheios de exportação,contêineres,9643,9502,97.1,21
+2025-03,Contêineres vazios,contêineres,8702,8656,97.0,21
+2025-04,Contêineres cheios de importação,contêineres,11900,11787,97.7,21
+2025-04,Contêineres cheios de exportação,contêineres,9980,9859,98.2,21
+2025-04,Contêineres vazios,contêineres,8591,8579,98.1,21
+2025-05,Contêineres cheios de importação,contêineres,13276,13265,95.1,21
+2025-05,Contêineres cheios de exportação,contêineres,11450,11329,97.5,21
+2025-05,Contêineres vazios,contêineres,8893,8854,95.0,21
+2025-06,Contêineres cheios de importação,contêineres,12084,12001,97.2,21
+2025-06,Contêineres cheios de exportação,contêineres,9420,9415,97.7,21
+2025-06,Contêineres vazios,contêineres,9426,9317,97.1,21
+2025-07,Contêineres cheios de importação,contêineres,13026,12883,98.9,22
+2025-07,Contêineres cheios de exportação,contêineres,10834,10681,97.0,22
+2025-07,Contêineres vazios,contêineres,9763,9725,96.8,22
+2025-08,Contêineres cheios de importação,contêineres,15028,14848,95.0,21
+2025-08,Contêineres cheios de exportação,contêineres,10561,10475,95.6,21
+2025-08,Contêineres vazios,contêineres,9718,9636,95.7,21
+2025-09,Contêineres cheios de importação,contêineres,15496,15348,92.8,22
+2025-09,Contêineres cheios de exportação,contêineres,11288,11172,94.3,22
+2025-09,Contêineres vazios,contêineres,9020,9012,94.8,22
+2025-10,Contêineres cheios de importação,contêineres,13960,13816,94.5,23
+2025-10,Contêineres cheios de exportação,contêineres,10414,10269,96.7,23
+2025-10,Contêineres vazios,contêineres,9239,9141,94.8,23
+2025-11,Contêineres cheios de importação,contêineres,13844,13654,97.8,19
+2025-11,Contêineres cheios de exportação,contêineres,11037,10967,97.5,19
+2025-11,Contêineres vazios,contêineres,9389,9388,95.9,19
+2025-12,Contêineres cheios de importação,contêineres,12591,12532,98.0,22
+2025-12,Contêineres cheios de exportação,contêineres,10428,10402,97.5,22
+2025-12,Contêineres vazios,contêineres,7906,7865,98.8,22
+2026-01,Contêineres cheios de importação,contêineres,12734,12622,98.9,21
+2026-01,Contêineres cheios de exportação,contêineres,11068,11045,97.7,21
+2026-01,Contêineres vazios,contêineres,8473,8468,97.3,21
+2026-02,Contêineres cheios de importação,contêineres,14581,14426,95.9,18
+2026-02,Contêineres cheios de exportação,contêineres,10774,10771,95.4,18
+2026-02,Contêineres vazios,contêineres,8646,8623,95.3,18
+2026-03,Contêineres cheios de importação,contêineres,14042,13987,97.2,22
+2026-03,Contêineres cheios de exportação,contêineres,11200,11135,95.3,22
+2026-03,Contêineres vazios,contêineres,8962,8831,96.4,22
+2026-04,Contêineres cheios de importação,contêineres,14118,14082,96.7,20
+2026-04,Contêineres cheios de exportação,contêineres,10746,10740,94.8,20
+2026-04,Contêineres vazios,contêineres,9741,9647,94.4,20
+2026-05,Contêineres cheios de importação,contêineres,14621,14516,94.5,20
+2026-05,Contêineres cheios de exportação,contêineres,11919,11914,94.1,20
+2026-05,Contêineres vazios,contêineres,9265,9239,93.7,20
+2026-06,Contêineres cheios de importação,contêineres,15090,15054,94.0,20
+2026-06,Contêineres cheios de exportação,contêineres,11453,11290,93.0,20
+2026-06,Contêineres vazios,contêineres,9534,9431,94.4,20
+2026-07,Contêineres cheios de importação,contêineres,15620,15166,91.5,22
+2026-07,Contêineres cheios de exportação,contêineres,12822,12442,88.6,22
+2026-07,Contêineres vazios,contêineres,9818,9542,90.6,22
+2026-08,Contêineres cheios de importação,contêineres,14781,14562,92.2,21
+2026-08,Contêineres cheios de exportação,contêineres,12858,12795,92.2,21
+2026-08,Contêineres vazios,contêineres,9780,9700,90.4,21
+2026-09,Contêineres cheios de importação,contêineres,15654,15172,89.6,21
+2026-09,Contêineres cheios de exportação,contêineres,13061,12647,90.2,21
+2026-09,Contêineres vazios,contêineres,9840,9401,90.4,21
+2026-10,Contêineres cheios de importação,contêineres,15382,14984,90.6,21
+2026-10,Contêineres cheios de exportação,contêineres,13177,12863,92.4,21
+2026-10,Contêineres vazios,contêineres,9573,9304,90.8,21
+2026-11,Contêineres cheios de importação,contêineres,14397,14284,93.7,19
+2026-11,Contêineres cheios de exportação,contêineres,11868,11794,96.4,19
+2026-11,Contêineres vazios,contêineres,8738,8694,95.6,19

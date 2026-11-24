@@ -1,0 +1,338 @@
+id_lancamento,data,codigo_eap,id_atividade,categoria,valor_rs,documento,fornecedor,descricao
+L00001,2026-04-30,1.1.1,A01,SUBCONTRATO,41036.27,MED-A01-2026-S18,Contratada,Medição de serviço contratado: Projeto executivo civil e estrutural
+L00002,2026-04-30,1.1.3,A03,SUBCONTRATO,8355.76,MED-A03-2026-S18,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00003,2026-04-30,1.1.4,A04,SUBCONTRATO,5891.03,MED-A04-2026-S18,Contratada,Medição de serviço contratado: Especificação técnica e compra dos equipamentos de processo
+L00004,2026-04-30,1.9,,INDIRETO,40916.37,ADM-2026-S18,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00005,2026-05-08,1.1.1,A01,SUBCONTRATO,51295.34,MED-A01-2026-S19,Contratada,Medição de serviço contratado: Projeto executivo civil e estrutural
+L00006,2026-05-08,1.1.2,A02,SUBCONTRATO,27156.61,MED-A02-2026-S19,Contratada,Medição de serviço contratado: Projeto de instalações e utilidades
+L00007,2026-05-08,1.1.3,A03,SUBCONTRATO,10444.71,MED-A03-2026-S19,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00008,2026-05-08,1.1.4,A04,SUBCONTRATO,29455.14,MED-A04-2026-S19,Contratada,Medição de serviço contratado: Especificação técnica e compra dos equipamentos de processo
+L00009,2026-05-08,1.9,,INDIRETO,53566.25,ADM-2026-S19,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00010,2026-05-12,1.2.1,A06,EQUIPAMENTO,2452.92,MOB-MUN-01-260512,Guindastes São Francisco,Mobilização MUN-01
+L00011,2026-05-15,1.1.1,A01,SUBCONTRATO,51295.34,MED-A01-2026-S20,Contratada,Medição de serviço contratado: Projeto executivo civil e estrutural
+L00012,2026-05-15,1.1.2,A02,SUBCONTRATO,33945.77,MED-A02-2026-S20,Contratada,Medição de serviço contratado: Projeto de instalações e utilidades
+L00013,2026-05-15,1.1.3,A03,SUBCONTRATO,10444.71,MED-A03-2026-S20,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00014,2026-05-15,1.1.4,A04,SUBCONTRATO,29455.14,MED-A04-2026-S20,Contratada,Medição de serviço contratado: Especificação técnica e compra dos equipamentos de processo
+L00015,2026-05-15,1.2.1,A06,MAO_DE_OBRA,10336.0,FOLHA-2026-S20,,Mão de obra própria: Mobilização e instalação do canteiro
+L00016,2026-05-15,1.2.1,A06,EQUIPAMENTO,3924.68,LOC-MUN-01-2026-S20,Guindastes São Francisco,Locação MUN-01 (4 diárias)
+L00017,2026-05-15,1.9,,INDIRETO,52960.17,ADM-2026-S20,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00018,2026-05-22,1.1.1,A01,SUBCONTRATO,51295.34,MED-A01-2026-S21,Contratada,Medição de serviço contratado: Projeto executivo civil e estrutural
+L00019,2026-05-22,1.1.2,A02,SUBCONTRATO,33945.77,MED-A02-2026-S21,Contratada,Medição de serviço contratado: Projeto de instalações e utilidades
+L00020,2026-05-22,1.1.3,A03,SUBCONTRATO,10444.71,MED-A03-2026-S21,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00021,2026-05-22,1.1.4,A04,SUBCONTRATO,29455.14,MED-A04-2026-S21,Contratada,Medição de serviço contratado: Especificação técnica e compra dos equipamentos de processo
+L00022,2026-05-22,1.2.1,A06,MAO_DE_OBRA,12472.0,FOLHA-2026-S21,,Mão de obra própria: Mobilização e instalação do canteiro
+L00023,2026-05-22,1.2.1,A06,EQUIPAMENTO,4905.85,LOC-MUN-01-2026-S21,Guindastes São Francisco,Locação MUN-01 (5 diárias)
+L00024,2026-05-22,1.9,,INDIRETO,51344.97,ADM-2026-S21,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00025,2026-05-29,1.1.1,A01,SUBCONTRATO,20518.14,MED-A01-2026-S22,Contratada,Medição de serviço contratado: Projeto executivo civil e estrutural
+L00026,2026-05-29,1.1.2,A02,SUBCONTRATO,27156.61,MED-A02-2026-S22,Contratada,Medição de serviço contratado: Projeto de instalações e utilidades
+L00027,2026-05-29,1.1.3,A03,SUBCONTRATO,10444.71,MED-A03-2026-S22,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00028,2026-05-29,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S22,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00029,2026-05-29,1.2.1,A06,MAO_DE_OBRA,12548.0,FOLHA-2026-S22,,Mão de obra própria: Mobilização e instalação do canteiro
+L00030,2026-05-29,1.2.1,A06,EQUIPAMENTO,4905.85,LOC-MUN-01-2026-S22,Guindastes São Francisco,Locação MUN-01 (5 diárias)
+L00031,2026-05-29,1.9,,INDIRETO,51365.69,ADM-2026-S22,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00032,2026-06-05,1.1.3,A03,SUBCONTRATO,8355.76,MED-A03-2026-S23,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00033,2026-06-05,1.1.5,A05,SUBCONTRATO,1250.05,MED-A05-2026-S23,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00034,2026-06-05,1.2.1,A06,MAO_DE_OBRA,4531.0,FOLHA-2026-S23,,Mão de obra própria: Mobilização e instalação do canteiro
+L00035,2026-06-05,1.2.1,A06,EQUIPAMENTO,1962.34,LOC-MUN-01-2026-S23,Guindastes São Francisco,Locação MUN-01 (2 diárias)
+L00036,2026-06-05,1.9,,INDIRETO,40288.43,ADM-2026-S23,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00037,2026-06-12,1.1.3,A03,SUBCONTRATO,10444.71,MED-A03-2026-S24,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00038,2026-06-12,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S24,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00039,2026-06-12,1.9,,INDIRETO,51220.4,ADM-2026-S24,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00040,2026-06-19,1.1.3,A03,SUBCONTRATO,10444.71,MED-A03-2026-S25,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00041,2026-06-19,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S25,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00042,2026-06-19,1.9,,INDIRETO,51809.32,ADM-2026-S25,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00043,2026-06-26,1.1.3,A03,SUBCONTRATO,8355.76,MED-A03-2026-S26,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00044,2026-06-26,1.1.5,A05,SUBCONTRATO,1250.05,MED-A05-2026-S26,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00045,2026-06-26,1.9,,INDIRETO,43146.36,ADM-2026-S26,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00046,2026-07-03,1.1.3,A03,SUBCONTRATO,8355.76,MED-A03-2026-S27,Contratada,Medição de serviço contratado: Licenciamento ambiental e alvará de construção
+L00047,2026-07-03,1.1.5,A05,SUBCONTRATO,1250.05,MED-A05-2026-S27,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00048,2026-07-03,1.9,,INDIRETO,40264.08,ADM-2026-S27,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00049,2026-07-06,1.2.2,A07,EQUIPAMENTO,3595.22,MOB-ESC-01-260706,LocaBahia Equipamentos,Mobilização ESC-01
+L00050,2026-07-06,1.2.2,A07,EQUIPAMENTO,1698.0,MOB-CAM-01-260706,LocaBahia Equipamentos,Mobilização CAM-01
+L00051,2026-07-06,1.2.2,A07,EQUIPAMENTO,1826.22,MOB-CAM-02-260706,Guindastes São Francisco,Mobilização CAM-02
+L00052,2026-07-06,1.2.2,A07,EQUIPAMENTO,1692.83,MOB-CAM-03-260706,Guindastes São Francisco,Mobilização CAM-03
+L00053,2026-07-06,1.2.2,A07,EQUIPAMENTO,1752.25,MOB-ROL-01-260706,LocaBahia Equipamentos,Mobilização ROL-01
+L00054,2026-07-10,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S28,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00055,2026-07-10,1.2.2,A07,MAO_DE_OBRA,14846.4,FOLHA-2026-S28,,Mão de obra própria: Terraplenagem e drenagem
+L00056,2026-07-10,1.2.2,A07,MATERIAL,14959.95,RM-A07-BRI-2026-S28,,Requisição de material: Brita graduada
+L00057,2026-07-10,1.2.2,A07,EQUIPAMENTO,7190.45,LOC-ESC-01-2026-S28,LocaBahia Equipamentos,Locação ESC-01 (5 diárias)
+L00058,2026-07-10,1.2.2,A07,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S28,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00059,2026-07-10,1.2.2,A07,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S28,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00060,2026-07-10,1.2.2,A07,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S28,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00061,2026-07-10,1.2.2,A07,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S28,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00062,2026-07-10,1.9,,INDIRETO,53094.89,ADM-2026-S28,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00063,2026-07-17,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S29,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00064,2026-07-17,1.2.2,A07,MAO_DE_OBRA,14788.8,FOLHA-2026-S29,,Mão de obra própria: Terraplenagem e drenagem
+L00065,2026-07-17,1.2.2,A07,MATERIAL,10752.43,RM-A07-BRI-2026-S29,,Requisição de material: Brita graduada
+L00066,2026-07-17,1.2.2,A07,EQUIPAMENTO,7190.45,LOC-ESC-01-2026-S29,LocaBahia Equipamentos,Locação ESC-01 (5 diárias)
+L00067,2026-07-17,1.2.2,A07,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S29,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00068,2026-07-17,1.2.2,A07,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S29,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00069,2026-07-17,1.2.2,A07,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S29,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00070,2026-07-17,1.2.2,A07,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S29,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00071,2026-07-17,1.9,,INDIRETO,53332.97,ADM-2026-S29,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00072,2026-07-24,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S30,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00073,2026-07-24,1.2.2,A07,MAO_DE_OBRA,14788.8,FOLHA-2026-S30,,Mão de obra própria: Terraplenagem e drenagem
+L00074,2026-07-24,1.2.2,A07,MATERIAL,17504.69,RM-A07-BRI-2026-S30,,Requisição de material: Brita graduada
+L00075,2026-07-24,1.2.2,A07,EQUIPAMENTO,7190.45,LOC-ESC-01-2026-S30,LocaBahia Equipamentos,Locação ESC-01 (5 diárias)
+L00076,2026-07-24,1.2.2,A07,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S30,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00077,2026-07-24,1.2.2,A07,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S30,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00078,2026-07-24,1.2.2,A07,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S30,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00079,2026-07-24,1.2.2,A07,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S30,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00080,2026-07-24,1.9,,INDIRETO,51379.98,ADM-2026-S30,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00081,2026-07-31,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S31,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00082,2026-07-31,1.2.2,A07,MAO_DE_OBRA,14073.6,FOLHA-2026-S31,,Mão de obra própria: Terraplenagem e drenagem
+L00083,2026-07-31,1.2.2,A07,MATERIAL,12728.54,RM-A07-BRI-2026-S31,,Requisição de material: Brita graduada
+L00084,2026-07-31,1.2.2,A07,EQUIPAMENTO,7190.45,LOC-ESC-01-2026-S31,LocaBahia Equipamentos,Locação ESC-01 (5 diárias)
+L00085,2026-07-31,1.2.2,A07,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S31,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00086,2026-07-31,1.2.2,A07,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S31,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00087,2026-07-31,1.2.2,A07,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S31,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00088,2026-07-31,1.2.2,A07,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S31,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00089,2026-07-31,1.9,,INDIRETO,50849.38,ADM-2026-S31,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00090,2026-08-07,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S32,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00091,2026-08-07,1.2.2,A07,MAO_DE_OBRA,12689.6,FOLHA-2026-S32,,Mão de obra própria: Terraplenagem e drenagem
+L00092,2026-08-07,1.2.2,A07,MATERIAL,14456.57,RM-A07-BRI-2026-S32,,Requisição de material: Brita graduada
+L00093,2026-08-07,1.2.2,A07,EQUIPAMENTO,7190.45,LOC-ESC-01-2026-S32,LocaBahia Equipamentos,Locação ESC-01 (5 diárias)
+L00094,2026-08-07,1.2.2,A07,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S32,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00095,2026-08-07,1.2.2,A07,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S32,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00096,2026-08-07,1.2.2,A07,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S32,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00097,2026-08-07,1.2.2,A07,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S32,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00098,2026-08-07,1.9,,INDIRETO,51674.38,ADM-2026-S32,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00099,2026-08-11,1.5.1,A23,EQUIPAMENTO,1814.77,MOB-ROL-02-260811,LocaBahia Equipamentos,Mobilização ROL-02
+L00100,2026-08-11,1.2.3,A08,EQUIPAMENTO,5051.65,MOB-BET-01-260811,LocaBahia Equipamentos,Mobilização BET-01
+L00101,2026-08-11,1.2.3,A08,EQUIPAMENTO,2030.18,MOB-RET-01-260811,LocaBahia Equipamentos,Mobilização RET-01
+L00102,2026-08-11,1.2.3,A08,EQUIPAMENTO,1926.45,MOB-RET-02-260811,LocaBahia Equipamentos,Mobilização RET-02
+L00103,2026-08-14,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S33,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00104,2026-08-14,1.2.2,A07,MAO_DE_OBRA,1168.2,FOLHA-2026-S33,,Mão de obra própria: Terraplenagem e drenagem
+L00105,2026-08-14,1.2.2,A07,MATERIAL,1496.76,RM-A07-BRI-2026-S33,,Requisição de material: Brita graduada
+L00106,2026-08-14,1.2.2,A07,EQUIPAMENTO,1438.09,LOC-ESC-01-2026-S33,LocaBahia Equipamentos,Locação ESC-01 (1 diárias)
+L00107,2026-08-14,1.2.2,A07,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S33,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00108,2026-08-14,1.2.2,A07,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S33,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00109,2026-08-14,1.2.2,A07,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S33,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00110,2026-08-14,1.2.2,A07,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S33,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00111,2026-08-14,1.5.1,A23,EQUIPAMENTO,2903.64,LOC-ROL-02-2026-S33,LocaBahia Equipamentos,Locação ROL-02 (4 diárias)
+L00112,2026-08-14,1.2.3,A08,EQUIPAMENTO,8082.64,LOC-BET-01-2026-S33,LocaBahia Equipamentos,Locação BET-01 (4 diárias)
+L00113,2026-08-14,1.2.3,A08,EQUIPAMENTO,3248.28,LOC-RET-01-2026-S33,LocaBahia Equipamentos,Locação RET-01 (4 diárias)
+L00114,2026-08-14,1.2.3,A08,EQUIPAMENTO,3082.32,LOC-RET-02-2026-S33,LocaBahia Equipamentos,Locação RET-02 (4 diárias)
+L00115,2026-08-14,1.9,,INDIRETO,53322.53,ADM-2026-S33,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00116,2026-08-21,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S34,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00117,2026-08-21,1.2.3,A08,MAO_DE_OBRA,36220.8,FOLHA-2026-S34,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00118,2026-08-21,1.5.1,A23,MAO_DE_OBRA,17312.0,FOLHA-2026-S34,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00119,2026-08-21,1.6.1,A32,SUBCONTRATO,63569.79,MED-A32-2026-S34,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00120,2026-08-21,1.2.3,A08,MATERIAL,28301.98,RM-A08-CON-2026-S34,,Requisição de material: Concreto usinado fck 30 MPa
+L00121,2026-08-21,1.2.3,A08,MATERIAL,35111.28,RM-A08-ACO-2026-S34,,Requisição de material: Aço CA-50 cortado e dobrado
+L00122,2026-08-21,1.2.3,A08,MATERIAL,9213.8,RM-A08-FOR-2026-S34,,Requisição de material: Fôrma de madeira compensada
+L00123,2026-08-21,1.5.1,A23,MATERIAL,81796.2,RM-A23-CCR-2026-S34,,Requisição de material: Pavimento de concreto compactado a rolo
+L00124,2026-08-21,1.5.1,A23,MATERIAL,34412.96,RM-A23-BRI-2026-S34,,Requisição de material: Brita graduada
+L00125,2026-08-21,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S34,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00126,2026-08-21,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S34,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00127,2026-08-21,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S34,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00128,2026-08-21,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S34,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00129,2026-08-21,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S34,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00130,2026-08-21,1.2.3,A08,EQUIPAMENTO,10103.3,LOC-BET-01-2026-S34,LocaBahia Equipamentos,Locação BET-01 (5 diárias)
+L00131,2026-08-21,1.2.3,A08,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S34,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00132,2026-08-21,1.5.1,A23,EQUIPAMENTO,3852.9,LOC-RET-02-2026-S34,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00133,2026-08-21,1.9,,INDIRETO,50480.05,ADM-2026-S34,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00134,2026-08-28,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S35,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00135,2026-08-28,1.2.3,A08,MAO_DE_OBRA,35779.2,FOLHA-2026-S35,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00136,2026-08-28,1.5.1,A23,MAO_DE_OBRA,45440.0,FOLHA-2026-S35,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00137,2026-08-28,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S35,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00138,2026-08-28,1.2.3,A08,MATERIAL,30021.54,RM-A08-CON-2026-S35,,Requisição de material: Concreto usinado fck 30 MPa
+L00139,2026-08-28,1.2.3,A08,MATERIAL,37134.92,RM-A08-ACO-2026-S35,,Requisição de material: Aço CA-50 cortado e dobrado
+L00140,2026-08-28,1.2.3,A08,MATERIAL,9698.01,RM-A08-FOR-2026-S35,,Requisição de material: Fôrma de madeira compensada
+L00141,2026-08-28,1.5.1,A23,MATERIAL,220755.0,RM-A23-CCR-2026-S35,,Requisição de material: Pavimento de concreto compactado a rolo
+L00142,2026-08-28,1.5.1,A23,MATERIAL,93343.92,RM-A23-BRI-2026-S35,,Requisição de material: Brita graduada
+L00143,2026-08-28,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S35,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00144,2026-08-28,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S35,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00145,2026-08-28,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S35,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00146,2026-08-28,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S35,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00147,2026-08-28,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S35,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00148,2026-08-28,1.2.3,A08,EQUIPAMENTO,10103.3,LOC-BET-01-2026-S35,LocaBahia Equipamentos,Locação BET-01 (5 diárias)
+L00149,2026-08-28,1.2.3,A08,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S35,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00150,2026-08-28,1.5.1,A23,EQUIPAMENTO,3852.9,LOC-RET-02-2026-S35,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00151,2026-08-28,1.9,,INDIRETO,53406.91,ADM-2026-S35,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00152,2026-09-04,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S36,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00153,2026-09-04,1.2.3,A08,MAO_DE_OBRA,35520.0,FOLHA-2026-S36,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00154,2026-09-04,1.5.1,A23,MAO_DE_OBRA,44332.0,FOLHA-2026-S36,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00155,2026-09-04,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S36,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00156,2026-09-04,1.2.3,A08,MATERIAL,24485.54,RM-A08-CON-2026-S36,,Requisição de material: Concreto usinado fck 30 MPa
+L00157,2026-09-04,1.2.3,A08,MATERIAL,30287.2,RM-A08-ACO-2026-S36,,Requisição de material: Aço CA-50 cortado e dobrado
+L00158,2026-09-04,1.2.3,A08,MATERIAL,7909.69,RM-A08-FOR-2026-S36,,Requisição de material: Fôrma de madeira compensada
+L00159,2026-09-04,1.5.1,A23,MATERIAL,194663.7,RM-A23-CCR-2026-S36,,Requisição de material: Pavimento de concreto compactado a rolo
+L00160,2026-09-04,1.5.1,A23,MATERIAL,82387.55,RM-A23-BRI-2026-S36,,Requisição de material: Brita graduada
+L00161,2026-09-04,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S36,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00162,2026-09-04,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S36,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00163,2026-09-04,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S36,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00164,2026-09-04,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S36,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00165,2026-09-04,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S36,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00166,2026-09-04,1.2.3,A08,EQUIPAMENTO,10103.3,LOC-BET-01-2026-S36,LocaBahia Equipamentos,Locação BET-01 (5 diárias)
+L00167,2026-09-04,1.2.3,A08,EQUIPAMENTO,3315.72,LOC-RET-01-2026-S36,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00168,2026-09-04,1.5.1,A23,EQUIPAMENTO,744.63,LOC-RET-01-2026-S36,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00169,2026-09-04,1.5.1,A23,EQUIPAMENTO,3022.84,LOC-RET-02-2026-S36,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00170,2026-09-04,1.2.3,A08,EQUIPAMENTO,830.06,LOC-RET-02-2026-S36,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00171,2026-09-04,1.9,,INDIRETO,52826.12,ADM-2026-S36,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00172,2026-09-11,1.1.5,A05,SUBCONTRATO,1250.05,MED-A05-2026-S37,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00173,2026-09-11,1.2.3,A08,MAO_DE_OBRA,27792.0,FOLHA-2026-S37,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00174,2026-09-11,1.5.1,A23,MAO_DE_OBRA,35188.0,FOLHA-2026-S37,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00175,2026-09-11,1.6.1,A32,SUBCONTRATO,127139.59,MED-A32-2026-S37,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00176,2026-09-11,1.2.3,A08,MATERIAL,8174.28,RM-A08-CON-2026-S37,,Requisição de material: Concreto usinado fck 30 MPa
+L00177,2026-09-11,1.2.3,A08,MATERIAL,10111.11,RM-A08-ACO-2026-S37,,Requisição de material: Aço CA-50 cortado e dobrado
+L00178,2026-09-11,1.2.3,A08,MATERIAL,2639.77,RM-A08-FOR-2026-S37,,Requisição de material: Fôrma de madeira compensada
+L00179,2026-09-11,1.5.1,A23,MATERIAL,123718.97,RM-A23-CCR-2026-S37,,Requisição de material: Pavimento de concreto compactado a rolo
+L00180,2026-09-11,1.5.1,A23,MATERIAL,52474.1,RM-A23-BRI-2026-S37,,Requisição de material: Brita graduada
+L00181,2026-09-11,1.5.1,A23,EQUIPAMENTO,2716.8,LOC-CAM-01-2026-S37,LocaBahia Equipamentos,Locação CAM-01 (4 diárias)
+L00182,2026-09-11,1.5.1,A23,EQUIPAMENTO,2921.96,LOC-CAM-02-2026-S37,Guindastes São Francisco,Locação CAM-02 (4 diárias)
+L00183,2026-09-11,1.5.1,A23,EQUIPAMENTO,2708.52,LOC-CAM-03-2026-S37,Guindastes São Francisco,Locação CAM-03 (4 diárias)
+L00184,2026-09-11,1.5.1,A23,EQUIPAMENTO,2803.6,LOC-ROL-01-2026-S37,LocaBahia Equipamentos,Locação ROL-01 (4 diárias)
+L00185,2026-09-11,1.5.1,A23,EQUIPAMENTO,2903.64,LOC-ROL-02-2026-S37,LocaBahia Equipamentos,Locação ROL-02 (4 diárias)
+L00186,2026-09-11,1.2.3,A08,EQUIPAMENTO,8082.64,LOC-BET-01-2026-S37,LocaBahia Equipamentos,Locação BET-01 (4 diárias)
+L00187,2026-09-11,1.2.3,A08,EQUIPAMENTO,3248.28,LOC-RET-01-2026-S37,LocaBahia Equipamentos,Locação RET-01 (4 diárias)
+L00188,2026-09-11,1.5.1,A23,EQUIPAMENTO,3082.32,LOC-RET-02-2026-S37,LocaBahia Equipamentos,Locação RET-02 (4 diárias)
+L00189,2026-09-11,1.9,,INDIRETO,40956.41,ADM-2026-S37,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00190,2026-09-18,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S38,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00191,2026-09-18,1.2.3,A08,MAO_DE_OBRA,34454.4,FOLHA-2026-S38,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00192,2026-09-18,1.5.1,A23,MAO_DE_OBRA,44884.0,FOLHA-2026-S38,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00193,2026-09-18,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S38,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00194,2026-09-18,1.2.3,A08,MATERIAL,27930.41,RM-A08-CON-2026-S38,,Requisição de material: Concreto usinado fck 30 MPa
+L00195,2026-09-18,1.2.3,A08,MATERIAL,34548.32,RM-A08-ACO-2026-S38,,Requisição de material: Aço CA-50 cortado e dobrado
+L00196,2026-09-18,1.2.3,A08,MATERIAL,9019.16,RM-A08-FOR-2026-S38,,Requisição de material: Fôrma de madeira compensada
+L00197,2026-09-18,1.5.1,A23,MATERIAL,180244.08,RM-A23-CCR-2026-S38,,Requisição de material: Pavimento de concreto compactado a rolo
+L00198,2026-09-18,1.5.1,A23,MATERIAL,76100.7,RM-A23-BRI-2026-S38,,Requisição de material: Brita graduada
+L00199,2026-09-18,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S38,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00200,2026-09-18,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S38,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00201,2026-09-18,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S38,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00202,2026-09-18,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S38,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00203,2026-09-18,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S38,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00204,2026-09-18,1.2.3,A08,EQUIPAMENTO,10103.3,LOC-BET-01-2026-S38,LocaBahia Equipamentos,Locação BET-01 (5 diárias)
+L00205,2026-09-18,1.2.3,A08,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S38,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00206,2026-09-18,1.5.1,A23,EQUIPAMENTO,3852.9,LOC-RET-02-2026-S38,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00207,2026-09-18,1.9,,INDIRETO,52768.66,ADM-2026-S38,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00208,2026-09-25,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S39,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00209,2026-09-25,1.2.3,A08,MAO_DE_OBRA,33638.4,FOLHA-2026-S39,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00210,2026-09-25,1.5.1,A23,MAO_DE_OBRA,44612.0,FOLHA-2026-S39,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00211,2026-09-25,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S39,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00212,2026-09-25,1.2.3,A08,MATERIAL,24681.85,RM-A08-CON-2026-S39,,Requisição de material: Concreto usinado fck 30 MPa
+L00213,2026-09-25,1.2.3,A08,MATERIAL,30530.03,RM-A08-ACO-2026-S39,,Requisição de material: Aço CA-50 cortado e dobrado
+L00214,2026-09-25,1.2.3,A08,MATERIAL,7970.15,RM-A08-FOR-2026-S39,,Requisição de material: Fôrma de madeira compensada
+L00215,2026-09-25,1.5.1,A23,MATERIAL,198922.37,RM-A23-CCR-2026-S39,,Requisição de material: Pavimento de concreto compactado a rolo
+L00216,2026-09-25,1.5.1,A23,MATERIAL,83902.01,RM-A23-BRI-2026-S39,,Requisição de material: Brita graduada
+L00217,2026-09-25,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S39,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00218,2026-09-25,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S39,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00219,2026-09-25,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S39,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00220,2026-09-25,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S39,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00221,2026-09-25,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S39,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00222,2026-09-25,1.2.3,A08,EQUIPAMENTO,10103.3,LOC-BET-01-2026-S39,LocaBahia Equipamentos,Locação BET-01 (5 diárias)
+L00223,2026-09-25,1.2.3,A08,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S39,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00224,2026-09-25,1.5.1,A23,EQUIPAMENTO,3852.9,LOC-RET-02-2026-S39,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00225,2026-09-25,1.9,,INDIRETO,53458.96,ADM-2026-S39,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00226,2026-10-02,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S40,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00227,2026-10-02,1.2.3,A08,MAO_DE_OBRA,28191.2,FOLHA-2026-S40,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00228,2026-10-02,1.5.1,A23,MAO_DE_OBRA,43884.0,FOLHA-2026-S40,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00229,2026-10-02,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S40,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00230,2026-10-02,1.2.3,A08,MATERIAL,25731.35,RM-A08-CON-2026-S40,,Requisição de material: Concreto usinado fck 30 MPa
+L00231,2026-10-02,1.2.3,A08,MATERIAL,31828.2,RM-A08-ACO-2026-S40,,Requisição de material: Aço CA-50 cortado e dobrado
+L00232,2026-10-02,1.2.3,A08,MATERIAL,8309.05,RM-A08-FOR-2026-S40,,Requisição de material: Fôrma de madeira compensada
+L00233,2026-10-02,1.5.1,A23,MATERIAL,207047.33,RM-A23-CCR-2026-S40,,Requisição de material: Pavimento de concreto compactado a rolo
+L00234,2026-10-02,1.5.1,A23,MATERIAL,87530.97,RM-A23-BRI-2026-S40,,Requisição de material: Brita graduada
+L00235,2026-10-02,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S40,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00236,2026-10-02,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S40,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00237,2026-10-02,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S40,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00238,2026-10-02,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S40,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00239,2026-10-02,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S40,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00240,2026-10-02,1.2.3,A08,EQUIPAMENTO,10103.3,LOC-BET-01-2026-S40,LocaBahia Equipamentos,Locação BET-01 (5 diárias)
+L00241,2026-10-02,1.2.3,A08,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S40,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00242,2026-10-02,1.5.1,A23,EQUIPAMENTO,3852.9,LOC-RET-02-2026-S40,LocaBahia Equipamentos,Locação RET-02 (5 diárias)
+L00243,2026-10-02,1.9,,INDIRETO,51582.46,ADM-2026-S40,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00244,2026-10-09,1.3.1,A09,EQUIPAMENTO,10713.3,MOB-GUI-01-261009,LocaBahia Equipamentos,Mobilização GUI-01
+L00245,2026-10-09,1.3.1,A09,EQUIPAMENTO,969.93,MOB-PTA-01-261009,LocaBahia Equipamentos,Mobilização PTA-01
+L00246,2026-10-09,1.3.1,A09,EQUIPAMENTO,1032.75,MOB-PTA-02-261009,LocaBahia Equipamentos,Mobilização PTA-02
+L00247,2026-10-09,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S41,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00248,2026-10-09,1.2.3,A08,MAO_DE_OBRA,1947.0,FOLHA-2026-S41,,"Mão de obra própria: Fundações (blocos, sapatas e vigas baldrame)"
+L00249,2026-10-09,1.3.1,A09,SUBCONTRATO,11082.83,MED-A09-2026-S41,Empreiteiro,Medição de empreitada: Montagem da estrutura metálica
+L00250,2026-10-09,1.5.1,A23,MAO_DE_OBRA,43584.0,FOLHA-2026-S41,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00251,2026-10-09,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S41,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00252,2026-10-09,1.2.3,A08,MATERIAL,1855.03,RM-A08-CON-2026-S41,,Requisição de material: Concreto usinado fck 30 MPa
+L00253,2026-10-09,1.2.3,A08,MATERIAL,2294.56,RM-A08-ACO-2026-S41,,Requisição de material: Aço CA-50 cortado e dobrado
+L00254,2026-10-09,1.2.3,A08,MATERIAL,599.02,RM-A08-FOR-2026-S41,,Requisição de material: Fôrma de madeira compensada
+L00255,2026-10-09,1.5.1,A23,MATERIAL,173214.58,RM-A23-CCR-2026-S41,,Requisição de material: Pavimento de concreto compactado a rolo
+L00256,2026-10-09,1.5.1,A23,MATERIAL,73426.1,RM-A23-BRI-2026-S41,,Requisição de material: Brita graduada
+L00257,2026-10-09,1.3.1,A09,MATERIAL,121301.09,RM-A09-EMT-2026-S41,,Requisição de material: Estrutura metálica fabricada
+L00258,2026-10-09,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S41,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00259,2026-10-09,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S41,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00260,2026-10-09,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S41,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00261,2026-10-09,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S41,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00262,2026-10-09,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S41,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00263,2026-10-09,1.2.3,A08,EQUIPAMENTO,2020.66,LOC-BET-01-2026-S41,LocaBahia Equipamentos,Locação BET-01 (1 diárias)
+L00264,2026-10-09,1.2.3,A08,EQUIPAMENTO,312.92,LOC-RET-01-2026-S41,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00265,2026-10-09,1.5.1,A23,EQUIPAMENTO,3747.43,LOC-RET-01-2026-S41,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00266,2026-10-09,1.5.1,A23,EQUIPAMENTO,770.58,LOC-RET-02-2026-S41,LocaBahia Equipamentos,Locação RET-02 (1 diárias)
+L00267,2026-10-09,1.3.1,A09,EQUIPAMENTO,4285.32,LOC-GUI-01-2026-S41,LocaBahia Equipamentos,Locação GUI-01 (1 diárias)
+L00268,2026-10-09,1.3.1,A09,EQUIPAMENTO,387.97,LOC-PTA-01-2026-S41,LocaBahia Equipamentos,Locação PTA-01 (1 diárias)
+L00269,2026-10-09,1.3.1,A09,EQUIPAMENTO,413.1,LOC-PTA-02-2026-S41,LocaBahia Equipamentos,Locação PTA-02 (1 diárias)
+L00270,2026-10-09,1.9,,INDIRETO,52017.3,ADM-2026-S41,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00271,2026-10-16,1.1.5,A05,SUBCONTRATO,1250.05,MED-A05-2026-S42,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00272,2026-10-16,1.3.1,A09,SUBCONTRATO,32828.25,MED-A09-2026-S42,Empreiteiro,Medição de empreitada: Montagem da estrutura metálica
+L00273,2026-10-16,1.5.1,A23,MAO_DE_OBRA,34824.0,FOLHA-2026-S42,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00274,2026-10-16,1.6.1,A32,SUBCONTRATO,127139.59,MED-A32-2026-S42,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00275,2026-10-16,1.3.1,A09,MATERIAL,359303.73,RM-A09-EMT-2026-S42,,Requisição de material: Estrutura metálica fabricada
+L00276,2026-10-16,1.5.1,A23,MATERIAL,151095.95,RM-A23-CCR-2026-S42,,Requisição de material: Pavimento de concreto compactado a rolo
+L00277,2026-10-16,1.5.1,A23,MATERIAL,64049.96,RM-A23-BRI-2026-S42,,Requisição de material: Brita graduada
+L00278,2026-10-16,1.5.1,A23,EQUIPAMENTO,2716.8,LOC-CAM-01-2026-S42,LocaBahia Equipamentos,Locação CAM-01 (4 diárias)
+L00279,2026-10-16,1.5.1,A23,EQUIPAMENTO,2921.96,LOC-CAM-02-2026-S42,Guindastes São Francisco,Locação CAM-02 (4 diárias)
+L00280,2026-10-16,1.5.1,A23,EQUIPAMENTO,2708.52,LOC-CAM-03-2026-S42,Guindastes São Francisco,Locação CAM-03 (4 diárias)
+L00281,2026-10-16,1.5.1,A23,EQUIPAMENTO,2803.6,LOC-ROL-01-2026-S42,LocaBahia Equipamentos,Locação ROL-01 (4 diárias)
+L00282,2026-10-16,1.5.1,A23,EQUIPAMENTO,2903.64,LOC-ROL-02-2026-S42,LocaBahia Equipamentos,Locação ROL-02 (4 diárias)
+L00283,2026-10-16,1.5.1,A23,EQUIPAMENTO,3248.28,LOC-RET-01-2026-S42,LocaBahia Equipamentos,Locação RET-01 (4 diárias)
+L00284,2026-10-16,1.3.1,A09,EQUIPAMENTO,17141.28,LOC-GUI-01-2026-S42,LocaBahia Equipamentos,Locação GUI-01 (4 diárias)
+L00285,2026-10-16,1.3.1,A09,EQUIPAMENTO,1551.88,LOC-PTA-01-2026-S42,LocaBahia Equipamentos,Locação PTA-01 (4 diárias)
+L00286,2026-10-16,1.3.1,A09,EQUIPAMENTO,1652.4,LOC-PTA-02-2026-S42,LocaBahia Equipamentos,Locação PTA-02 (4 diárias)
+L00287,2026-10-16,1.9,,INDIRETO,42301.07,ADM-2026-S42,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00288,2026-10-23,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S43,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00289,2026-10-23,1.3.1,A09,SUBCONTRATO,42452.1,MED-A09-2026-S43,Empreiteiro,Medição de empreitada: Montagem da estrutura metálica
+L00290,2026-10-23,1.5.1,A23,MAO_DE_OBRA,45048.0,FOLHA-2026-S43,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00291,2026-10-23,1.6.1,A32,SUBCONTRATO,158924.49,MED-A32-2026-S43,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00292,2026-10-23,1.3.1,A09,MATERIAL,464636.37,RM-A09-EMT-2026-S43,,Requisição de material: Estrutura metálica fabricada
+L00293,2026-10-23,1.5.1,A23,MATERIAL,172705.37,RM-A23-CCR-2026-S43,,Requisição de material: Pavimento de concreto compactado a rolo
+L00294,2026-10-23,1.5.1,A23,MATERIAL,73210.25,RM-A23-BRI-2026-S43,,Requisição de material: Brita graduada
+L00295,2026-10-23,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S43,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00296,2026-10-23,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S43,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00297,2026-10-23,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S43,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00298,2026-10-23,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S43,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00299,2026-10-23,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S43,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00300,2026-10-23,1.5.1,A23,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S43,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00301,2026-10-23,1.3.1,A09,EQUIPAMENTO,21426.6,LOC-GUI-01-2026-S43,LocaBahia Equipamentos,Locação GUI-01 (5 diárias)
+L00302,2026-10-23,1.3.1,A09,EQUIPAMENTO,1939.85,LOC-PTA-01-2026-S43,LocaBahia Equipamentos,Locação PTA-01 (5 diárias)
+L00303,2026-10-23,1.3.1,A09,EQUIPAMENTO,2065.5,LOC-PTA-02-2026-S43,LocaBahia Equipamentos,Locação PTA-02 (5 diárias)
+L00304,2026-10-23,1.9,,INDIRETO,51244.07,ADM-2026-S43,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00305,2026-10-30,1.1.5,A05,SUBCONTRATO,1562.56,MED-A05-2026-S44,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00306,2026-10-30,1.3.1,A09,SUBCONTRATO,46336.1,MED-A09-2026-S44,Empreiteiro,Medição de empreitada: Montagem da estrutura metálica
+L00307,2026-10-30,1.5.1,A23,MAO_DE_OBRA,44000.0,FOLHA-2026-S44,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00308,2026-10-30,1.6.1,A32,SUBCONTRATO,127139.59,MED-A32-2026-S44,Contratada,Medição de serviço contratado: Implantação e parametrização do TOS
+L00309,2026-10-30,1.3.1,A09,MATERIAL,507146.49,RM-A09-EMT-2026-S44,,Requisição de material: Estrutura metálica fabricada
+L00310,2026-10-30,1.5.1,A23,MATERIAL,191803.13,RM-A23-CCR-2026-S44,,Requisição de material: Pavimento de concreto compactado a rolo
+L00311,2026-10-30,1.5.1,A23,MATERIAL,81305.84,RM-A23-BRI-2026-S44,,Requisição de material: Brita graduada
+L00312,2026-10-30,1.5.1,A23,EQUIPAMENTO,3396.0,LOC-CAM-01-2026-S44,LocaBahia Equipamentos,Locação CAM-01 (5 diárias)
+L00313,2026-10-30,1.5.1,A23,EQUIPAMENTO,3652.45,LOC-CAM-02-2026-S44,Guindastes São Francisco,Locação CAM-02 (5 diárias)
+L00314,2026-10-30,1.5.1,A23,EQUIPAMENTO,3385.65,LOC-CAM-03-2026-S44,Guindastes São Francisco,Locação CAM-03 (5 diárias)
+L00315,2026-10-30,1.5.1,A23,EQUIPAMENTO,3504.5,LOC-ROL-01-2026-S44,LocaBahia Equipamentos,Locação ROL-01 (5 diárias)
+L00316,2026-10-30,1.5.1,A23,EQUIPAMENTO,3629.55,LOC-ROL-02-2026-S44,LocaBahia Equipamentos,Locação ROL-02 (5 diárias)
+L00317,2026-10-30,1.5.1,A23,EQUIPAMENTO,4060.35,LOC-RET-01-2026-S44,LocaBahia Equipamentos,Locação RET-01 (5 diárias)
+L00318,2026-10-30,1.3.1,A09,EQUIPAMENTO,21426.6,LOC-GUI-01-2026-S44,LocaBahia Equipamentos,Locação GUI-01 (5 diárias)
+L00319,2026-10-30,1.3.1,A09,EQUIPAMENTO,1939.85,LOC-PTA-01-2026-S44,LocaBahia Equipamentos,Locação PTA-01 (5 diárias)
+L00320,2026-10-30,1.3.1,A09,EQUIPAMENTO,2065.5,LOC-PTA-02-2026-S44,LocaBahia Equipamentos,Locação PTA-02 (5 diárias)
+L00321,2026-10-30,1.9,,INDIRETO,52533.18,ADM-2026-S44,,"Administração local (equipe de gestão, canteiro, consumos)"
+L00322,2026-11-06,1.1.5,A05,SUBCONTRATO,1250.05,MED-A05-2026-S45,Contratada,Medição de serviço contratado: Fabricação dos equipamentos de processo (acompanhamento do fornecedor)
+L00323,2026-11-06,1.3.1,A09,SUBCONTRATO,41522.71,MED-A09-2026-S45,Empreiteiro,Medição de empreitada: Montagem da estrutura metálica
+L00324,2026-11-06,1.5.1,A23,MAO_DE_OBRA,35484.0,FOLHA-2026-S45,,Mão de obra própria: Pavimento pesado do pátio de contêineres
+L00325,2026-11-06,1.3.1,A09,MATERIAL,454464.23,RM-A09-EMT-2026-S45,,Requisição de material: Estrutura metálica fabricada
+L00326,2026-11-06,1.5.1,A23,MATERIAL,169614.04,RM-A23-CCR-2026-S45,,Requisição de material: Pavimento de concreto compactado a rolo
+L00327,2026-11-06,1.5.1,A23,MATERIAL,71899.83,RM-A23-BRI-2026-S45,,Requisição de material: Brita graduada
+L00328,2026-11-06,1.5.1,A23,EQUIPAMENTO,2716.8,LOC-CAM-01-2026-S45,LocaBahia Equipamentos,Locação CAM-01 (4 diárias)
+L00329,2026-11-06,1.5.1,A23,EQUIPAMENTO,2921.96,LOC-CAM-02-2026-S45,Guindastes São Francisco,Locação CAM-02 (4 diárias)
+L00330,2026-11-06,1.5.1,A23,EQUIPAMENTO,2708.52,LOC-CAM-03-2026-S45,Guindastes São Francisco,Locação CAM-03 (4 diárias)
+L00331,2026-11-06,1.5.1,A23,EQUIPAMENTO,2803.6,LOC-ROL-01-2026-S45,LocaBahia Equipamentos,Locação ROL-01 (4 diárias)
+L00332,2026-11-06,1.5.1,A23,EQUIPAMENTO,2903.64,LOC-ROL-02-2026-S45,LocaBahia Equipamentos,Locação ROL-02 (4 diárias)
+L00333,2026-11-06,1.5.1,A23,EQUIPAMENTO,3248.28,LOC-RET-01-2026-S45,LocaBahia Equipamentos,Locação RET-01 (4 diárias)
+L00334,2026-11-06,1.3.1,A09,EQUIPAMENTO,17141.28,LOC-GUI-01-2026-S45,LocaBahia Equipamentos,Locação GUI-01 (4 diárias)
+L00335,2026-11-06,1.3.1,A09,EQUIPAMENTO,1551.88,LOC-PTA-01-2026-S45,LocaBahia Equipamentos,Locação PTA-01 (4 diárias)
+L00336,2026-11-06,1.3.1,A09,EQUIPAMENTO,1652.4,LOC-PTA-02-2026-S45,LocaBahia Equipamentos,Locação PTA-02 (4 diárias)
+L00337,2026-11-06,1.9,,INDIRETO,42290.1,ADM-2026-S45,,"Administração local (equipe de gestão, canteiro, consumos)"

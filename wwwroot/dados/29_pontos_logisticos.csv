@@ -1,0 +1,12 @@
+id_ponto,nome_ponto,tipo_ponto,x_km,y_km,volume_t_mes,custo_frete_rs_t_km
+L01,Porto de Aratu,CLIENTE,-9,27,9800,0.64
+L02,Porto de Salvador,CLIENTE,-5,-4,4200,0.63
+L03,Camaçari,FORNECEDOR,27,33,7600,0.64
+L04,Dias d'Ávila,FORNECEDOR,17,48,1800,0.45
+L05,Feira de Santana,FORNECEDOR,-55,81,2900,0.57
+L06,Simões Filho,FORNECEDOR,3,20,2400,0.62
+L07,Santo Amaro,FORNECEDOR,-35,48,700,0.55
+L08,Salvador,CLIENTE,3,-1,1500,0.46
+TA,Terreno A: Candeias (escolhido),TERRENO_CANDIDATO,-13,38,,
+TB,Terreno B: Simões Filho,TERRENO_CANDIDATO,7,23,,
+TC,Terreno C: Camaçari,TERRENO_CANDIDATO,27,38,,

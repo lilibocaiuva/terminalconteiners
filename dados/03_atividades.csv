@@ -1,0 +1,40 @@
+id_atividade,codigo_eap,nome_atividade,fase,id_zona,unidade,quantidade_orcada,rup_orcada_hh_un,tipo_duracao,duracao_fixa_du,regime_execucao,preco_unitario_empreitada_rs,encarregado,ambiente,numero_lotes_inspecao
+A01,1.1.1,Projeto executivo civil e estrutural,Projetos e licenças,,%,100,,FIXA,20,CONTRATADA,,,INTERNO,0
+A02,1.1.2,Projeto de instalações e utilidades,Projetos e licenças,,%,100,,FIXA,18,CONTRATADA,,,INTERNO,0
+A03,1.1.3,Licenciamento ambiental e alvará de construção,Projetos e licenças,,%,100,,FIXA,35,CONTRATADA,,,INTERNO,0
+A04,1.1.4,Especificação técnica e compra dos equipamentos de processo,Projetos e licenças,,%,100,,FIXA,15,CONTRATADA,,,INTERNO,0
+A05,1.1.5,Fabricação dos equipamentos de processo (acompanhamento do fornecedor),Projetos e licenças,,%,100,,FIXA,120,CONTRATADA,,,INTERNO,0
+A06,1.2.1,Mobilização e instalação do canteiro,Canteiro e infraestrutura,CANTEIRO,m²,420,3.52,ESFORCO,,PROPRIA,,Nilton Sena,EXTERNO,4
+A07,1.2.2,Terraplenagem e drenagem,Canteiro e infraestrutura,TERRENO,m³,15310,0.128,ESFORCO,,PROPRIA,,Nilton Sena,EXTERNO,6
+A08,1.2.3,"Fundações (blocos, sapatas e vigas baldrame)",Canteiro e infraestrutura,GALPAO,m³,315,20.9,ESFORCO,,PROPRIA,,Nilton Sena,EXTERNO,8
+A09,1.3.1,Montagem da estrutura metálica,Estrutura e edificação,GALPAO,t,224,35.2,ESFORCO,,EMPREITADA,1353.19,Elza Barros,EXTERNO,9
+A10,1.3.2,Cobertura em telha termoacústica,Estrutura e edificação,GALPAO,m²,7350,0.484,ESFORCO,,EMPREITADA,16.75,Elza Barros,EXTERNO,6
+A11,1.3.3,Fechamento lateral,Estrutura e edificação,GALPAO,m²,3680,0.77,ESFORCO,,EMPREITADA,25.91,Elza Barros,EXTERNO,7
+A12,1.3.4,Piso industrial de concreto,Estrutura e edificação,GALPAO,m²,6440,0.99,ESFORCO,,PROPRIA,,Nilton Sena,INTERNO,8
+A13,1.3.5,"Pátio de manobras, acessos e pavimentação externa",Estrutura e edificação,PATIO,m²,9000,0.726,ESFORCO,,PROPRIA,,Nilton Sena,EXTERNO,10
+A14,1.3.6,"Áreas de apoio: alvenaria e estrutura (escritório, vestiários, refeitório)",Estrutura e edificação,APOIO,m²,1390,2.09,ESFORCO,,PROPRIA,,Reginaldo Cruz,EXTERNO,6
+A15,1.3.7,Áreas de apoio: revestimentos e acabamentos,Estrutura e edificação,APOIO,m²,2220,1.32,ESFORCO,,PROPRIA,,Reginaldo Cruz,INTERNO,7
+A16,1.3.8,Pintura geral e demarcação de piso,Estrutura e edificação,GALPAO,m²,6630,0.44,ESFORCO,,PROPRIA,,Reginaldo Cruz,INTERNO,6
+A17,1.4.1,"Subestação, transformadores e painéis principais",Instalações prediais e utilidades,UTIL,painéis,6,132.0,ESFORCO,,PROPRIA,,Vera Guedes,INTERNO,3
+A18,1.4.2,Infraestrutura elétrica e iluminação,Instalações prediais e utilidades,GALPAO,m,1750,1.87,ESFORCO,,PROPRIA,,Vera Guedes,INTERNO,6
+A19,1.4.3,Instalações hidrossanitárias e drenagem predial,Instalações prediais e utilidades,GALPAO,m,420,1.98,ESFORCO,,PROPRIA,,Vera Guedes,INTERNO,3
+A20,1.4.4,"Sistema de combate a incêndio (sprinklers, hidrantes e bombas)",Instalações prediais e utilidades,GALPAO,pontos,640,4.18,ESFORCO,,EMPREITADA,150.33,Vera Guedes,INTERNO,5
+A21,1.4.5,Utilidades: rede elétrica de média tensão do pátio,Instalações prediais e utilidades,UTIL,m,490,3.08,ESFORCO,,PROPRIA,,Vera Guedes,INTERNO,4
+A22,1.4.6,"Rede lógica, CFTV e controle de acesso",Instalações prediais e utilidades,GALPAO,pontos,156,4.84,ESFORCO,,PROPRIA,,Vera Guedes,INTERNO,3
+A23,1.5.1,Pavimento pesado do pátio de contêineres,Equipamentos de processo,PCH,m²,48000,0.462,ESFORCO,,PROPRIA,,Amaro Sodré,EXTERNO,12
+A24,1.5.2,Torres de iluminação e SPDA,Equipamentos de processo,PVZ,un,18,132.0,ESFORCO,,PROPRIA,,Célia Tourinho,EXTERNO,5
+A25,1.5.3,Tomadas reefer e rede elétrica do pátio,Equipamentos de processo,REF,pontos,320,12.1,ESFORCO,,PROPRIA,,Célia Tourinho,EXTERNO,6
+A26,1.5.4,Gates automatizados,Equipamentos de processo,GAT,faixa,7,330.0,ESFORCO,,PROPRIA,,Célia Tourinho,EXTERNO,4
+A27,1.5.5,Scanner e área de inspeção,Equipamentos de processo,ADU,un,2,572.0,ESFORCO,,PROPRIA,,Célia Tourinho,INTERNO,3
+A28,1.5.6,Montagem dos equipamentos de pátio,Equipamentos de processo,PCH,un,8,264.0,ESFORCO,,PROPRIA,,Amaro Sodré,EXTERNO,4
+A29,1.5.7,Demarcação de quadras e sinalização,Equipamentos de processo,PCH,m²,48000,0.04,ESFORCO,,PROPRIA,,Amaro Sodré,EXTERNO,4
+A30,1.5.8,Oficina de manutenção e posto de abastecimento,Equipamentos de processo,OFI,m²,900,7.48,ESFORCO,,PROPRIA,,Amaro Sodré,EXTERNO,8
+A31,1.5.9,"Rede de dados do pátio (fibra, RF, CFTV)",Equipamentos de processo,PVZ,pontos,260,9.24,ESFORCO,,PROPRIA,,Célia Tourinho,EXTERNO,6
+A32,1.6.1,Implantação e parametrização do TOS,Sistemas e pessoas,,%,100,,FIXA,45,CONTRATADA,,,INTERNO,0
+A33,1.6.2,Recrutamento e seleção da equipe operacional,Sistemas e pessoas,,%,100,,FIXA,30,CONTRATADA,,,INTERNO,0
+A34,1.6.3,Treinamento operacional,Sistemas e pessoas,,%,100,,FIXA,15,CONTRATADA,,,INTERNO,0
+A35,1.7.1,Comissionamento a frio,Comissionamento e partida,GALPAO,sistemas,28,35.2,ESFORCO,,PROPRIA,,Célia Tourinho,INTERNO,3
+A36,1.7.2,Testes integrados com carga,Comissionamento e partida,GALPAO,cenários,30,44.0,ESFORCO,,PROPRIA,,Célia Tourinho,INTERNO,3
+A37,1.7.3,"Vistorias, AVCB e licença de operação",Comissionamento e partida,,%,100,,FIXA,15,CONTRATADA,,,INTERNO,0
+A38,1.7.4,Partida assistida (ramp-up),Comissionamento e partida,GALPAO,%,100,,FIXA,20,CONTRATADA,,,INTERNO,0
+A39,1.7.5,Desmobilização do canteiro,Comissionamento e partida,CANTEIRO,m²,420,1.76,ESFORCO,,PROPRIA,,Reginaldo Cruz,EXTERNO,3

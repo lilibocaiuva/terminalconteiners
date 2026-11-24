@@ -1,0 +1,24 @@
+tabela,chave,campo,antes,depois,regra
+15_rdo_mao_de_obra,2026-05-25/A06/CAR,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-05-26/A06/CAR,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-05-29/A06/SER,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-08-20/A08/ARM,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-08-26/A08/CAR,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-09-30/A23/PED,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-10-05/A23/PED,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+15_rdo_mao_de_obra,2026-11-05/A23/PED,linha,duplicada,removida,"linha idêntica já apontada (data, atividade, função e valores iguais)"
+16_rdo_producao,2026-09-14/A23,quantidade_executada,5731.27,573.127,vírgula deslocada (valor 10x a mediana da atividade; valor/10 volta à faixa normal)
+16_rdo_producao,2026-09-16/A23,quantidade_executada,4266.83,426.683,vírgula deslocada (valor 10x a mediana da atividade; valor/10 volta à faixa normal)
+16_rdo_producao,2026-09-30/A08,quantidade_executada,89.66,8.966,vírgula deslocada (valor 10x a mediana da atividade; valor/10 volta à faixa normal)
+20_custos_apropriados,L00061,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.2/A07,atividade onde ROL-01 esteve apontado na semana (tabela 17)
+20_custos_apropriados,L00088,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.2/A07,atividade onde ROL-01 esteve apontado na semana (tabela 17)
+20_custos_apropriados,L00093,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.2/A07,atividade onde ESC-01 esteve apontado na semana (tabela 17)
+20_custos_apropriados,L00120,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.3/A08,atividade lida do próprio documento de requisição (RM-Axx-...)
+20_custos_apropriados,L00121,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.3/A08,atividade lida do próprio documento de requisição (RM-Axx-...)
+20_custos_apropriados,L00177,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.3/A08,atividade lida do próprio documento de requisição (RM-Axx-...)
+20_custos_apropriados,L00178,codigo_eap/id_atividade,DIVERSOS/vazio,1.2.3/A08,atividade lida do próprio documento de requisição (RM-Axx-...)
+20_custos_apropriados,L00275,codigo_eap/id_atividade,DIVERSOS/vazio,1.3.1/A09,atividade lida do próprio documento de requisição (RM-Axx-...)
+20_custos_apropriados,L00298,codigo_eap/id_atividade,DIVERSOS/vazio,1.5.1/A23,atividade onde ROL-01 esteve apontado na semana (tabela 17)
+21_plano_semanal,PK0052,causa_nao_cumprimento,'Terceiros ',TERCEIROS,"padronização (maiúsculas, sem espaços sobrando)"
+21_plano_semanal,PK0054,causa_nao_cumprimento,'chuva',CHUVA,"padronização (maiúsculas, sem espaços sobrando)"
+21_plano_semanal,PK0076,causa_nao_cumprimento,'Terceiros ',TERCEIROS,"padronização (maiúsculas, sem espaços sobrando)"

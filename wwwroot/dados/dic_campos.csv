@@ -1,0 +1,240 @@
+tabela,campo,tipo,unidade,descricao,dominio_e_observacoes
+01_projeto_parametros,parametro,texto,—,Nome do parâmetro.,Ver lista de parâmetros no fim deste dicionário.
+01_projeto_parametros,valor,texto/número,ver coluna unidade,Valor do parâmetro.,Datas em AAAA-MM-DD; decimais com ponto.
+01_projeto_parametros,unidade,texto,—,Unidade de medida do valor.,"R$, %, du (dias úteis), h, data, texto etc."
+01_projeto_parametros,descricao,texto,—,Explicação do parâmetro.,
+02_eap,codigo_eap,texto,—,Código hierárquico do item.,1 = projeto; 1.x = fase; 1.x.y = pacote de trabalho.
+02_eap,nivel,inteiro,—,Nível do item na hierarquia.,"1, 2 ou 3."
+02_eap,codigo_eap_pai,texto,—,Código do item imediatamente acima.,Vazio no nível 1.
+02_eap,descricao,texto,—,Nome do item.,
+02_eap,tipo_item,texto,—,Natureza do item.,"PROJETO, FASE, PACOTE, INDIRETO."
+03_atividades,id_atividade,texto,—,Identificador da atividade.,"A01, A02, ..."
+03_atividades,codigo_eap,texto,—,Pacote de trabalho da EAP ao qual a atividade pertence.,Chave para 02_eap.
+03_atividades,nome_atividade,texto,—,Descrição do serviço.,
+03_atividades,fase,texto,—,Fase do projeto.,Nome da fase (nível 2 da EAP).
+03_atividades,id_zona,texto,—,Zona física onde o serviço acontece.,"Chave para 13_layout_zonas; vazio em atividades sem local físico (projetos, licenças, contratações)."
+03_atividades,unidade,texto,—,Unidade de medição do serviço.,"m², m³, t, m, un, pontos, pos, mód, % etc. Em atividades de duração fixa a unidade é % (0 a 100)."
+03_atividades,quantidade_orcada,número,unidade da atividade,Quantidade total de serviço prevista no orçamento.,100 quando a unidade é %.
+03_atividades,rup_orcada_hh_un,número,Hh por unidade,Razão Unitária de Produção orçada: homens-hora de toda a equipe direta para produzir uma unidade de serviço.,Vazio em atividades de duração fixa. Menor RUP = maior produtividade.
+03_atividades,tipo_duracao,texto,—,Como a duração é determinada.,ESFORCO: duração = arredondar para cima(quantidade × RUP ÷ (efetivo da equipe × 8 h)). FIXA: usar duracao_fixa_du.
+03_atividades,duracao_fixa_du,inteiro,dias úteis,"Duração de atividades que não dependem de esforço (prazos de terceiros, cura, licenças).",Vazio quando tipo_duracao = ESFORCO.
+03_atividades,regime_execucao,texto,—,Quem executa e como é pago.,"PROPRIA: equipe CLT, custo = horas × custo/hora. EMPREITADA: preço por unidade medida. CONTRATADA: serviço de terceiros a preço global, medido em %."
+03_atividades,preco_unitario_empreitada_rs,número,R$ por unidade,Preço contratado por unidade de serviço medida.,Preenchido só em regime EMPREITADA.
+03_atividades,encarregado,texto,—,Responsável de campo pela equipe (o 'último planejador').,Vazio em atividades CONTRATADAS sem equipe no canteiro.
+03_atividades,ambiente,texto,—,Exposição do serviço à chuva.,EXTERNO (sujeito a chuva) ou INTERNO.
+03_atividades,numero_lotes_inspecao,inteiro,lotes,Em quantos lotes o serviço é dividido para inspeção de qualidade (FVS).,0 quando não há FVS.
+04_dependencias,id_atividade_sucessora,texto,—,Atividade que depende da outra.,Chave para 03_atividades.
+04_dependencias,id_atividade_predecessora,texto,—,Atividade que condiciona a sucessora.,Chave para 03_atividades.
+04_dependencias,tipo_dependencia,texto,—,Tipo de ligação.,TI (término–início): a sucessora começa depois que a predecessora termina. II (início–início): a sucessora começa depois que a predecessora começa.
+04_dependencias,defasagem_du,inteiro,dias úteis,Espera mínima adicional da ligação (lag).,TI: início ≥ término da predecessora + defasagem. II: início ≥ início da predecessora + defasagem.
+05_funcoes_mao_de_obra,funcao,texto,—,Código da função.,"SER, PED, CAR, ARM, MON, SOL, ELE, ENC, MEC, TEC, OPE, PIN."
+05_funcoes_mao_de_obra,nome_funcao,texto,—,Nome da função.,
+05_funcoes_mao_de_obra,custo_hora_rs,número,R$/h,Custo da hora normal com encargos sociais.,
+05_funcoes_mao_de_obra,adicional_hora_extra_pct,número,%,Acréscimo de custo da hora extra sobre a hora normal (com reflexos).,Custo da HE = custo_hora × (1 + adicional/100).
+06_equipamentos,id_equipamento,texto,—,Identificador da unidade.,"Tipo + número, ex.: PTA-02."
+06_equipamentos,tipo_equipamento,texto,—,Código do tipo.,"ESC, RET, CAM, ROL, GUI, PTA, MUN, BET, EMP, ALI."
+06_equipamentos,descricao,texto,—,Descrição do tipo de equipamento.,
+06_equipamentos,locadora,texto,—,Empresa locadora.,
+06_equipamentos,ano_fabricacao,inteiro,ano,Ano de fabricação da unidade.,
+06_equipamentos,diaria_orcada_rs,número,R$/dia,Diária considerada no orçamento.,Cobrada por dia útil em que a unidade está mobilizada.
+06_equipamentos,diaria_contratada_rs,número,R$/dia,Diária efetivamente contratada com a locadora.,
+06_equipamentos,valor_compra_novo_rs,número,R$,Preço de um equipamento novo equivalente.,Para análise locar × comprar.
+06_equipamentos,custo_manutencao_mensal_proprio_rs,número,R$/mês,Custo mensal de manutenção se o equipamento fosse próprio.,
+06_equipamentos,vida_util_anos,inteiro,anos,Vida útil para depreciação linear.,
+06_equipamentos,intervalo_preventiva_h,inteiro,horas de operação,Intervalo recomendado entre manutenções preventivas.,
+07_atividade_recursos,id_atividade,texto,—,Atividade.,Chave para 03_atividades.
+07_atividade_recursos,tipo_recurso,texto,—,Natureza do recurso.,MAO_DE_OBRA ou EQUIPAMENTO.
+07_atividade_recursos,codigo_recurso,texto,—,Código da função (05) ou do tipo de equipamento (06).,
+07_atividade_recursos,quantidade,inteiro,pessoas ou unidades,Quantidade do recurso alocada por dia à atividade.,A soma das pessoas é o efetivo da equipe usado no cálculo da duração.
+08_materiais,id_material,texto,—,Código do material.,
+08_materiais,descricao,texto,—,Descrição.,
+08_materiais,unidade,texto,—,Unidade de compra e de consumo.,
+08_materiais,categoria,texto,—,Família de suprimento.,"CIVIL, ESTRUTURA, ACABAMENTO, ELETRICA, HIDRAULICA, INCENDIO, UTILIDADES, TI, PROCESSO."
+08_materiais,preco_orcado_rs,número,R$ por unidade,"Preço unitário do orçamento, posto obra.",
+08_materiais,lead_time_du,inteiro,dias úteis,Prazo padrão entre o pedido e a entrega.,Data-limite do pedido = data de uso − lead time − margem.
+08_materiais,perda_orcada_pct,número,%,Perda de material considerada no orçamento.,Consumo orçado = quantidade × consumo_por_unidade × (1 + perda/100).
+09_atividade_materiais,id_atividade,texto,—,Atividade consumidora.,Chave para 03_atividades.
+09_atividade_materiais,id_material,texto,—,Material consumido.,Chave para 08_materiais.
+09_atividade_materiais,consumo_por_unidade,número,un. do material por un. do serviço,"Coeficiente teórico de consumo, sem perda.",
+10_fornecedores,id_fornecedor,texto,—,Código do fornecedor.,
+10_fornecedores,nome_fornecedor,texto,—,Razão social (fictícia).,
+10_fornecedores,cidade,texto,—,Cidade de origem do fornecimento.,
+10_fornecedores,distancia_km,número,km,Distância rodoviária aproximada até a obra de referência.,
+10_fornecedores,categorias_atendidas,texto,—,Categorias de material que o fornecedor atende.,Lista separada por ponto e vírgula.
+11_calendario,data,data,AAAA-MM-DD,Dia do calendário.,
+11_calendario,dia_semana,texto,—,Dia da semana.,"seg, ter, qua, qui, sex, sáb, dom."
+11_calendario,dia_util,inteiro,0/1,1 se é dia de trabalho na obra.,"Segunda a sexta, exceto feriados."
+11_calendario,feriado,texto,—,"Nome do feriado, quando houver.",
+11_calendario,semana,texto,—,Semana ISO do dia.,Formato AAAA-Snn; mesma chave de 21_plano_semanal.
+11_calendario,mes,texto,AAAA-MM,Mês do dia.,
+11_calendario,dia_util_projeto,inteiro,du,Número sequencial do dia útil desde o início do projeto (1 = primeiro dia).,Vazio em dias não úteis. Use para converter prazos em du para datas.
+11_calendario,chuva_mm,número,mm/dia,Chuva registrada no pluviômetro do canteiro.,Vazio para datas ainda não observadas.
+12_orcamento_linha_de_base,id_atividade,texto,—,Atividade.,Chave para 03_atividades.
+12_orcamento_linha_de_base,codigo_eap,texto,—,Pacote de trabalho.,
+12_orcamento_linha_de_base,custo_mao_de_obra_rs,número,R$,Mão de obra própria orçada.,Hh orçadas × custo médio da equipe.
+12_orcamento_linha_de_base,custo_subcontrato_rs,número,R$,Empreitada ou serviço contratado orçado.,
+12_orcamento_linha_de_base,custo_material_rs,número,R$,"Materiais orçados, com perda.",
+12_orcamento_linha_de_base,custo_equipamento_rs,número,R$,Locação de equipamentos orçada.,Quantidade × diária orçada × duração.
+12_orcamento_linha_de_base,custo_total_rs,número,R$,Soma das quatro naturezas.,
+13_layout_zonas,id_zona,texto,—,Código da zona.,
+13_layout_zonas,nome_zona,texto,—,Nome da zona.,
+13_layout_zonas,tipo_zona,texto,—,Natureza da zona.,"TERRENO, EDIFICACAO, PROCESSO, PATIO, APOIO, UTILIDADES, CANTEIRO."
+13_layout_zonas,id_zona_pai,texto,—,Zona que contém esta zona.,Zonas de processo ficam dentro da edificação (GALPAO) ou do terreno.
+13_layout_zonas,x_m,número,m,Coordenada X (leste) do canto sudoeste da zona.,Origem no canto sudoeste do terreno.
+13_layout_zonas,y_m,número,m,Coordenada Y (norte) do canto sudoeste da zona.,
+13_layout_zonas,largura_x_m,número,m,Dimensão da zona no eixo X.,
+13_layout_zonas,comprimento_y_m,número,m,Dimensão da zona no eixo Y.,
+13_layout_zonas,altura_m,número,m,Altura para o modelo 3D.,0 para o terreno.
+14_fluxo_zonas,id_zona_origem,texto,—,Zona de onde sai o fluxo.,Chave para 13_layout_zonas.
+14_fluxo_zonas,id_zona_destino,texto,—,Zona aonde chega o fluxo.,
+14_fluxo_zonas,viagens_dia,inteiro,viagens/dia,Número de deslocamentos por dia na operação em regime.,
+14_fluxo_zonas,meio_transporte,texto,—,Meio de movimentação.,"EMPILHADEIRA, ESTEIRA, PALETEIRA, REBOCADOR, PESSOAS."
+14_fluxo_zonas,carga_media_kg,inteiro,kg/viagem,Carga média por viagem.,
+15_rdo_mao_de_obra,data,data,AAAA-MM-DD,Dia do apontamento.,
+15_rdo_mao_de_obra,id_atividade,texto,—,Atividade em que a equipe trabalhou.,
+15_rdo_mao_de_obra,funcao,texto,—,Função apontada.,Chave para 05_funcoes_mao_de_obra.
+15_rdo_mao_de_obra,efetivo_previsto,inteiro,pessoas,Quantas pessoas da função estavam escaladas para a atividade no dia.,Pode superar a equipe orçada quando há reforço.
+15_rdo_mao_de_obra,efetivo_presente,inteiro,pessoas,Quantas compareceram.,Absenteísmo = 1 − presente ÷ previsto.
+15_rdo_mao_de_obra,horas_normais,número,Hh,Homens-hora em jornada normal (pessoas × horas).,Jornada de 8 h por dia útil.
+15_rdo_mao_de_obra,horas_extras,número,Hh,Homens-hora extras.,Custo com adicional da tabela 05. Em EMPREITADA as horas não geram custo de folha.
+16_rdo_producao,data,data,AAAA-MM-DD,Dia do apontamento.,
+16_rdo_producao,id_atividade,texto,—,Atividade.,
+16_rdo_producao,quantidade_executada,número,unidade da atividade,"Serviço produzido no dia (ou na semana, se unidade = %).",Avanço físico = soma ÷ quantidade_orcada.
+16_rdo_producao,ocorrencia,texto,—,"Principal ocorrência do dia, quando relevante.","CHUVA, FALHA_EQUIPAMENTO, FALTA_MATERIAL, RETRABALHO ou vazio."
+16_rdo_producao,horas_perdidas_chuva,número,Hh,Homens-hora improdutivos por chuva.,
+16_rdo_producao,horas_perdidas_equipamento,número,Hh,Homens-hora improdutivos por equipamento parado.,
+16_rdo_producao,horas_paradas_material,número,Hh,Homens-hora improdutivos por falta de material.,
+16_rdo_producao,hh_retrabalho,número,Hh,Homens-hora gastos refazendo serviço reprovado.,
+16_rdo_producao,observacao,texto,—,Anotação livre do encarregado.,
+17_equipamentos_apontamento,data,data,AAAA-MM-DD,Dia.,
+17_equipamentos_apontamento,id_equipamento,texto,—,Unidade.,Chave para 06_equipamentos.
+17_equipamentos_apontamento,id_atividade,texto,—,Atividade atendida no dia.,Vazio quando a unidade ficou à disposição sem frente de trabalho.
+17_equipamentos_apontamento,horas_disponiveis,número,h,Horas da jornada no dia.,8 h.
+17_equipamentos_apontamento,horas_operando,número,h,Horas efetivamente operando.,
+17_equipamentos_apontamento,horas_manutencao_corretiva,número,h,Horas parado por quebra.,
+17_equipamentos_apontamento,horas_manutencao_preventiva,número,h,Horas parado para manutenção preventiva.,
+17_equipamentos_apontamento,horas_ociosas,número,h,"Horas em condições de operar, mas sem uso.",disponíveis − operando − corretiva − preventiva.
+17_equipamentos_apontamento,numero_falhas,inteiro,falhas,Quebras iniciadas no dia.,MTBF = horas operando ÷ número de falhas; MTTR = horas de corretiva ÷ número de falhas.
+17_equipamentos_apontamento,horimetro,número,h,Leitura acumulada do horímetro ao fim do dia.,
+18_compras_pedidos,id_pedido,texto,—,Número do pedido.,
+18_compras_pedidos,id_material,texto,—,Material comprado.,Chave para 08_materiais.
+18_compras_pedidos,id_atividade,texto,—,Atividade a que o material se destina.,
+18_compras_pedidos,id_fornecedor,texto,—,Fornecedor.,Chave para 10_fornecedores.
+18_compras_pedidos,comprador,texto,—,Comprador responsável pelo pedido.,
+18_compras_pedidos,tipo_pedido,texto,—,Origem do pedido.,"PROGRAMADO (plano de compras), EMERGENCIAL (falta em obra), REPOSICAO (substituição de lote rejeitado)."
+18_compras_pedidos,data_requisicao,data,AAAA-MM-DD,Data em que a obra requisitou o material.,
+18_compras_pedidos,data_pedido,data,AAAA-MM-DD,Data de emissão do pedido ao fornecedor.,
+18_compras_pedidos,data_necessidade_obra,data,AAAA-MM-DD,Data em que o material deveria estar na obra segundo a linha de base.,
+18_compras_pedidos,data_prometida,data,AAAA-MM-DD,Data de entrega prometida pelo fornecedor.,
+18_compras_pedidos,data_entrega,data,AAAA-MM-DD,Data real de entrega.,Vazio para pedidos ainda não entregues.
+18_compras_pedidos,quantidade_pedida,número,unidade do material,Quantidade do pedido.,
+18_compras_pedidos,preco_unitario_rs,número,R$ por unidade,Preço unitário pago.,Compare com preco_orcado_rs.
+18_compras_pedidos,frete_rs,número,R$,Frete pago à parte.,Só há frete à parte em entregas expressas; no preço normal o frete está incluso.
+18_compras_pedidos,frete_expresso,inteiro,0/1,1 se o pedido exigiu prazo reduzido (compra tardia ou emergência).,
+18_compras_pedidos,quantidade_rejeitada_fvm,número,unidade do material,Quantidade reprovada na inspeção de recebimento (FVM) e devolvida.,Vazio para pedidos ainda não entregues.
+19_estoque_movimentos,data,data,AAAA-MM-DD,Data do movimento.,Saídas: último dia útil da semana.
+19_estoque_movimentos,id_material,texto,—,Material.,
+19_estoque_movimentos,tipo_movimento,texto,—,Sentido.,ENTRADA ou SAIDA.
+19_estoque_movimentos,quantidade,número,unidade do material,Quantidade movimentada.,Entrada = quantidade pedida − quantidade rejeitada.
+19_estoque_movimentos,id_atividade,texto,—,Atividade que consumiu o material.,Só em saídas.
+19_estoque_movimentos,id_pedido,texto,—,Pedido que originou a entrada.,Só em entradas.
+19_estoque_movimentos,documento,texto,—,Nota fiscal (NF) ou requisição de material (RM).,
+20_custos_apropriados,id_lancamento,texto,—,Número do lançamento.,
+20_custos_apropriados,data,data,AAAA-MM-DD,Data de competência (fechamento semanal).,
+20_custos_apropriados,codigo_eap,texto,—,Item da EAP que recebeu o custo.,1.9 = administração local. DIVERSOS = lançamento sem apropriação correta.
+20_custos_apropriados,id_atividade,texto,—,Atividade.,Vazio em custos indiretos e em lançamentos DIVERSOS.
+20_custos_apropriados,categoria,texto,—,Natureza do custo.,"MAO_DE_OBRA, SUBCONTRATO, MATERIAL, EQUIPAMENTO, INDIRETO."
+20_custos_apropriados,valor_rs,número,R$,Valor lançado.,
+20_custos_apropriados,documento,texto,—,Documento de origem.,"FOLHA (folha semanal), MED (medição), RM (requisição de material), LOC (locação), MOB (mobilização), ADM (administração local)."
+20_custos_apropriados,fornecedor,texto,—,"Fornecedor ou locadora, quando aplicável.",
+20_custos_apropriados,descricao,texto,—,Histórico do lançamento.,
+21_plano_semanal,id_pacote,texto,—,Identificador do pacote semanal.,
+21_plano_semanal,semana,texto,AAAA-Snn,Semana ISO do compromisso.,
+21_plano_semanal,data_inicio_semana,data,AAAA-MM-DD,Primeiro dia útil da semana.,
+21_plano_semanal,id_atividade,texto,—,Atividade do pacote.,
+21_plano_semanal,encarregado,texto,—,Quem assumiu o compromisso.,
+21_plano_semanal,unidade,texto,—,Unidade da meta.,
+21_plano_semanal,meta_quantidade,número,unidade da atividade,Quantidade comprometida para a semana.,
+21_plano_semanal,quantidade_realizada,número,unidade da atividade,Quantidade realmente executada na semana.,
+21_plano_semanal,concluido,inteiro,0/1,1 se o pacote foi cumprido (realizado ≥ 97% da meta).,PPC = pacotes concluídos ÷ pacotes planejados. O critério é binário.
+21_plano_semanal,causa_nao_cumprimento,texto,—,Causa principal registrada quando o pacote não foi cumprido.,"MATERIAL, CHUVA, MAO_DE_OBRA, EQUIPAMENTO, PROJETO, SERVICO_ANTERIOR, RETRABALHO, PRODUTIVIDADE, LICENCA, TERCEIROS. Campo digitado à mão: há variações de grafia."
+22_restricoes,id_restricao,texto,—,Identificador.,
+22_restricoes,id_atividade,texto,—,Atividade restringida.,
+22_restricoes,tipo_restricao,texto,—,Critério da análise de restrições.,"PROJETO, MATERIAL, EQUIPE, EQUIPAMENTO, LICENCA."
+22_restricoes,responsavel,texto,—,Área responsável por remover a restrição.,
+22_restricoes,data_identificacao,data,AAAA-MM-DD,Quando a restrição entrou na lista.,
+22_restricoes,data_necessaria,data,AAAA-MM-DD,Data-limite para remoção (início da atividade na linha de base).,
+22_restricoes,data_remocao,data,AAAA-MM-DD,Quando foi removida.,Vazio se ainda aberta.
+22_restricoes,status,texto,—,Situação na data de extração.,"REMOVIDA, EM_ANDAMENTO (aberta, ainda no prazo) ou BLOQUEIA (aberta e vencida)."
+23_inspecoes_qualidade,id_inspecao,texto,—,Número da ficha.,
+23_inspecoes_qualidade,data,data,AAAA-MM-DD,Data da inspeção.,
+23_inspecoes_qualidade,id_atividade,texto,—,Serviço inspecionado.,
+23_inspecoes_qualidade,id_zona,texto,—,Local.,
+23_inspecoes_qualidade,lote,inteiro,—,Número do lote dentro da atividade.,1 a numero_lotes_inspecao.
+23_inspecoes_qualidade,encarregado,texto,—,Encarregado da equipe executora.,
+23_inspecoes_qualidade,itens_verificados,inteiro,itens,Quantidade de itens da ficha.,
+23_inspecoes_qualidade,itens_reprovados,inteiro,itens,Itens fora da tolerância.,
+23_inspecoes_qualidade,resultado,texto,—,Resultado do lote.,APROVADO ou REPROVADO (gera não conformidade e retrabalho).
+23_inspecoes_qualidade,hh_retrabalho_estimado,número,Hh,Homens-hora estimados para corrigir o lote reprovado.,0 quando aprovado.
+24_ocorrencias_seguranca,id_ocorrencia,texto,—,Identificador.,
+24_ocorrencias_seguranca,data,data,AAAA-MM-DD,Data.,
+24_ocorrencias_seguranca,tipo,texto,—,Classificação.,"QUASE_ACIDENTE, ACIDENTE_SEM_AFASTAMENTO, ACIDENTE_COM_AFASTAMENTO."
+24_ocorrencias_seguranca,id_atividade,texto,—,Atividade em que ocorreu.,
+24_ocorrencias_seguranca,funcao_envolvida,texto,—,Função do trabalhador envolvido.,
+24_ocorrencias_seguranca,dias_perdidos,inteiro,dias,Dias de afastamento.,0 quando não há afastamento.
+24_ocorrencias_seguranca,houve_hora_extra_no_dia,inteiro,0/1,1 se a equipe fazia hora extra no dia.,
+24_ocorrencias_seguranca,chuva_no_dia,inteiro,0/1,1 se choveu 2 mm ou mais no dia.,
+25_demanda_historica,mes,texto,AAAA-MM,Mês.,
+25_demanda_historica,familia,texto,—,Família de produto ou serviço.,
+25_demanda_historica,unidade,texto,—,Unidade de volume.,Igual ao parâmetro unidade_produto.
+25_demanda_historica,demanda,número,unidades/mês,Demanda total do mês (pedidos recebidos).,
+25_demanda_historica,volume_atendido,número,unidades/mês,Volume efetivamente produzido/expedido no mês.,Menor que a demanda quando o site atual não comporta.
+25_demanda_historica,pedidos_no_prazo_pct,número,%,Percentual de pedidos entregues no prazo e completos (OTIF) no mês.,
+25_demanda_historica,dias_uteis,inteiro,dias,Dias úteis do mês.,
+26_processo_postos,id_posto,texto,—,Código do posto.,
+26_processo_postos,sequencia,inteiro,—,Ordem do posto no fluxo.,
+26_processo_postos,nome_posto,texto,—,Nome do posto.,
+26_processo_postos,id_zona,texto,—,Zona onde o posto fica.,
+26_processo_postos,tempo_ciclo_padrao_s,número,"s por unidade, por recurso",Tempo padrão para um recurso processar uma unidade de produto.,Capacidade teórica de um recurso = tempo disponível ÷ tempo de ciclo.
+26_processo_postos,recursos_site_atual,inteiro,recursos,Recursos em paralelo no site atual.,0 se o posto não existe hoje.
+26_processo_postos,recursos_projeto,inteiro,recursos,Recursos em paralelo previstos no projeto da nova unidade.,O grupo deve verificar se são suficientes.
+26_processo_postos,operadores_por_recurso,número,pessoas,Operadores necessários por recurso em cada turno.,
+26_processo_postos,disponibilidade_prevista,número,fração 0–1,Disponibilidade esperada (parcela do tempo programado sem parada não planejada).,
+26_processo_postos,eficiencia_prevista,número,fração 0–1,Eficiência (performance) esperada em relação ao ciclo padrão.,
+26_processo_postos,qualidade_prevista,número,fração 0–1,Fração de unidades boas.,OEE previsto = disponibilidade × eficiência × qualidade.
+26_processo_postos,investimento_por_recurso_rs,número,R$,Investimento para acrescentar um recurso ao posto.,
+27_producao_apontamento,data,data,AAAA-MM-DD,Dia.,
+27_producao_apontamento,turno,inteiro,—,Turno.,1 = primeiro turno; o de maior número é o noturno.
+27_producao_apontamento,id_posto,texto,—,Posto.,Chave para 26_processo_postos.
+27_producao_apontamento,recursos_ativos,inteiro,recursos,Recursos em operação no posto.,
+27_producao_apontamento,tempo_programado_min,número,minutos-recurso,Tempo total programado (minutos do turno × recursos).,
+27_producao_apontamento,parada_planejada_min,número,minutos-recurso,"Paradas planejadas (refeição, limpeza, reunião).",Não entra no cálculo da disponibilidade.
+27_producao_apontamento,parada_nao_planejada_min,número,minutos-recurso,"Paradas não planejadas (quebras, falta de material).",
+27_producao_apontamento,setup_min,número,minutos-recurso,Tempo de preparação e troca.,
+27_producao_apontamento,quantidade_produzida,número,unidade_produto,Unidades processadas no turno (boas + refugo).,
+27_producao_apontamento,quantidade_refugada,número,unidade_produto,Unidades refugadas ou retrabalhadas.,
+27_producao_apontamento,operadores_previstos,inteiro,pessoas,Operadores escalados.,
+27_producao_apontamento,operadores_presentes,inteiro,pessoas,Operadores presentes.,
+28_manutencao_os,id_os,texto,—,Número da ordem.,
+28_manutencao_os,data_abertura,data,AAAA-MM-DD,Data de abertura.,
+28_manutencao_os,id_posto,texto,—,Posto do recurso.,
+28_manutencao_os,recurso,inteiro,—,Número do recurso dentro do posto.,
+28_manutencao_os,tipo_manutencao,texto,—,Tipo.,CORRETIVA ou PREVENTIVA.
+28_manutencao_os,horas_parada,número,h,Tempo em que o recurso ficou parado.,
+28_manutencao_os,hh_manutencao,número,Hh,Homens-hora da equipe de manutenção.,
+28_manutencao_os,custo_pecas_rs,número,R$,Custo de peças e materiais.,
+28_manutencao_os,causa,texto,—,Causa apontada.,"MECANICA, ELETRICA, LUBRIFICACAO, DESGASTE, AJUSTE_OPERACAO, INSTRUMENTACAO, PLANO_PREVENTIVO."
+28_manutencao_os,turno,inteiro,—,Turno em que a ordem foi aberta.,
+28_manutencao_os,programada,inteiro,0/1,1 se a parada estava programada.,
+29_pontos_logisticos,id_ponto,texto,—,Código do ponto.,"L01... = clientes e fornecedores; TA, TB, TC = terrenos candidatos."
+29_pontos_logisticos,nome_ponto,texto,—,Nome do ponto.,
+29_pontos_logisticos,tipo_ponto,texto,—,Natureza.,"CLIENTE, FORNECEDOR, TERRENO_CANDIDATO."
+29_pontos_logisticos,x_km,número,km,Coordenada X (leste) em relação a Salvador.,"Coordenadas aproximadas, em plano."
+29_pontos_logisticos,y_km,número,km,Coordenada Y (norte) em relação a Salvador.,
+29_pontos_logisticos,volume_t_mes,número,t/mês,Volume mensal movimentado entre o ponto e a nova unidade.,Vazio para terrenos.
+29_pontos_logisticos,custo_frete_rs_t_km,número,R$/(t·km),Custo unitário de transporte.,Vazio para terrenos.
+30_localizacao_fatores,fator,texto,—,Fator de localização.,
+30_localizacao_fatores,peso_pct,número,%,Peso do fator.,Soma = 100.
+30_localizacao_fatores,nota_terreno_a,inteiro,0–10,Nota do terreno A (o escolhido pela empresa).,
+30_localizacao_fatores,nota_terreno_b,inteiro,0–10,Nota do terreno B.,
+30_localizacao_fatores,nota_terreno_c,inteiro,0–10,Nota do terreno C.,

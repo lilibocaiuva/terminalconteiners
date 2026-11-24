@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node scripts/gerar-env.js",
+  "outputDirectory": "wwwroot",
+  "cleanUrls": false
+}

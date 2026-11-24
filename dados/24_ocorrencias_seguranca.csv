@@ -1,0 +1,3 @@
+id_ocorrencia,data,tipo,id_atividade,funcao_envolvida,dias_perdidos,houve_hora_extra_no_dia,chuva_no_dia
+OC001,2026-08-25,QUASE_ACIDENTE,A08,ARM,0,1,0
+OC002,2026-10-21,QUASE_ACIDENTE,A09,SER,0,1,1
