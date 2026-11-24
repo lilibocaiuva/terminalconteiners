@@ -2,6 +2,7 @@
 window.CFG = {
   SUPABASE_URL: (window.ENV || {}).SUPABASE_URL || "",
   SUPABASE_KEY: (window.ENV || {}).SUPABASE_KEY || "",
+  SUPABASE_SCHEMA: "pcp",           // schema próprio dentro do projeto Supabase compartilhado (public = LifeOS, ceramica = ENGN62)
   DATA_STATUS: "2026-11-13",          // data de status do trabalho (fim da semana de campo)
   // Números de controle do dossiê (seção 5), por data de status. Custo = custo direto (sem a categoria INDIRETO).
   CONTROLE: {

@@ -1,5 +1,6 @@
 /* Camada de dados.
- *  - Com Supabase configurado (env.js): tudo vai para o banco na nuvem, tabela `dados` (uma linha por registro, JSON em `d`), com login.
+ *  - Com Supabase configurado (env.js): tudo vai para o banco na nuvem, schema `pcp`, UMA TABELA POR CSV (pcp.rdo_mao_de_obra, pcp.custos_apropriados...),
+ *    com as colunas do dossiê + origem (IMPORTACAO | TELA), lancado_por, lancado_em e hash (impede a mesma linha duas vezes). Exige login.
  *  - Sem Supabase (modo demonstração): lê os CSV tratados de dados/ e guarda os lançamentos novos no navegador (localStorage).
  * Os nomes de tabela e de coluna são os do dossiê (01_projeto_parametros ... 30_localizacao_fatores).
  */
@@ -13,6 +14,11 @@
   const configurado = !!(C.SUPABASE_URL && C.SUPABASE_KEY && !/SEU-PROJETO|SUA-CHAVE/.test(C.SUPABASE_URL + C.SUPABASE_KEY));
   let sb = null, usuario = "demonstração";
   const LS = "pcp_tbn_local_v1";
+  const SCHEMA = C.SUPABASE_SCHEMA || "pcp";
+  const pg = t => t.replace(/^\d\d_/, "");                 // 15_rdo_mao_de_obra -> rdo_mao_de_obra
+  const CTRL = ["id", "origem", "lancado_por", "lancado_em", "hash"];
+  const paraTexto = v => (v == null ? "" : String(v));       // o motor de cálculo (calc.js) lê tudo como texto, igual ao CSV
+  const paraBanco = v => (v == null || String(v).trim() === "" ? null : v); // vazio vira NULL (colunas date/numeric)
 
   function hashRow(d) { // assinatura estável do registro (evita lançar a mesma linha duas vezes)
     const s = JSON.stringify(Object.keys(d).filter(k => !k.startsWith("_")).sort().map(k => [k, String(d[k] == null ? "" : d[k]).trim()]));
@@ -26,7 +32,7 @@
 
   async function iniciar() {
     if (!configurado) return { modo: "demonstracao", usuario };
-    sb = root.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
+    sb = root.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { db: { schema: SCHEMA } });
     const { data } = await sb.auth.getSession();
     if (!data.session) return { modo: "nuvem", usuario: null };
     usuario = data.session.user.email; return { modo: "nuvem", usuario };
@@ -45,13 +51,18 @@
       }));
       return T;
     }
-    TABELAS.forEach(t => { T[t] = []; });
-    for (let de = 0; ; de += 1000) {
-      const { data, error } = await sb.from("dados").select("id,tabela,d,criado_por").order("id").range(de, de + 999);
-      if (error) throw new Error(error.message);
-      data.forEach(r => (T[r.tabela] ||= []).push({ ...r.d, _id: r.id, _by: r.criado_por, _manual: !/^importa/.test(r.criado_por || "") }));
-      if (progresso) progresso(de + data.length);
-      if (data.length < 1000) break;
+    for (const t of TABELAS) {
+      T[t] = [];
+      for (let de = 0; ; de += 1000) {
+        const { data, error } = await sb.from(pg(t)).select("*").order("id").range(de, de + 999);
+        if (error) throw new Error(`${pg(t)}: ${error.message}`);
+        data.forEach(r => {
+          const o = {}; Object.keys(r).forEach(k => { if (!CTRL.includes(k)) o[k] = paraTexto(r[k]); });
+          T[t].push({ ...o, _id: r.id, _by: r.lancado_por, _origem: r.origem, _manual: r.origem === "TELA" });
+        });
+        if (data.length < 1000) break;
+      }
+      if (progresso) progresso(t);
     }
     return T;
   }
@@ -67,7 +78,11 @@
     }
     let novos = 0;
     for (let i = 0; i < regs.length; i += 400) {
-      const { data, error } = await sb.from("dados").upsert(regs.slice(i, i + 400), { onConflict: "tabela,hash", ignoreDuplicates: true }).select("id");
+      const lote = regs.slice(i, i + 400).map(r => {
+        const o = {}; Object.keys(r.d).forEach(k => { o[k] = paraBanco(r.d[k]); });
+        return { ...o, hash: r.hash, origem: origem === "importacao" ? "IMPORTACAO" : "TELA", lancado_por: usuario };
+      });
+      const { data, error } = await sb.from(pg(tabela)).upsert(lote, { onConflict: "hash", ignoreDuplicates: true }).select("id");
       if (error) throw new Error(error.message); novos += data.length;
     }
     return { inseridas: novos, duplicadas: regs.length - novos };
@@ -76,7 +91,7 @@
     if (!configurado) {
       const loc = lerLocal(); loc[tabela] = (loc[tabela] || []).filter(x => x.h !== linha._key); memoria[tabela] = loc[tabela]; gravarLocal(loc); return;
     }
-    const { error } = await sb.from("dados").delete().eq("id", linha._id); if (error) throw new Error(error.message);
+    const { error } = await sb.from(pg(tabela)).delete().eq("id", linha._id); if (error) throw new Error(error.message);
   }
   async function dadosDoRepositorio(t) { const r = await fetch(`dados/${t}.csv`); return r.ok ? root.CSV.toObjects(await r.text()) : []; }
 
