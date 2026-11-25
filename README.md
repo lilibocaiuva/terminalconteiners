@@ -1,5 +1,9 @@
 # PCP · Terminal Baía Norte (Grupo 4 · ENG037)
 
+**Sistema publicado:** https://pcp-vlt.vercel.app (login com o usuário criado no Supabase) · **Repositório:** https://github.com/lilibocaiuva/terminalconteiners
+
+> O banco já está criado no schema `pcp` (31 tabelas, RLS ligado). **Não rode `supabase/schema.sql` de novo:** ele começa com `drop schema if exists pcp cascade` e apaga tudo o que a equipe lançou.
+
 Sistema web de acompanhamento de PCP da obra: importa os CSV, trata os dados, calcula os indicadores, controla efetivo, suprimentos e equipamentos com alertas, e mostra a obra evoluindo em 3D. Layout, tema e login herdados do VLTManager.
 
 - **Sem build:** tudo em `wwwroot/` (HTML, CSS e JS puro). Gráficos com Chart.js, 3D com Three.js, banco e login com Supabase (carregados por CDN).

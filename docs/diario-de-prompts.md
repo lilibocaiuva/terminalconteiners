@@ -51,3 +51,25 @@ Arquivos por integrante nesta pasta:
 - **Pedido:** incluir videoaulas em português no plano de estudo.
 - **Limite:** a busca na web não devolveu links diretos de boas aulas no YouTube para todos os temas.
 - **Correção:** foram indicadas as aulas gravadas do professor (pasta "Materiais das Aulas"), a aula da ENAP sobre escopo, tempo e custos, e termos de busca para os outros temas, sem links inventados.
+
+### Entrada J7 — Entrega: GitHub, PRs e publicação na Vercel (24/11/2026, Claude Code)
+- **Pedido:** descompactar `pcp-g4-pronto.zip`, subir o repositório `pcp-vlt` (main + 4 branches) para `lilibocaiuva/terminalconteiners`, abrir e mesclar os PRs na ordem infra-supabase-pcp → conferencia-caderno → ajustes-r7-r10-r12 → docs-entrega, rodando `node tests/calc.test.js` antes de cada merge, e publicar com `npx vercel --prod`. Regras: não criar nem apagar tabelas no schema `pcp` e não reescrever o código da Lígia.
+- **O que a IA fez (andamento):**
+  - Descompactou o zip e conferiu o repositório. As 4 branches estão empilhadas em linha (cada uma sai da anterior), então a ordem pedida mescla sem conflito.
+  - Conferiu que não há chave no Git: `wwwroot/env.js` vai vazio e é gerado no build por `scripts/gerar-env.js`. Também conferiu que o build da Vercel não toca no banco. O `supabase/schema.sql` começa com `drop schema if exists pcp cascade` e **não foi executado**.
+  - Rodou o teste nas 5 branches antes de tudo: "Tudo certo." em todas.
+  - **Limite:** o `gh` não estava instalado. A IA instalou o GitHub CLI oficial pelo winget. O login no GitHub ficou com o Jorge.
+  - O Jorge fez o login do `gh` (conta jjorgejunior, permissão de escrita no repositório). A IA subiu as 5 branches e abriu os PRs #1 a #4 para `main`.
+  - Mesclou os PRs na ordem pedida (#1 infra-supabase-pcp, #2 conferencia-caderno, #3 ajustes-r7-r10-r12, #4 docs-entrega). Usou merge commit, não squash, para as branches empilhadas não ficarem com commits repetidos. Antes de cada merge, rodou `node tests/calc.test.js` na branch do PR: "Tudo certo." nos 4 e também na `main` final.
+  - Publicou a `main` na Vercel com `npx vercel --prod --build-env SUPABASE_URL=... --build-env SUPABASE_ANON_KEY=...`, usando as configurações do `vercel.json` (build `node scripts/gerar-env.js`, pasta `wwwroot`). Endereço: **https://pcp-vlt.vercel.app**. A chave usada é a `anon` (a IA conferiu no próprio token que o papel é `anon`). A `service_role` não foi usada em lugar nenhum.
+  - Conferência do site publicado: `index.html` manda para o login, o `env.js` tem a URL do projeto `cpdyuzowbluqxracbsyn` e o `CFG` usa o schema `pcp`. Sem login, a API responde "permission denied". Isso mostra que o schema está exposto e que o RLS barra quem não entrou.
+  - Conferência do banco por SQL, só leitura: 31 tabelas em `pcp`, todas com RLS e 3 políticas (ler, lançar, remover só para `authenticated`). `anon` não tem permissão. As tabelas estavam vazias. A IA simulou o botão "Carregar dados tratados do repositório" fora do banco: as 4.706 linhas dos 30 CSV batem em colunas e tipos com as tabelas, e nenhuma linha repete o hash.
+  - Sem login de integrante, a IA testou o mesmo código no próprio computador, em modo demonstração. O dashboard e os gráficos abrem sem erro no console. Os resultados batem com o caderno: M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE do PT03 em 29/09, turno 1, de 30,8%, e M4 com a tabela por fase. O 3D desenha as zonas coloridas pelo avanço, e o clique na zona PVZ listou A24 e A31 com previsto × real.
+- **O que deu errado e como foi corrigido:**
+  - O `gh` não existia na máquina: foi instalado pelo winget.
+  - O primeiro login do `gh` não ficou salvo: o comando não tinha rodado. A IA abriu o login numa aba do terminal e o Jorge autorizou no github.com/login/device. A IA não digita códigos de acesso nem autoriza contas no lugar do usuário.
+  - `npx` foi bloqueado pela política de scripts do PowerShell (`npx.ps1`). A IA usou `npx.cmd` e não alterou a política.
+  - Os terminais da IA não enxergavam o login da Vercel feito no terminal do Jorge. O deploy foi rodado na mesma aba do login.
+  - A Vercel não conseguiu ligar o projeto ao repositório da Lígia (a conta da Vercel é do Jorge). O deploy saiu mesmo assim. Sem essa ligação, cada nova publicação tem de ser feita por `npx vercel --prod`.
+  - O README mandava rodar `supabase/schema.sql`, que apaga o schema `pcp` inteiro. A IA pôs um aviso no topo do README para ninguém rodar de novo.
+- **Pendente:** o Jorge entra no site e clica em "Carregar dados tratados do repositório". Depois disso, conferir por SQL os controles de 06/11 (459 linhas, 38.667,4 HH, R$ 9.107.934,43 e 112 pedidos).
