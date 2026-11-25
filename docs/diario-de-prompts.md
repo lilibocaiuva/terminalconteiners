@@ -95,3 +95,9 @@ Arquivos por integrante nesta pasta:
 - **Pedido:** trocar o endereço `pcp-vlt.vercel.app` por `lumeconsultoria.vercel.app`. O prazo da entrega digital passou para 2 h antes da apresentação do grupo (segunda-feira, 30/11/2026).
 - **O que a IA fez:** acrescentou o domínio `lumeconsultoria.vercel.app` ao projeto da Vercel (`vercel domains add`). O domínio acompanha sozinho cada nova publicação de produção. A IA conferiu no navegador que o novo endereço abre o dashboard sem login e lê o banco. O README passou a usar o novo link.
 - **Observação:** o endereço antigo `pcp-vlt.vercel.app` continua funcionando, para não quebrar links já enviados. Ele pode ser removido depois, no painel da Vercel.
+
+### Entrada J11 — Diário no Drive e lista de pendências (24/11/2026, Claude Code)
+- **Pedido:** salvar o diário do Jorge na pasta da equipe no Drive e atualizar a cada etapa, deixando claro o que foi ideia, decisão e ação dele. Também mandar um texto com tudo o que falta para ele e para a equipe. O prazo passou para 2 h antes da apresentação de segunda, 30/11.
+- **O que a IA fez:** criou o diário como Google Doc na pasta "Projeto final planejamento e controle da produção", com a seção "O que foi decisão e ação do Jorge" e as entradas J1 a J11. Também escreveu a lista de pendências.
+- **Erro evitado:** no Drive já havia um `diario_de_prompts_G6_Jorge_sistema.md`, mas ele é de outra disciplina (Gestão de Projetos, Cerâmica, G6). A IA não alterou esse arquivo e criou o de G4 na pasta do PCP.
+- **Limite:** o conector do Drive cria arquivos mas não edita o conteúdo. Para atualizar o mesmo documento sem trocar o link, é preciso ligar o conector do Google Docs. Enquanto isso, a versão sempre atual é este arquivo no repositório.
