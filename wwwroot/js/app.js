@@ -93,7 +93,8 @@
     $("#tFase").innerHTML = tab(["Fase", "Orçamento", "Previsto", "Real", "Desvio"], R.F.map(f => [esc(f.fase), mi(f.bac), pct(f.plan, 1), pct(f.av, 1), `<span style="color:${f.av >= f.plan - .005 ? "var(--green)" : "var(--red)"}">${br(100 * (f.av - f.plan), 1)} pp</span>`]));
     const r5 = l => l.map(x => [esc(x.id), esc(x.nome), br(x.real, 3), br(x.orc, 3), `<b style="color:${x.desvio > 1.1 ? "var(--red)" : x.desvio < 0.95 ? "var(--green)" : "var(--amber)"}">${br(x.desvio, 2)}×</b>`]);
     const cab = ["Atv", "Atividade", "Real", "Orç.", "Desvio"], L = R.RUP.lista;
-    $("#tRup").innerHTML = "<p class='section-sub'>RUP em HH por unidade da atividade; desvio &gt; 1 é pior que o orçado.</p><b>5 piores</b>" + tab(cab, r5(L.slice(0, 5))) +
+    $("#tRup").innerHTML = "<p class='section-sub'>RUP em HH por unidade da atividade (tabelas 15 e 16 ÷ RUP orçada da tabela 03); desvio &gt; 1 é pior que o orçado." +
+      (L.length < 10 ? ` Só ${L.length} atividades por esforço têm produção apontada até a data, por isso as duas listas se sobrepõem.` : "") + "</p><b>5 piores</b>" + tab(cab, r5(L.slice(0, 5))) +
       "<br><b>5 melhores</b>" + tab(cab, r5(L.slice(-5).reverse())) +
       "<br><b>Por encarregado (HH real ÷ HH orçado do que foi executado)</b>" + tab(["Encarregado", "Atividades", "Desvio"], R.RUP.porEnc.map(e => [esc(e.enc), e.n, `<b>${br(e.desvio, 2)}×</b>`]));
     const PV = R.PV.by;
@@ -141,7 +142,11 @@
   }
 
   function telaEquip() {
-    $("#tEq").innerHTML = tab(["Equip.", "Tipo", "Dias", "Disponibilidade", "Utilização", "Ociosidade", "Falhas", "MTBF (h)", "MTTR (h)", "Horas desde preventiva", "Preventiva", "Custo ocioso"],
+    const PT = P.equipamentosPorTipo(M, D);
+    const porTipo = "<b>Por tipo de equipamento (R10)</b>" + tab(["Tipo", "Descrição", "Unidades", "Disponibilidade", "Utilização", "Ociosidade", "Falhas", "MTBF (h)", "MTTR (h)", "Custo ocioso"],
+      PT.map(t => [esc(t.tipo), esc(t.descricao || ""), t.unidades, pct(t.disponibilidade, 1), pct(t.utilizacao, 1), pct(t.ociosidade, 1), t.falhas, isFinite(t.mtbf) ? br(t.mtbf, 0) : "sem falhas", br(t.mttr, 1), rs(t.custoOcioso)]), "Sem apontamentos até a data.") +
+      "<p class='section-sub'>Disponibilidade = 1 − (corretiva + preventiva) ÷ horas disponíveis; MTBF = horas operando ÷ falhas; MTTR = horas de corretiva ÷ falhas (Anexo D).</p><br><b>Por unidade</b>";
+    $("#tEq").innerHTML = porTipo + tab(["Equip.", "Tipo", "Dias", "Disponibilidade", "Utilização", "Ociosidade", "Falhas", "MTBF (h)", "MTTR (h)", "Horas desde preventiva", "Preventiva", "Custo ocioso"],
       R.EQ.map(e => [esc(e.id), esc(e.tipo), e.dias, pct(e.disponibilidade, 1), pct(e.utilizacao, 1), pct(e.ociosidade, 1), e.falhas, isFinite(e.mtbf) ? br(e.mtbf, 0) : "sem falhas", br(e.mttr, 1),
         `${br(e.desdePrev, 0)} de ${e.intervalo}`, e.preventivaVencida ? chip("vencida", "red") : e.preventivaVencendo ? chip("vence em breve", "amber") : chip("ok", "green"), rs(e.custoOcioso)]), "Sem apontamentos até a data.");
     const op = R.OP; $("#tOp").innerHTML = (op.janela ? `<p class="section-sub">Janela do apontamento: ${dbr(op.janela[0])} a ${dbr(op.janela[1])}. OEE = disponibilidade × desempenho × qualidade. MTBF = horas em operação ÷ corretivas da janela; MTTR = horas de parada ÷ corretivas.</p>` : "") +
@@ -184,7 +189,19 @@
     const alvo = new THREE.Vector3(TW / 2, 0, -TL / 2), ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), c = ren.domElement;
     c.style.touchAction = "none";
     c.addEventListener("pointerdown", e => { arrastando = true; px = e.clientX; py = e.clientY; c.setPointerCapture(e.pointerId); });
-    c.addEventListener("pointerup", () => { arrastando = false; });
+    let clique = null;
+    c.addEventListener("pointerup", e => { arrastando = false; if (clique && Math.abs(e.clientX - clique[0]) + Math.abs(e.clientY - clique[1]) < 5) mostrarZona(); });
+    c.addEventListener("pointerdown", e => { clique = [e.clientX, e.clientY]; });
+    const mostrarZona = () => { // R12: clique na zona mostra as atividades e o avanço
+      ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects(Object.values(meshes).filter(m => m.visible), false)[0], box3 = $("#info3");
+      if (!hit || !th.info) { box3.style.display = "none"; return; }
+      const z = th.info[hit.object.userData.id]; if (!z) return; const E = th.E;
+      const linhas = (z.atividades || []).map(id => E.lista.find(a => a.id === id)).filter(Boolean)
+        .map(a => [esc(a.id), esc(a.nome), pct(a.plan), pct(a.av), a.av >= a.plan - .005 ? chip("em dia", "green") : chip("atrasada", "red")]);
+      box3.style.display = "block";
+      box3.innerHTML = `<b>${esc(z.id)} · ${esc(z.nome)}</b> — avanço real ${z.av == null ? "—" : pct(z.av)} · previsto ${z.plan == null ? "—" : pct(z.plan)} (média ponderada pelo custo orçado)` +
+        tab(["Ativ.", "Atividade", "Previsto", "Real", "Situação"], linhas, "Nenhuma atividade ligada a esta zona na tabela 03.");
+    };
     c.addEventListener("pointermove", e => {
       if (arrastando) { az -= (e.clientX - px) * .006; pol = Math.max(.15, Math.min(1.45, pol + (e.clientY - py) * .005)); px = e.clientX; py = e.clientY; }
       const r = c.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); th.mouse = [e.clientX - r.left, e.clientY - r.top];
@@ -206,7 +223,7 @@
     const total = Math.max(1, Math.ceil(P.diasEntre(ini, D) / 7)); slider.max = total;
     if (d3 == null || +slider.value > total) slider.value = total;
     const n = +slider.value, data = n >= total ? D : P.addDias(ini, n * 7); $("#dt3").textContent = dbr(data) + (data === D ? " (data de status)" : "");
-    const E = P.evm(M, data), Z = P.zonas(M, data, E); th.info = {}; let leg = "";
+    const E = P.evm(M, data), Z = P.zonas(M, data, E); th.info = {}; th.E = E; $("#info3").style.display = "none"; let leg = "";
     Z.forEach(z => { th.info[z.id] = z; const m = th.meshes[z.id]; if (!m) return; const tem = z.av != null, H = m.userData.H || 0.5, vis = Math.max(H, 0.8);
       if (!tem) { m.scale.y = vis; m.material.color.setRGB(.39, .45, .55); m.userData.ghost.scale.y = vis; return; }
       const c = cor3(z.av); m.material.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255);
