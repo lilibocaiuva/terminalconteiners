@@ -1,6 +1,6 @@
 /* Camada de dados.
  *  - Com Supabase configurado (env.js): tudo vai para o banco na nuvem, schema `pcp`, UMA TABELA POR CSV (pcp.rdo_mao_de_obra, pcp.custos_apropriados...),
- *    com as colunas do dossiê + origem (IMPORTACAO | TELA), lancado_por, lancado_em e hash (impede a mesma linha duas vezes). Exige login.
+ *    com as colunas do dossiê + origem (IMPORTACAO | TELA), lancado_por, lancado_em e hash (impede a mesma linha duas vezes). Login opcional: sem login grava como "visitante".
  *  - Sem Supabase (modo demonstração): lê os CSV tratados de dados/ e guarda os lançamentos novos no navegador (localStorage).
  * Os nomes de tabela e de coluna são os do dossiê (01_projeto_parametros ... 30_localizacao_fatores).
  */
@@ -34,7 +34,7 @@
     if (!configurado) return { modo: "demonstracao", usuario };
     sb = root.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { db: { schema: SCHEMA } });
     const { data } = await sb.auth.getSession();
-    if (!data.session) return { modo: "nuvem", usuario: null };
+    if (!data.session) { usuario = "visitante"; return { modo: "nuvem", usuario }; } // acesso livre (supabase/acesso-livre.sql): sem login entra como visitante
     usuario = data.session.user.email; return { modo: "nuvem", usuario };
   }
   async function sair() { if (sb) await sb.auth.signOut(); root.location.href = "login.html"; }
