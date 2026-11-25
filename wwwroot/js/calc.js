@@ -346,6 +346,37 @@
     return Object.keys(esp).map(k => ({ k, sistema: got[k], esperado: esp[k], ok: Math.abs(got[k] - esp[k]) < (k === "custo" ? 0.01 : 0.05) }));
   }
 
-  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir };
+
+  /* ---------- conferência com o caderno manuscrito (enunciado, seção 5) ----------
+   * M1: rede só com as atividades da folha e só com as ligações entre elas; tudo o que vem antes já liberado no dia 0.
+   *     Início cedo = 0 sem predecessora na sub-rede; TI: início >= término da predecessora + defasagem; II: início >= início da predecessora + defasagem.
+   *     Término = início + duração (duração pela RUP, a mesma da linha de base). Volta a partir da maior data de término.
+   * M3: OEE de um turno da tabela 27, pelo Anexo D. M4: valor agregado por fase em uma data (usa evm + porFase). */
+  const M1_ATIVIDADES = ["A23", "A24", "A25", "A26", "A27", "A28", "A29", "A30", "A31", "A35", "A36"];
+  function subrede(M, ids) {
+    ids = ids || M1_ATIVIDADES; const dentro = new Set(ids);
+    const pr = {}, su = {}; ids.forEach(i => { pr[i] = []; su[i] = []; });
+    ids.forEach(s => (M.preds[s] || []).forEach(d => { if (dentro.has(d.p)) { pr[s].push(d); su[d.p].push(d); } }));
+    const dur = id => M.A[id].dur, ES = {}, LS = {};
+    const es = id => { if (ES[id] != null) return ES[id]; let v = 0; pr[id].forEach(d => { v = Math.max(v, d.tipo === "TI" ? es(d.p) + dur(d.p) + d.lag : es(d.p) + d.lag); }); return (ES[id] = v); };
+    ids.forEach(es); const fim = Math.max(...ids.map(i => ES[i] + dur(i)));
+    const ls = id => { if (LS[id] != null) return LS[id]; let v = fim - dur(id); su[id].forEach(d => { v = Math.min(v, d.tipo === "TI" ? ls(d.s) - d.lag - dur(id) : ls(d.s) - d.lag); }); return (LS[id] = v); };
+    ids.forEach(ls);
+    const lista = ids.map(id => ({ id, nome: M.A[id].nome, dur: dur(id), es: ES[id], ef: ES[id] + dur(id), ls: LS[id], lf: LS[id] + dur(id), folga: LS[id] - ES[id],
+      preds: pr[id].map(d => d.p + " (" + d.tipo + (d.lag ? "+" + d.lag : "") + ")").join("; ") })).sort((a, b) => a.es - b.es || a.id.localeCompare(b.id));
+    const criticas = lista.filter(a => a.folga === 0).sort((a, b) => a.es - b.es).map(a => a.id);
+    return { lista, fim, criticas, quaseCriticas: lista.filter(a => a.folga > 0 && a.folga <= 5).map(a => a.id) };
+  }
+  function oeeTurno(M, posto, data, turno) {
+    const r = M.g("27_producao_apontamento").find(x => x.id_posto === posto && ymd(x.data) === data && String(num(x.turno)) === String(turno));
+    const p = M.g("26_processo_postos").find(x => x.id_posto === posto); if (!r || !p) return null;
+    const prog = num(r.tempo_programado_min), pl = num(r.parada_planejada_min), np = num(r.parada_nao_planejada_min), su = num(r.setup_min);
+    const prd = num(r.quantidade_produzida), ref = num(r.quantidade_refugada), ciclo = num(p.tempo_ciclo_padrao_s);
+    const oper = prog - pl - np - su, A = oper / (prog - pl), E = (prd * ciclo / 60) / oper, Q = (prd - ref) / prd;
+    return { posto, nome: p.nome_posto, data, turno, prog, pl, np, su, oper, prd, ref, ciclo, A, E, Q, oee: A * E * Q,
+      maiorPerda: [["disponibilidade", A], ["eficiência", E], ["qualidade", Q]].sort((a, b) => a[1] - b[1])[0][0] };
+  }
+
+  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.PCP;
 })(typeof window !== "undefined" ? window : globalThis);
