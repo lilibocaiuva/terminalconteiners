@@ -73,3 +73,13 @@ Arquivos por integrante nesta pasta:
   - A Vercel não conseguiu ligar o projeto ao repositório da Lígia (a conta da Vercel é do Jorge). O deploy saiu mesmo assim. Sem essa ligação, cada nova publicação tem de ser feita por `npx vercel --prod`.
   - O README mandava rodar `supabase/schema.sql`, que apaga o schema `pcp` inteiro. A IA pôs um aviso no topo do README para ninguém rodar de novo.
 - **Pendente:** o Jorge entra no site e clica em "Carregar dados tratados do repositório". Depois disso, conferir por SQL os controles de 06/11 (459 linhas, 38.667,4 HH, R$ 9.107.934,43 e 112 pedidos).
+
+### Entrada J8 — Sistema sem login (24/11/2026, Claude Code)
+- **Pedido:** tirar e-mail e senha para que qualquer pessoa entre no sistema. Pergunta do Jorge: o login é obrigatório? Resposta: nos requisitos R1 a R12 não é. O R2 pede banco na nuvem, com o lançamento de um aparecendo para o outro, e isso não depende de login. O login veio do modelo VLTManager. O que se perde é o e-mail em `lancado_por`, que passa a ser "visitante".
+- **Banco do LifeOS:** o Jorge confirmou que a base fica no mesmo projeto Supabase do LifeOS e do trabalho de Cerâmica (limite de 2 projetos gratuitos). Já estava assim: schema `pcp` separado de `public` (LifeOS) e de `ceramica`. As políticas do LifeOS filtram pelo dono do registro, então os logins da equipe não enxergam os dados pessoais do Jorge.
+- **O que a IA fez:**
+  - Descreveu as duas mudanças antes de fazer. O Jorge aprovou.
+  - **Banco:** `supabase/acesso-livre.sql`, aplicado como migração e sem criar nem apagar tabela. O papel `anon` lê e lança em todas as tabelas, mas **só apaga linhas lançadas pela tela** (`origem = 'TELA'`). A base importada não pode ser apagada por quem não tem login. As políticas de quem tem login continuam iguais.
+  - **Código:** uma linha em `wwwroot/js/store.js`. Sem login, `iniciar()` devolve o usuário "visitante" em vez de mandar para `login.html`. Telas, cálculos e 3D da Lígia não foram alterados.
+  - **Teste contra o banco real, sem login:** o site abriu como "visitante" em "Banco na nuvem". Gravou duas linhas de teste, apagou a de `TELA` e recusou apagar a de `IMPORTACAO`. A linha de teste restante foi removida por SQL. `node tests/calc.test.js` deu "Tudo certo.".
+- **Risco aceito:** qualquer pessoa com o link pode lançar dados. Um lançamento indevido sai pela tela (botão "remover"), e a base importada fica protegida.
