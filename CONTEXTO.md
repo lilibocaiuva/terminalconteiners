@@ -2,12 +2,12 @@
 
 **Caso.** Terminal Baía Norte (Candeias/BA): terminal retroportuário de contêineres (pátio, gates e armazém CFS). Dados sintéticos criados para a disciplina ENG037 (UFBA 2026.2, prof. Lucas Magalhães). Grupo 4.
 **Datas.** Início 27/04/2026 · corte do histórico 06/11/2026 · semana de campo 09 a 13/11/2026 · status das análises 13/11/2026 · contrato 19/04/2027 · multa R$ 26.700/du · ganho operacional R$ 45.300/du · limite 185 pessoas no canteiro · meta de PPC 80%.
-**Sistema.** Site estático (`wwwroot/`) com Supabase (banco + login) e Three.js (3D). Sem build. Sem senha no repositório: as chaves entram por `env.js`, gerado no deploy.
+**Sistema.** Site estático (`wwwroot/`) com Supabase (banco + login) e Three.js (3D). Sem build. Banco: schema `pcp` do projeto Supabase compartilhado, uma tabela por CSV (nome do CSV sem o número: `15_rdo_mao_de_obra` → `pcp.rdo_mao_de_obra`), com `origem` (IMPORTACAO/TELA), `lancado_por`, `lancado_em`, `hash`. Sem senha no repositório: as chaves entram por `env.js`, gerado no deploy.
 
 ## Convenções
 - Os nomes de tabela e de coluna são exatamente os do dossiê (`dic_campos` na planilha). Não renomear.
 - Datas AAAA-MM-DD. Decimal com ponto nos CSV. Valores monetários em R$.
-- Uma tabela do banco (`dados`) guarda todas as tabelas do dossiê, uma linha por registro (`tabela`, `d` em JSON).
+- `wwwroot/js/store.js` é a única camada que conhece o banco: lê cada tabela de `pcp` e devolve tudo como texto, igual ao CSV, para `calc.js`.
 - `wwwroot/js/calc.js` contém **todos** os cálculos (funções puras, sem tela). Mudou fórmula → rode `node tests/calc.test.js`.
 - `dados/` tem os CSV **já tratados**. Quem trata é `scripts/tratar_dados.py`; cada correção vai para `dados/_log_tratamento.csv`.
 
@@ -22,6 +22,9 @@
 - **Data-limite de pedido** = data de uso − lead time (tabela 08) − margem (5 du; 10 du para itens cujo fornecedor principal é F03). Alerta 10 du antes.
 - **Disponibilidade do equipamento** = (disponíveis − corretiva − preventiva) ÷ disponíveis. **MTBF** = horas operando ÷ falhas. **MTTR** = horas de corretiva ÷ falhas.
 - **OEE do posto** = disponibilidade × desempenho × qualidade (tabela 27), comparado ao previsto da tabela 26.
+
+- **M1 (sub-rede):** só as 11 atividades da folha e só as ligações entre elas, tudo liberado no dia 0; início = 0 sem predecessora, término = início + duração. **M3:** OEE de um turno da tabela 27 pelo Anexo D.
+- **PPC:** concluído = realizado ≥ 97% da meta (Anexo D); o campo `concluido` da tabela 21 segue essa regra.
 
 ## Números de controle (dossiê, seção 5)
 06/11/2026: 459 linhas de mão de obra, 38.667,4 HH, custo direto R$ 9.107.934,43, 112 pedidos. 13/11/2026: 42.194,4 HH e R$ 10.055.668,57 (só fecham depois de lançar os boletins B1 a B10).
