@@ -90,3 +90,8 @@ Arquivos por integrante nesta pasta:
 - **Conferência por SQL (schema `pcp`, até 06/11/2026):** 459 linhas de mão de obra, 38.667,4 HH, custo direto de R$ 9.107.934,43 (sem INDIRETO) e 112 pedidos. **Os 4 batem com o dossiê.**
 - **Conferência na tela (data 06/11):** o painel "Conferência com os números de controle" mostra CONFERE nos 4 itens. A M1 dá A23 → A26 → A35 → A36 (117 du) e a M3 dá OEE de 30,8%. Os gráficos aparecem. O 3D desenha as zonas, e o clique na zona PCH listou A23 (61% real × 100% previsto), A28 e A29.
 - **Ainda falta:** em 13/11 a conferência mostra DIFERE (38.667,4 × 42.194,4 HH) até a equipe lançar os boletins B1 a B10 da semana de campo pela tela Lançamentos (pelo menos 3 integrantes).
+
+### Entrada J10 — Novo endereço do site (24/11/2026, Claude Code)
+- **Pedido:** trocar o endereço `pcp-vlt.vercel.app` por `lumeconsultoria.vercel.app`. O prazo da entrega digital passou para 2 h antes da apresentação do grupo (segunda-feira, 30/11/2026).
+- **O que a IA fez:** acrescentou o domínio `lumeconsultoria.vercel.app` ao projeto da Vercel (`vercel domains add`). O domínio acompanha sozinho cada nova publicação de produção. A IA conferiu no navegador que o novo endereço abre o dashboard sem login e lê o banco. O README passou a usar o novo link.
+- **Observação:** o endereço antigo `pcp-vlt.vercel.app` continua funcionando, para não quebrar links já enviados. Ele pode ser removido depois, no painel da Vercel.
