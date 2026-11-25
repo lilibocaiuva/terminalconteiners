@@ -83,3 +83,10 @@ Arquivos por integrante nesta pasta:
   - **Código:** uma linha em `wwwroot/js/store.js`. Sem login, `iniciar()` devolve o usuário "visitante" em vez de mandar para `login.html`. Telas, cálculos e 3D da Lígia não foram alterados.
   - **Teste contra o banco real, sem login:** o site abriu como "visitante" em "Banco na nuvem". Gravou duas linhas de teste, apagou a de `TELA` e recusou apagar a de `IMPORTACAO`. A linha de teste restante foi removida por SQL. `node tests/calc.test.js` deu "Tudo certo.".
 - **Risco aceito:** qualquer pessoa com o link pode lançar dados. Um lançamento indevido sai pela tela (botão "remover"), e a base importada fica protegida.
+
+### Entrada J9 — Carga da base e conferência dos controles de 06/11 (24/11/2026, Claude Code)
+- **Pedido:** o Jorge pediu que a IA clicasse em "Carregar dados tratados do repositório" no site publicado e conferisse os controles.
+- **O que a IA fez:** clicou no botão em https://pcp-vlt.vercel.app, sem login. As 30 tabelas foram gravadas, com 4.706 linhas no total e nenhuma recusa ou duplicata (todas com `origem = IMPORTACAO`, `lancado_por = visitante`).
+- **Conferência por SQL (schema `pcp`, até 06/11/2026):** 459 linhas de mão de obra, 38.667,4 HH, custo direto de R$ 9.107.934,43 (sem INDIRETO) e 112 pedidos. **Os 4 batem com o dossiê.**
+- **Conferência na tela (data 06/11):** o painel "Conferência com os números de controle" mostra CONFERE nos 4 itens. A M1 dá A23 → A26 → A35 → A36 (117 du) e a M3 dá OEE de 30,8%. Os gráficos aparecem. O 3D desenha as zonas, e o clique na zona PCH listou A23 (61% real × 100% previsto), A28 e A29.
+- **Ainda falta:** em 13/11 a conferência mostra DIFERE (38.667,4 × 42.194,4 HH) até a equipe lançar os boletins B1 a B10 da semana de campo pela tela Lançamentos (pelo menos 3 integrantes).
