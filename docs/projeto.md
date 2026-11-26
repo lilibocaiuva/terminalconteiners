@@ -47,7 +47,7 @@
 - [ ] Passar os testes R1 a R12 do enunciado no site publicado e anotar o que faltar.
 - [ ] Ensaiar o boletim surpresa: lançar, ver o dashboard e o 3D mudarem, remover.
 - [ ] Avisar a Lígia: PRs #1 a #9, Vercel na conta do Jorge, não rodar `schema.sql`.
-- [ ] Atualizar o README no que ficou desatualizado: o passo a passo ainda manda rodar `schema.sql` e criar usuários; diz que os testes R1 a R12 "não foram enviados"; diz que o 3D só foi testado com bibliotecas simuladas. O `CONTEXTO.md` também ainda fala em login.
+- [x] README e CONTEXTO atualizados (25/11, PR `docs-atualizados`): sem login, sem mandar rodar `schema.sql`, mapa R1 a R12 novo e Copiloto descrito.
 
 ### Equipe
 - [ ] Digitar a semana de campo, com pelo menos 3 pessoas. Cuidados (diário, J3):
@@ -69,7 +69,7 @@
 | M4 ✅ (falta o secret) | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
 | M5 | Identidade Lume Consultoria na interface (nome, logo; hoje aparece "PCP TBN") | Baixo/médio: apresentação | Pequeno | Sim (HTML/CSS) |
 | M6 | Deploy automático a cada merge (ligar a Vercel ao GitHub) | Baixo para a nota, alto para a rotina | Pequeno (precisa da autorização da Lígia) | Não |
-| M7 | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
+| M7 ✅ | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
 | M8 | Remover o domínio antigo `pcp-vlt.vercel.app` | Baixo | Mínimo | Não |
 
 **Ordem sugerida:** M1 → M7 → M2 → (conferir o enunciado) M4 → M3 → M5. M1 precisa estar no ar **antes** da equipe começar a digitar.
@@ -85,3 +85,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J15, tela Semana de campo (M2 feita, falta a divisão por boletim do dossiê).
 - 25/11/2026: J16, Copiloto (Edge Function + painel). Falta o secret ANTHROPIC_API_KEY e as 5 perguntas de teste.
 - 25/11/2026: J17, 3D com crítica atrasada em vermelho e equipamentos do dia.
+- 25/11/2026: J18, README e CONTEXTO atualizados (M7 feita).
