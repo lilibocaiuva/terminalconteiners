@@ -425,3 +425,12 @@ Arquivos por integrante nesta pasta:
   - **Os testes do motor de cálculo:** números de controle de 06/11 e 13/11, M1, M3, M4, semana de campo transcrita, previsão nivelada e cenários do D12.
   - O selo foi para o topo do README, com uma frase na seção "Testes".
 - **Verificação:** o próprio PR deste item rodou o workflow no GitHub. O resultado está no PR e no selo.
+
+### Entrada J33 — Marca Lume Consultoria (26/11/2026, Claude Code, branch marca-lume)
+- **Pedido do Jorge (onda 2, item 6):** o nome "Lume Consultoria", um logo simples em SVG feito pela IA (sem imitar marca existente) e os títulos das páginas, sem mexer nos cálculos. Também remover da Vercel o domínio antigo `pcp-vlt.vercel.app`.
+- **O que a IA fez:**
+  - **Logo `wwwroot/marca/lume.svg`:** um quadrado laranja com um círculo de "luz" sobre três barras subindo (obra e progresso). Desenho geométrico próprio. É o ícone da aba do navegador e o logo do menu e da tela de login.
+  - **Textos:** os títulos viraram "Lume Consultoria · PCP do Terminal Baía Norte" e "Entrar · Lume Consultoria"; o menu e o caminho no topo dizem "Lume Consultoria".
+  - Só mudaram `index.html` e `login.html`; nenhum cálculo foi tocado. O relatório gerencial (J30) já saía como "Lume Consultoria".
+- **Domínio antigo:** ver a entrada J34.
+- `node tests/calc.test.js` deu "Tudo certo.", conferido por imagem.

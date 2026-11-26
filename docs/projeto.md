@@ -74,7 +74,7 @@
 | M2 ✅ | Checklist da semana de campo: linhas esperadas por boletim × lançadas e por quem | Alto: mostra ao professor que a quinzena fechou | Médio | Não (tela nova) |
 | M3 ✅ | Previsão nivelada a 185 pessoas: com a semana lançada dá du 260 = 13/05/2027, igual ao D12 (J28) | Médio | — | Não (função nova) |
 | M4 ✅ (falta o secret) | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
-| M5 | Identidade Lume Consultoria na interface (nome, logo; hoje aparece "PCP TBN") | Baixo/médio: apresentação | Pequeno | Sim (HTML/CSS) |
+| M5 ✅ | Identidade Lume Consultoria: nome, logo SVG e títulos (J33) | — | — | Só HTML |
 | M6 | Deploy automático a cada merge (ligar a Vercel ao GitHub) | Baixo para a nota, alto para a rotina | Pequeno (precisa da autorização da Lígia) | Não |
 | M7 ✅ | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
 | M8 | Remover o domínio antigo `pcp-vlt.vercel.app` | Baixo | Mínimo | Não |
@@ -102,6 +102,7 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
 - 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
+- 26/11/2026: J32 e J33, testes automáticos no GitHub e marca Lume Consultoria.
 - 26/11/2026: J31, auditoria (gatilho em 31 tabelas) e tela Histórico.
 - 26/11/2026: J30, relatório gerencial (botão no Dashboard, 8 achados, texto da IA com fontes).
 - 26/11/2026: J29, tela Cenários (S1, S3 e Lívia batem com o D12; S2 só bate sem o limite de 185 pessoas).
