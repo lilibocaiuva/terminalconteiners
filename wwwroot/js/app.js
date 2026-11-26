@@ -268,6 +268,7 @@
     if ($("#section-m3d").classList.contains("active")) atualizar3D();
     if (window.LEIGO) LEIGO.desenhar({ R, D, M }); // "Em resumo" no topo de cada tela (js/leigo.js)
     if (window.CENARIOS) CENARIOS.desenhar({ M, R, D, P }); // tela Cenários (js/cenarios.js)
+    if (window.RELATORIO) RELATORIO.atualizar({ M, R, D, P }); // botão Gerar relatório (js/relatorio.js)
   }
   async function recarregar(manter) {
     try { T = await Store.carregar(); calcular(); desenharTudo(); if (manter) { desenharForm(); desenharRDO(); } } catch (e) { toast("Erro ao ler os dados: " + e.message, "error"); }

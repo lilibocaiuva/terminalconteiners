@@ -381,3 +381,19 @@ Arquivos por integrante nesta pasta:
 - **Por que o S2 difere (achado para a defesa):** sem o limite de 185 pessoas, o sistema dá **du 223 = 19/03/2027, exatamente o D12**. Com o limite, a segunda frente nas cinco atividades precisaria de até **300 pessoas** ao mesmo tempo. O nivelamento então segura o comissionamento (A35) por 7 dias, e o término vai para du 230. Ou seja, **o S2 do D12 não cabe no canteiro**. Para valer, ele precisa de menos atividades em paralelo ou de uma licença para passar de 185 pessoas. Os dois casos estão nos testes.
 - **Erro da IA:** a primeira versão da tabela mostrava "−6 du" para entrega antes do prazo, o que confunde o leitor leigo. Passou para "6 du antes do prazo".
 - **Testes novos:** S1, S3, Lívia e S2 sem limite a ±3 du e ±10% do D12, e o S2 com 185 pessoas terminando depois. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J30 — Relatório gerencial com um botão (26/11/2026, Claude Code, branch relatorio-gerencial)
+- **Pedido do Jorge (onda 2, item 3):**
+  - um botão "Gerar relatório" que monta, na data escolhida, uma página para imprimir em A4 paisagem, no formato da Parte 3;
+  - conclusão e recomendação primeiro; depois prazo, custo, PPC, produtividade, suprimentos, equipamentos, qualidade e segurança; os cenários; pelo menos 6 achados;
+  - os números saem do `calc.js`, e a IA só escreve o texto, citando "tabela, filtro";
+  - sem IA, a página sai só com as tabelas.
+- **O que a IA fez:**
+  - **`js/relatorio.js`:**
+    - o botão "📄 Gerar relatório" no Dashboard abre uma página com 6 folhas A4 paisagem (CSS de impressão) e o botão "Imprimir / salvar PDF";
+    - a conclusão vem primeiro, com a frase do sistema já com os números; depois a recomendação (o cenário de melhor saldo), os 4 KPIs, as seções com tabelas e fonte, os 5 cenários e os **8 achados**;
+    - cada achado tem evidência, fonte, causa, impacto em R$ ou du, ação e dono. Todos são calculados pelo sistema: crítica atrasada A10, IDC por fase, causa principal do PPC, RUP da A23, OTD e fretes expressos, máquina parada, retrabalho e segurança.
+  - **Edge Function `copiloto`, modo `relatorio`** (versão 6): recebe os números com a fonte de cada bloco e devolve um JSON com a conclusão, a recomendação, um texto por seção e um por achado. A IA é obrigada a pôr "(tabela X, filtro Y)" depois de cada número. Se a IA falhar, a página sai só com as tabelas e um aviso no topo.
+- **Erro corrigido:** na primeira versão, quando a IA respondia, o texto dela **substituía** a conclusão do sistema, e o Gemini escreveu uma conclusão vaga, sem números. Agora a frase do sistema (entrega, atraso, multa, avanço, IDP, IDC) vem sempre primeiro, e o texto da IA entra como complemento.
+- **Limite:** o painel do app bloqueia janelas novas. No navegador comum, o botão abre a janela no próprio clique (o que os navegadores permitem) e avisa se o bloqueador barrar.
+- **Teste:** relatório de 13/11 gerado contra o banco real, com o texto da IA citando as fontes (por exemplo "10/05/2027 (tabelas 03, 04, 07 e 16, filtro: data de status)"), 6 folhas e 8 achados. Conferido por imagem. `node tests/calc.test.js` deu "Tudo certo.".
