@@ -266,6 +266,7 @@
     telaDashboard(); telaAvanco(); telaPPC(); telaEfetivo(); telaSuprimentos(); telaEquip(); telaQualidade();
     if (window.SEMANA) SEMANA.desenhar($("#semanaBox"), T, { esc, tab, chip, br, kpi }); // tela Semana de campo (js/semana.js)
     if ($("#section-m3d").classList.contains("active")) atualizar3D();
+    if (window.LEIGO) LEIGO.desenhar({ R, D, M }); // "Em resumo" no topo de cada tela (js/leigo.js)
   }
   async function recarregar(manter) {
     try { T = await Store.carregar(); calcular(); desenharTudo(); if (manter) { desenharForm(); desenharRDO(); } } catch (e) { toast("Erro ao ler os dados: " + e.message, "error"); }

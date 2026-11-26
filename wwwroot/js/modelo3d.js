@@ -180,7 +180,7 @@
       if (o.edif) o.mesh.material.opacity = sit === "critica" ? 0.55 : 0.25;
       o.mesh.scale.y = tem ? Math.max(0.15, vis * (0.06 + 0.94 * z.av)) : vis;
       o.contorno.scale.y = tem ? Math.max(0.15, vis * (0.06 + 0.94 * z.plan)) : vis;
-      o.rotVisivel = tem && !o.dentroEdif;
+      o.rotVisivel = false; // sem textos fixos sobre a cena: só a área clicada ganha etiqueta (o resto fica na dica e no painel)
       o.rot.style.borderLeftColor = SIT[sit].css; o.rot.textContent = `${SIT[sit].icone} ${o.nome.split(" (")[0]} · ${pct(z.av)}`;
     });
     // áreas dentro de uma edificação, sem obra própria, mostram a situação da edificação (ex.: DES, OVA e ACS dentro do Galpão)
@@ -219,7 +219,7 @@
       (seguram.length ? `${SIT.critica.icone} <b>O que está segurando a entrega:</b> ${seguram.map(i => esc(i.nome.split(" (")[0])).join(", ")}. ` : "") +
       (PV.dataFim ? `📅 <b>Previsão de entrega:</b> ${dbr(PV.dataFim)}` + (PV.atrasoContrato > 0 ? ` — <b>${PV.atrasoContrato} dias úteis depois do prazo do contrato</b>.` : " — dentro do prazo do contrato.") : "");
     $("#m3Legenda").innerHTML = ["critica", "atrasada", "andamento", "naoComecou", "pronta"].map(k => `<span><i style="background:${SIT[k].css}"></i>${SIT[k].icone} ${SIT[k].nome}${contagem[k] ? ` <b>(${contagem[k]})</b>` : ""}</span>`).join("") +
-      `<span>⬜ contorno branco = até onde deveria ter subido</span><span>🚜 máquinas trabalhando no dia (luz verde = trabalhando, cinza = parada, vermelha = em manutenção)</span>`;
+      `<span>⬜ contorno branco = até onde deveria ter subido</span><span>👆 passe o mouse ou clique numa área para ver o nome e o andamento</span><span>🚜 máquinas trabalhando no dia (luz verde = trabalhando, cinza = parada, vermelha = em manutenção)</span>`;
     const itens = Object.values(th.info).filter(i => i.sit !== "semObra" && !(th.zonas[i.id] && th.zonas[i.id].dentroEdif && !i.atividades.length)).sort((a, b) => SIT[a.sit].ordem - SIT[b.sit].ordem || (a.av || 0) - (b.av || 0));
     $("#m3Lista").innerHTML = `<div style="font-weight:700;margin:2px 2px 4px">Andamento por área <small style="font-weight:400;opacity:.75">(clique para ver as atividades)</small></div>` +
       itens.map(i => `<div class="m3-item${th.sel === i.id ? " sel" : ""}" data-z="${esc(i.id)}"><div class="t"><span>${SIT[i.sit].icone} ${esc(i.nome.split(" (")[0])}</span><span>${pct(i.av)}</span></div>` +
@@ -239,9 +239,9 @@
 
   function selecionar(id, manterAberto) {
     const box = $("#info3"); if (!th) return;
-    Object.values(th.zonas).forEach(o => o.mesh.material.emissive.setHex(0x000000));
+    Object.values(th.zonas).forEach(o => { o.mesh.material.emissive.setHex(0x000000); o.rotVisivel = false; });
     if (!id || !th.info[id]) { th.sel = null; box.style.display = "none"; document.querySelectorAll("#m3Lista .m3-item").forEach(el => el.classList.remove("sel")); return; }
-    th.sel = id; const i = th.info[id], E = th.E; th.zonas[id].mesh.material.emissive.setHex(0x1e3a8a);
+    th.sel = id; const i = th.info[id], E = th.E; th.zonas[id].mesh.material.emissive.setHex(0x1e3a8a); th.zonas[id].rotVisivel = true;
     document.querySelectorAll("#m3Lista .m3-item").forEach(el => el.classList.toggle("sel", el.dataset.z === id));
     const linhas = i.atividades.map(a => E.lista.find(x => x.id === a)).filter(Boolean).map(a => {
       const sit = a.av >= 0.995 ? "pronta" : i.criticas.includes(a.id) ? "critica" : a.av < a.plan - 0.005 ? "atrasada" : a.av <= 0.005 && a.plan <= 0.005 ? "naoComecou" : "andamento";

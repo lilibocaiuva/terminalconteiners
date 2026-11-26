@@ -317,3 +317,16 @@ Arquivos por integrante nesta pasta:
   - a câmera inicial estava longe demais e foi aproximada.
   - Tudo foi conferido por imagem no navegador.
 - **Teste:** em 13/11, o painel lista 1 área segurando a entrega (Edificação principal, por causa da A10), 4 atrasadas, 1 no ritmo (Canteiro, 68%) e 5 que ainda não começaram. O clique no Galpão mostrou A08 pronta, A09 atrasada e A10 segurando a entrega. A animação foi de 08/06 até hoje sem erro no console. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J27 — Resto do sistema no mesmo padrão visual, e 3D sem textos sobre as figuras (26/11/2026, Claude Code, branch visual-leigo)
+- **Pedido do Jorge** (com um print do 3D): deixar o resto do sistema tão visual quanto o 3D, e tirar o excesso de texto em cima das figuras do 3D.
+- **O que a IA fez:**
+  - **3D:** as etiquetas fixas sobre as áreas saíram. O nome e o andamento aparecem ao passar o mouse, no painel lateral e numa etiqueta só para a área clicada. A legenda ganhou "passe o mouse ou clique numa área".
+  - **"Em resumo" no topo de cada tela** (`wwwroot/js/leigo.js`, arquivo próprio): blocos de semáforo, cada um com um valor grande e uma frase simples. Exemplos:
+    - "Cada R$ 1,00 gasto rende R$ 0,91 de obra";
+    - "De cada 100 tarefas prometidas, 76 são cumpridas (meta: 80)";
+    - "Pior fornecedor: F05 (0% no prazo)";
+    - "R$ 189 mil de aluguel de máquina parada".
+  - Os KPIs e as tabelas da Lígia continuam embaixo, sem mudança. Em `app.js` entrou uma linha no fim de `desenharTudo()`.
+- **Erro corrigido:** a primeira frase do PPC dizia "de cada 10 tarefas, 8 são cumpridas (meta: 8)". O arredondamento de 76% para 8 em 10 fazia parecer que a meta estava atingida, quando 76% está abaixo de 80%. Passou para "de cada 100".
+- **Teste:** conferido por imagem (dashboard e 3D) e pelo texto das 7 telas no navegador, sem erro no console. `node tests/calc.test.js` deu "Tudo certo.".
