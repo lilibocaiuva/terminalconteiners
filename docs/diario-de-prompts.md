@@ -330,3 +330,23 @@ Arquivos por integrante nesta pasta:
   - Os KPIs e as tabelas da Lígia continuam embaixo, sem mudança. Em `app.js` entrou uma linha no fim de `desenharTudo()`.
 - **Erro corrigido:** a primeira frase do PPC dizia "de cada 10 tarefas, 8 são cumpridas (meta: 8)". O arredondamento de 76% para 8 em 10 fazia parecer que a meta estava atingida, quando 76% está abaixo de 80%. Passou para "de cada 100".
 - **Teste:** conferido por imagem (dashboard e 3D) e pelo texto das 7 telas no navegador, sem erro no console. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J28 — Previsão nivelada a 185 pessoas (M3) e semana de campo nos testes (26/11/2026, Claude Code, branch previsao-nivelada)
+- **Pedido do Jorge (onda 2, item 1):** uma função nova `previsaoNivelada(M, D, {limite:185})`, com programação serial por menor folga a partir da `previsao()` que já existe. O teste é o S0 do D12, 13/05/2027 (du 260), na data 13/11 com a semana de campo lançada. O dashboard deve mostrar as duas datas.
+- **O que a IA fez:**
+  - **`tests/boletins.js`:** os boletins do dossiê transcritos (34 linhas de mão de obra, 13 de produção, 25 custos e 6 pacotes), aplicados **só em memória** nos testes. Os controles de 13/11 passaram a ser testados de verdade e **fecham exatos** (42.194,4 HH e R$ 10.055.668,57), o que confirma a transcrição.
+  - **`previsaoNivelada` em `calc.js`:** função nova, ao lado da `previsao()` da Lígia, que não foi alterada.
+    - As atividades em andamento continuam com a equipe da tabela 07.
+    - As não iniciadas entram na ordem de menor folga, no primeiro dia em que a rede permite e em que a equipe cabe no limite durante toda a duração.
+    - Contratadas, sem equipe própria, não ocupam o canteiro.
+    - Já aceita ajustes de duração e equipe e a remoção de dependências, para os cenários.
+  - **Dashboard:** o bloco "Prazo" do "Em resumo" mostra "sem nivelar" e "nivelado a 185 pessoas".
+- **Resultado:**
+  - com a semana lançada, a previsão sem nivelar já dá du 260, e a nivelada a 185 também: **13/05/2027, igual ao S0 do D12**. O limite de 185 é atingido em alguns dias, mas não empurra a data;
+  - com limites menores a data atrasa (120 pessoas → du 263; 90 → du 281), o que mostra que o nivelamento funciona;
+  - sem a semana lançada, as duas datas são 10/05/2027 (du 257).
+- **Erros da IA no caminho:**
+  - uma variável declarada como constante era alterada depois;
+  - o texto dos testes foi estragado pelas aspas do terminal e refeito pelo editor;
+  - o nome `pior` foi repetido no `leigo.js`, o que travava o "Em resumo" no navegador. Os testes do Node não carregam esse arquivo, e o erro só apareceu no console. **Correção de processo:** a partir de agora, antes de cada merge, a sintaxe de todos os arquivos `wwwroot/js` é checada (`node --check`).
+- **Testes novos:** controles de 13/11 com a semana transcrita (2), S0 nivelado = du 260 e respeito ao limite. `node tests/calc.test.js` deu "Tudo certo.".

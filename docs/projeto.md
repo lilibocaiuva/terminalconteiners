@@ -71,7 +71,7 @@
 |---|---|---|---|---|
 | M1 ✅ | Campo "Seu nome" nos lançamentos, gravado em `lancado_por` | Alto: prova que ≥ 3 integrantes digitaram (R2/R3) | Pequeno | Sim (`store.js` e tela de lançamentos) |
 | M2 ✅ | Checklist da semana de campo: linhas esperadas por boletim × lançadas e por quem | Alto: mostra ao professor que a quinzena fechou | Médio | Não (tela nova) |
-| M3 | Previsão de término com nivelamento de efetivo (hoje 06/05/2027; o D12 dá 13/05/2027, du 260) | Médio: alinha sistema e documentos | Médio/alto | Sim (`calc.js`) |
+| M3 ✅ | Previsão nivelada a 185 pessoas: com a semana lançada dá du 260 = 13/05/2027, igual ao D12 (J28) | Médio | — | Não (função nova) |
 | M4 ✅ (falta o secret) | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
 | M5 | Identidade Lume Consultoria na interface (nome, logo; hoje aparece "PCP TBN") | Baixo/médio: apresentação | Pequeno | Sim (HTML/CSS) |
 | M6 | Deploy automático a cada merge (ligar a Vercel ao GitHub) | Baixo para a nota, alto para a rotina | Pequeno (precisa da autorização da Lígia) | Não |
@@ -100,3 +100,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J25, Copiloto no Gemini e 5 perguntas de teste.
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
+- 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
