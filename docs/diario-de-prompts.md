@@ -136,3 +136,13 @@ Arquivos por integrante nesta pasta:
   - a linha de teste foi removida e a aba A recarregou de novo;
   - `node tests/calc.test.js` deu "Tudo certo.".
 - **Decisão da IA:** a remoção também recarrega a tela, mas sem aviso, porque o evento de remoção não traz o nome de quem removeu.
+
+### Entrada J15 — Tela "Semana de campo" (25/11/2026, Claude Code, branch checklist-semana)
+- **Pedido do Jorge:** uma tela com as linhas esperadas por boletim (B1 a B10), as lançadas, quem lançou e os controles de 13/11 (42.194,4 HH e R$ 10.055.668,57), ficando verdes quando baterem.
+- **O que a IA fez:** criou um arquivo próprio, `wwwroot/js/semana.js`, para não mexer nas telas da Lígia. Em `index.html` entraram só o item do menu e a seção; em `app.js`, só uma linha. A tela mostra:
+  - os controles de 06/11 e 13/11, com CONFERE/DIFERE;
+  - quantos integrantes já lançaram (meta de 3) e os HH digitados na semana (esperado: 3.527,0 HH em 34 linhas);
+  - as linhas lançadas pela tela por tipo (RDO, equipamentos, recebimentos, FVS, custos, plano semanal...), com quem lançou;
+  - os cuidados de digitação da J3: MUN-01, PTA-03 e PTA-04 sem atividade; L00362 como INDIRETO; PK0092 com 80,2.
+- **Limite (honesto):** o dossiê impresso com os boletins não está no repositório, no Drive acessível nem no computador. Por isso a tabela B1 a B10 ficou com o conteúdo e as linhas esperadas "a conferir no dossiê", num lugar só (`BOLETINS` em `semana.js`). Os números esperados da semana que a tela usa são só os já conferidos (J3 e seção 5 do dossiê).
+- **Teste contra o banco real:** uma linha de RDO lançada como "Jorge" em 10/11 apareceu na tela (1 linha, Jorge). A linha foi removida em seguida e a tabela 15 voltou a 459 linhas. `node tests/calc.test.js` deu "Tudo certo.".
