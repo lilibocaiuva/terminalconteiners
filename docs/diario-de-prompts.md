@@ -517,3 +517,16 @@ Arquivos por integrante nesta pasta:
   4. EAP e atividade juntas na mesma coluna (2ª leitura do B9). Correção na tela: se o valor não existe na lista, mas um pedaço dele existe, usa o pedaço; a EAP, o encarregado, a unidade e a zona vêm da atividade, como no formulário manual. Tudo em amarelo.
 - **Lição:** a mesma foto deu 99% de acerto numa leitura e 71% na seguinte. Por isso a revisão humana é obrigatória e o recurso **não** serve para digitar B1 a B10.
 - **Teste de gravação:** uma linha do B2 com a data trocada para 20/11 (fora da semana de campo) foi gravada como Jorge, com `assistido_ia` = true (id 461) e apagada em seguida. Com `?recursos=0`, o botão some e o resto de Lançamentos funciona.
+
+### Entrada J38 — Onda 3, item 2: PWA do canteiro (26/11/2026, Claude Code)
+- **O que a IA fez (chave `RECURSOS.pwa`):**
+  - `manifest.json` com o ícone da Lume (PNG de 192 e 512 px gerados do `marca/lume.svg`), para instalar no celular.
+  - `sw.js` (service worker): guarda os arquivos do site e as bibliotecas da CDN (Chart.js, supabase-js, Three.js). Busca na rede primeiro e, sem rede, usa a cópia. O banco nunca passa pelo cache.
+  - `js/offline.js`: sem internet, o lançamento vai para uma fila no aparelho (IndexedDB) e aparece o aviso **"pendente de envio (n)"**. Quando a internet volta, a fila sobe sozinha, com o nome de quem lançou. O hash impede duplicar. O site também abre sem internet com a última base vista.
+  - O `store.js` não foi alterado: `Store.adicionar`, `adicionarAssistido` e `carregar` são embrulhados por fora. Com a chave desligada, nada disso roda e o service worker é removido.
+- **Teste** (local, ligado ao banco real, com a internet simulada como desligada numa aba e outra aba aberta):
+  - 2 linhas de mão de obra de 20/11 (fora da semana de campo) lançadas "sem internet" → aviso "pendente de envio (1)" e as 2 linhas na lista "Lançados por este sistema";
+  - internet de volta → fila zerada, as 2 linhas no banco (ids 462 e 463, `lancado_por` = Jorge, `origem` = TELA), aviso "Novo lançamento de Jorge" na outra aba (tempo real). Linhas apagadas depois.
+  - Com `?recursos=0`: sem service worker, sem manifest e o resto do site normal.
+- **O que a IA não previu:** a fila fica no aparelho, e não na aba. A 1ª linha foi enviada pela **outra aba** (que estava com internet) logo que entrou na fila. O comportamento está certo (é o mesmo aparelho) e o hash impede o envio duplicado, mas o teste mostrou "pendente (1)" em vez de "(2)". Ficou anotado aqui.
+- **Limite honesto:** a internet foi simulada no navegador (navigator.onLine e fetch). Falta o teste no celular de verdade, em modo avião (fica com o Jorge).
