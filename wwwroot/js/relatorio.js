@@ -59,10 +59,13 @@
       suprimentos: { otd: pct(d.CO.otdGeral), atrasados: d.CO.atrasados.length, fonte: "tabelas 18 e 19" }, efetivo: { pico: d.EF.pico, limite: d.EF.limite, absenteismo: pct(d.EF.absenteismo, 1), fonte: "tabela 15" },
       cenarios: d.cen.map(c => ({ nome: c.nome, entrega: dbr(c.r.dataFim), custo: rs(c.r.custoAdicional), saldo: rs(c.r.saldo), fonte: "cenario() com premissas do D12; tabelas 01, 05, 06 e 07" })),
       recomendado: d.melhor ? d.melhor.nome : null, achados: d.achados.map((a, i) => ({ n: i + 1, ...a })) };
-    try {
-      const { data, error } = await root.Store.client.functions.invoke("copiloto", { body: { modo: "relatorio", pergunta: "relatório gerencial", resumo: JSON.stringify(dados) } });
-      if (error || !data || !data.relatorio) return null; return data.relatorio;
-    } catch (e) { return null; }
+    for (let tentativa = 1; tentativa <= 2; tentativa++) { // a IA às vezes devolve o JSON cortado: tenta mais uma vez antes de sair só com as tabelas
+      try {
+        const { data, error } = await root.Store.client.functions.invoke("copiloto", { body: { modo: "relatorio", pergunta: "relatório gerencial", resumo: JSON.stringify(dados) } });
+        if (!error && data && data.relatorio) return data.relatorio;
+      } catch (e) { /* tenta de novo */ }
+    }
+    return null;
   }
 
   // ---------- página ----------
@@ -108,7 +111,7 @@
   async function gerar() {
     if (!ctx || !ctx.M) return;
     const win = root.open("", "_blank"); if (!win) { alert("O navegador bloqueou a janela do relatório. Permita pop-ups para este site."); return; }
-    win.document.write("<p style='font:16px Arial;padding:20px'>Montando o relatório…</p>");
+    win.document.write("<p style='font:16px Arial;padding:20px'>Montando o relatório… A IA leva até um minuto para redigir o texto; os números já estão prontos.</p>");
     const d = montar(), ia = await textoIA(d);
     win.document.open(); win.document.write(pagina(d, ia)); win.document.close();
   }

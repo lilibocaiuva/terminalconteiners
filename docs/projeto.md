@@ -102,6 +102,7 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
 - 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
+- 26/11/2026: J35, relatório: IA de 30–70 s para 10–16 s e citações corrigidas (Edge Function v8).
 - 26/11/2026: J34, domínio antigo removido, deploy automático documentado, secrets do Gemini com o Jorge.
 - 26/11/2026: J32 e J33, testes automáticos no GitHub e marca Lume Consultoria.
 - 26/11/2026: J31, auditoria (gatilho em 31 tabelas) e tela Histórico.
