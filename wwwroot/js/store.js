@@ -14,6 +14,9 @@
   const configurado = !!(C.SUPABASE_URL && C.SUPABASE_KEY && !/SEU-PROJETO|SUA-CHAVE/.test(C.SUPABASE_URL + C.SUPABASE_KEY));
   let sb = null, usuario = "demonstração";
   const LS = "pcp_tbn_local_v1";
+  // Quem lança pela tela (lancado_por): um dos 6 integrantes, escolhido em "Seu nome" e guardado no navegador. A política do banco só aceita estes nomes.
+  const EQUIPE = ["Caíque", "Daniele", "Jorge", "Lígia", "Lívia", "Luma"].map(n => n.normalize("NFC")), LS_NOME = "pcp_tbn_nome_v1";
+  let nome = (() => { try { const n = localStorage.getItem(LS_NOME); return EQUIPE.includes(n) ? n : ""; } catch (e) { return ""; } })();
   const SCHEMA = C.SUPABASE_SCHEMA || "pcp";
   const pg = t => t.replace(/^\d\d_/, "");                 // 15_rdo_mao_de_obra -> rdo_mao_de_obra
   const CTRL = ["id", "origem", "lancado_por", "lancado_em", "hash"];
@@ -69,7 +72,8 @@
 
   // adiciona vários registros; devolve quantos entraram e quantos já existiam (duplicados)
   async function adicionar(tabela, linhas, origem) {
-    const por = (origem === "importacao" ? "importação: " : "") + usuario;
+    if (origem !== "importacao" && !nome) throw new Error('Escolha "Seu nome" no topo da tela de Lançamentos antes de salvar.');
+    const quem = origem === "importacao" ? usuario : nome, por = (origem === "importacao" ? "importação: " : "") + quem;
     const regs = linhas.map(d => { const c = {}; Object.keys(d).filter(k => !k.startsWith("_")).forEach(k => { c[k] = d[k]; }); return { tabela, d: c, hash: hashRow(c), criado_por: por }; });
     if (!configurado) {
       const loc = lerLocal(); const base = loc[tabela] || [], vistos = new Set([...(baseHash[tabela] || []), ...base.map(x => x.h)]); let novos = 0;
@@ -80,7 +84,7 @@
     for (let i = 0; i < regs.length; i += 400) {
       const lote = regs.slice(i, i + 400).map(r => {
         const o = {}; Object.keys(r.d).forEach(k => { o[k] = paraBanco(r.d[k]); });
-        return { ...o, hash: r.hash, origem: origem === "importacao" ? "IMPORTACAO" : "TELA", lancado_por: usuario };
+        return { ...o, hash: r.hash, origem: origem === "importacao" ? "IMPORTACAO" : "TELA", lancado_por: quem };
       });
       const { data, error } = await sb.from(pg(tabela)).upsert(lote, { onConflict: "hash", ignoreDuplicates: true }).select("id");
       if (error) throw new Error(error.message); novos += data.length;
@@ -95,5 +99,6 @@
   }
   async function dadosDoRepositorio(t) { const r = await fetch(`dados/${t}.csv`); return r.ok ? root.CSV.toObjects(await r.text()) : []; }
 
-  root.Store = { TABELAS, configurado, iniciar, sair, carregar, adicionar, remover, dadosDoRepositorio, hashRow, get usuario() { return usuario; }, get client() { return sb; } };
+  root.Store = { TABELAS, configurado, iniciar, sair, carregar, adicionar, remover, dadosDoRepositorio, hashRow, get usuario() { return usuario; }, get client() { return sb; },
+    EQUIPE, get nome() { return nome; }, set nome(n) { n = String(n || "").normalize("NFC"); nome = EQUIPE.includes(n) ? n : ""; try { localStorage.setItem(LS_NOME, nome); } catch (e) { /* sem storage: vale só nesta aba */ } } };
 })(window);
