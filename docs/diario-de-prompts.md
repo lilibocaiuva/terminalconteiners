@@ -453,3 +453,41 @@ Arquivos por integrante nesta pasta:
   2. O site tenta uma segunda vez antes de sair só com as tabelas, e a mensagem de espera diz "leva até um minuto".
   3. **Erro novo, causado pela correção 1:** sem o raciocínio, a IA passou a citar o nome do campo do JSON, como "(achados, n 3)", em vez da fonte. A instrução ganhou um exemplo explícito ("PPC de 76% (tabela 21, semanas até 13/11/2026)") e a proibição de usar nomes de campo. Depois disso, as citações saíram certas: "(tabela 21, semanas até 13/11/2026)", "(tabelas 12, 16 e 20, filtro: até a data)".
 - **Lição registrada:** cada ajuste na IA foi conferido de novo no site publicado. A correção da velocidade criou outro erro, o das citações, que só apareceu nesse novo teste.
+
+### Entrada J36 — Fechamento da onda 2: R1 a R12 no site publicado, relatório de 13/11 e diferenças em relação ao D12 (26/11/2026, Claude Code)
+- **Domínio antigo, de novo:** a publicação seguinte recriou `pcp-vlt.vercel.app`, que é o endereço automático do projeto (o aviso da J34 se confirmou). **Correção definitiva:** o projeto foi renomeado na Vercel (`vercel project rename pcp-vlt lumeconsultoria`), o endereço automático passou a ser o próprio `lumeconsultoria.vercel.app`, e o alias antigo foi removido mais uma vez.
+- **R1 a R12 no site publicado** (Chrome, sem login, depois dos PRs #24 a #32):
+
+| Req. | Situação | Evidência |
+|---|---|---|
+| R1 | ✅ | Em 06/11, 4 de 4 controles CONFERE. Com a semana transcrita, os de 13/11 também fecham nos testes. |
+| R2 | ✅ | Tempo real conectado; "Seu nome" com os 6 integrantes; Histórico (auditoria). |
+| R3 | ✅ (falta digitar) | RDO do dia e mais 10 telas; tela Semana de campo com B1 a B10; guia de digitação. 0 integrantes lançaram até agora. |
+| R4 | ✅ | Avanço por fase e por atividade. |
+| R5 | ✅ | VP de R$ 14,75 mi, IDP, IDC, EAC e curva S, com filtro de data. |
+| R6 | ✅ | PPC semanal e Pareto (2 gráficos). |
+| R7 | ✅ | 5 piores (A23 1,48×…) e 5 melhores, e por encarregado. |
+| R8 | ✅ | **Gráfico de efetivo no dashboard** (J23): absenteísmo 5,1%, pico 81 de 185. |
+| R9 | ✅ | 12 pedidos em aberto e atrasados; OTD; data-limite. |
+| R10 | ✅ | Indicadores por tipo de equipamento. |
+| R11 | ✅ | Dashboard com "Em resumo" (6 blocos), alertas, conferência e botão "Gerar relatório". |
+| R12 | ✅ | 3D para leigos: frase-resumo, painel de 11 áreas, semáforo, máquinas do dia, girar, aproximar e arrastar. |
+| Caderno | ✅ | M1 com 117 du; M3 com 30,8%; M4 por fase. |
+| Diferencial | ✅ | Copiloto (Gemini) com fonte; relatório com texto da IA citando "tabela, filtro". |
+
+- **Relatório de 13/11:** gerado com o mesmo código do site e o texto da IA (20 s). Está em `docs/relatorio-comite-13-11-2026.html` e `.pdf` (A4 paisagem, cerca de 10 páginas): conclusão, recomendação (S3 · Misto), 6 seções, 5 cenários e 8 achados.
+- **Diferenças em relação ao D12 do grupo:**
+
+| Item | D12 | Sistema | Explicação |
+|---|---|---|---|
+| S0 (nivelado a 185) | du 260, 13/05/2027 | du 260, 13/05/2027 (com a semana) | ✅ igual. Sem a semana lançada, o sistema mostra du 257 (10/05). |
+| S1 hora extra | du 243, R$ 71 mil | du 245, R$ 71,3 mil | ✅ dentro de ±3 du e ±10%. |
+| S2 segunda frente | du 223, R$ 277 mil | du 230, R$ 282 mil | ⚠️ O D12 não limitou o canteiro: sem o limite, o sistema dá du 223, igual. Com 185 pessoas, a 2ª frente nas 5 atividades precisaria de até 300 pessoas. |
+| S3 misto | du 230, R$ 201 mil | du 231, R$ 204,6 mil | ✅ |
+| Lívia | du 243, ~R$ 51 mil | du 243, R$ 47,7 mil | ✅ (−6,5%) |
+
+- **O que falta (para a equipe e para o Jorge):**
+  1. digitar a semana de campo pelo guia (pelo menos 3 pessoas, cada uma com o próprio nome). Depois disso o site passa a mostrar 13/05/2027 e os controles de 13/11 em CONFERE;
+  2. no Supabase, criar o secret `GEMINI_API_KEY` e apagar `ANTHROPIC_API_KEY` e "PCP IA" (a IA não tem acesso a secrets);
+  3. mandar à Lígia a mensagem de `docs/deploy-automatico.md`, se o grupo quiser publicação automática;
+  4. decidir na defesa como apresentar o S2: ele não cabe no canteiro de 185 pessoas.
