@@ -205,3 +205,32 @@ Arquivos por integrante nesta pasta:
 - **Como apareceu:** no teste de R1 a R12 no site publicado, o clique numa zona vermelha dentro do galpão (OVA) mostrava "Nenhuma atividade ligada a esta zona". A regra da J17 tinha pintado de vermelho as zonas filhas sem atividade própria, mas o clique delas continuava vazio. Uma zona vermelha que "não tem nada" confunde o professor.
 - **Correção:** em `3d-extra.js`, a filha pintada passa a usar as informações da zona mãe no clique e na dica. Clicando em qualquer parte vermelha do galpão, aparecem o GALPAO e as atividades A08, A09 e A10, com previsto, real e situação.
 - **Teste:** cliques simulados em quatro pontos do galpão mostraram o GALPAO nos quatro. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J20 — R1 a R12 no site publicado (25/11/2026, Claude Code)
+- **Pedido do Jorge:** no fim dos 6 itens, passar R1 a R12 no site publicado e entregar a lista do que confere e do que falta.
+- **Como foi feito:** no Chrome, em https://lumeconsultoria.vercel.app, sem login, depois da publicação dos PRs #11 a #17. A IA leu cada tela, mudou a data, abriu o 3D e clicou nas zonas.
+- **Limite:** o texto exato dos testes de aceitação (enunciado, seção 2.2) não estava disponível. A conferência usou a descrição de cada requisito.
+- **Resultado:**
+
+| Req. | Situação | Evidência |
+|---|---|---|
+| R1 importar | ✅ com ressalva | Base no banco, 4.706 linhas. Em 06/11 os 4 controles dão CONFERE (459 linhas, 38.667,4 HH, R$ 9.107.934,43, 112 pedidos). **Ressalva:** sem login, o banco recusa a importação (efeito da política da J13), então o teste ao vivo de importar um CSV só funciona com login ou em modo demonstração. |
+| R2 nuvem | ✅ | Supabase `pcp`; canal de tempo real conectado; teste com duas abas no banco real (J14). |
+| R3 lançamentos | ✅ | RDO do dia e mais 10 telas; "Seu nome" obrigatório; tela Semana de campo. A semana ainda não foi digitada. |
+| R4 avanço | ✅ | Avanço por fase e por atividade (previsto × real). |
+| R5 valor agregado | ✅ | VP, VA, CR, IDP, IDC, EAC e curva S. O filtro de data muda os números (VP R$ 14,75 mi em 13/11 → R$ 14,03 mi em 06/11). |
+| R6 PPC | ✅ | PPC semanal e Pareto (2 gráficos), PPC por encarregado. |
+| R7 RUP | ✅ | 5 piores (A23 1,48×, A07 1,43×...), 5 melhores e por encarregado. |
+| R8 efetivo | ✅ | Pico de 81, limite de 185, absenteísmo e hora extra, com gráfico. |
+| R9 suprimentos | ✅ | 112 pedidos, 38 em aberto, 12 atrasados, OTD 26%, data-limite de pedido. |
+| R10 equipamentos | ✅ | Tabela por tipo (disponibilidade, utilização, MTBF, MTTR, custo ocioso) e por unidade. |
+| R11 dashboard | ✅ | Uma tela com KPIs, alertas (9 críticos, 10 de atenção) e conferência com controles e caderno. |
+| R12 3D | ✅ | Zonas, 29 semanas no controle de data, clique com atividades, crítica atrasada em vermelho, equipamentos do dia. |
+| Caderno | ✅ | M1 com 117 du, M3 com 30,8% e M4 por fase. |
+
+- **Ainda falta:**
+  - digitar a semana de campo; até lá, 13/11 dá DIFERE;
+  - o secret `ANTHROPIC_API_KEY` e as 5 perguntas do Copiloto;
+  - a divisão por boletim (B1 a B10), que depende do dossiê;
+  - conferir a regra do 3D com o Anexo B;
+  - decidir a ressalva do R1.

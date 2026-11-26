@@ -23,7 +23,9 @@
 | 3D (R12) | ✅ Zonas coloridas pelo avanço, controle de data e clique que lista as atividades. Zona em vermelho forte com atividade crítica atrasada; equipamentos do dia (tab. 17) na cena. |
 | Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
 | Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
-| Repositório | ✅ PRs #1 a #9 mesclados na `main`. |
+| Repositório | ✅ PRs #1 a #17 mesclados na `main` (25/11: nome de quem lança, tempo real, Semana de campo, Copiloto, 3D, docs). |
+| Teste R1 a R12 | ✅ 12 de 12 conferem no site publicado (J20). Ressalva no R1: sem login, o banco recusa importação. |
+| Copiloto | ⏳ Função publicada; falta o secret ANTHROPIC_API_KEY e as 5 perguntas de teste. |
 
 ## 2. Decisões tomadas (e por quê)
 
@@ -48,6 +50,10 @@
 - [ ] Ensaiar o boletim surpresa: lançar, ver o dashboard e o 3D mudarem, remover.
 - [ ] Avisar a Lígia: PRs #1 a #9, Vercel na conta do Jorge, não rodar `schema.sql`.
 - [x] README e CONTEXTO atualizados (25/11, PR `docs-atualizados`): sem login, sem mandar rodar `schema.sql`, mapa R1 a R12 novo e Copiloto descrito.
+
+- [ ] **Decidir a ressalva do R1:** liberar, sem login, também `IMPORTACAO` com um dos 6 nomes (mudança de uma linha na política e no `store.js`) ou fazer o teste de importação ao vivo com login.
+- [ ] Colocar o secret `ANTHROPIC_API_KEY` (Supabase > Edge Functions > Secrets) e rodar as 5 perguntas do Copiloto.
+- [ ] Passar à IA as páginas do dossiê com os boletins B1 a B10 (para preencher `BOLETINS` em `semana.js`) e o Anexo B (para conferir o 3D).
 
 ### Equipe
 - [ ] Digitar a semana de campo, com pelo menos 3 pessoas. Cuidados (diário, J3):
@@ -87,3 +93,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J17, 3D com crítica atrasada em vermelho e equipamentos do dia.
 - 25/11/2026: J18, README e CONTEXTO atualizados (M7 feita).
 - 25/11/2026: J19, correção do clique nas zonas filhas do galpão (achada no teste final).
+- 25/11/2026: J20, R1 a R12 no site publicado.
