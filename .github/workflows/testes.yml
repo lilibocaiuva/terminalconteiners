@@ -1,0 +1,20 @@
+# Testes automáticos (26/11/2026, J32): roda em todo pull request e em todo push na main.
+# 1) confere a sintaxe de todos os arquivos do site (wwwroot/js); 2) roda o motor de cálculo contra os números de controle,
+# o caderno (M1, M3, M4), a semana de campo transcrita e os cenários do D12 (tests/calc.test.js tem de terminar em "Tudo certo.").
+name: Testes
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  calc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sintaxe dos arquivos do site
+        run: for f in wwwroot/js/*.js; do node --check "$f"; done
+      - name: Testes do motor de cálculo
+        run: node tests/calc.test.js

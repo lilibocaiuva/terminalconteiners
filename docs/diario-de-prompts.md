@@ -417,3 +417,11 @@ Arquivos por integrante nesta pasta:
   - as duas linhas desse teste foram apagadas da auditoria por SQL, para o histórico começar limpo.
 - **Limite:** a auditoria registra do dia 26/11 em diante. A carga inicial da base (24/11) não aparece nela.
 - `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J32 — Testes automáticos no GitHub (26/11/2026, Claude Code, branch ci-testes)
+- **Pedido do Jorge (onda 2, item 5):** `.github/workflows/testes.yml` rodando `node tests/calc.test.js` em todo PR e em todo push na `main`, com o selo no README.
+- **O que a IA fez:** o workflow roda duas etapas.
+  - **Checagem de sintaxe de todos os `wwwroot/js`:** a lição da J28, em que um erro no `leigo.js` passou pelos testes do Node e só apareceu no navegador.
+  - **Os testes do motor de cálculo:** números de controle de 06/11 e 13/11, M1, M3, M4, semana de campo transcrita, previsão nivelada e cenários do D12.
+  - O selo foi para o topo do README, com uma frase na seção "Testes".
+- **Verificação:** o próprio PR deste item rodou o workflow no GitHub. O resultado está no PR e no selo.
