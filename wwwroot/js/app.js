@@ -334,6 +334,7 @@
   /* ---------- orquestração ---------- */
   function desenharTudo() {
     telaDashboard(); telaAvanco(); telaPPC(); telaEfetivo(); telaSuprimentos(); telaEquip(); telaQualidade();
+    if (window.SEMANA) SEMANA.desenhar($("#semanaBox"), T, { esc, tab, chip, br, kpi }); // tela Semana de campo (js/semana.js)
     if ($("#section-m3d").classList.contains("active")) atualizar3D();
   }
   async function recarregar(manter) {
