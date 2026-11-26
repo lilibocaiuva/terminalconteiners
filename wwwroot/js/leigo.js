@@ -35,8 +35,12 @@
     if (!R || !R.E) return; estilos();
     const E = R.E, PV = R.PV, Q = R.PPC, CO = R.CO, EF = R.EF, QU = R.QU, RUP = R.RUP;
     const ritmo = E.idp, custo = E.idc;
-    const blocoPrazo = bloco(PV.atrasoContrato > 0 ? "vermelho" : "verde", "Prazo", dbr(PV.dataFim),
-      PV.atrasoContrato > 0 ? `Entrega prevista <b>${PV.atrasoContrato} dias úteis depois</b> do contrato (${dbr(M ? root.PCP.ymd(M.P.data_contratual_entrega) : "")}). Multa estimada: <b>${mil(PV.multa)}</b>.` : "Entrega prevista dentro do prazo do contrato.");
+    // M3 (J28): as duas datas — sem nivelar e com o canteiro limitado a 185 pessoas
+    const PN = M && root.PCP.previsaoNivelada ? root.PCP.previsaoNivelada(M, D, { limite: 185, base: PV }) : null;
+    const ref = PN && PN.fim > PV.fim ? PN : PV;
+    const blocoPrazo = bloco(ref.atrasoContrato > 0 ? "vermelho" : "verde", "Prazo", dbr(ref.dataFim),
+      (ref.atrasoContrato > 0 ? `Entrega prevista <b>${ref.atrasoContrato} dias úteis depois</b> do contrato (${dbr(M ? root.PCP.ymd(M.P.data_contratual_entrega) : "")}). Multa estimada: <b>${mil(ref.multa)}</b>.` : "Entrega prevista dentro do prazo do contrato.") +
+      (PN ? `<br><small>Sem nivelar: <b>${dbr(PV.dataFim)}</b> · nivelado a 185 pessoas: <b>${dbr(PN.dataFim)}</b>${PN.fim > PV.fim ? ` (+${PN.fim - PV.fim} dias úteis)` : " (o limite não atrasa)"}.</small>` : ""));
     const blocoRitmo = bloco(ritmo >= 0.95 ? "verde" : ritmo >= 0.8 ? "amarelo" : "vermelho", "Ritmo da obra", pct(E.avancoReal) + " pronta",
       `Deveria estar em <b>${pct(E.avancoPlan)}</b>. A obra anda a <b>${pct(ritmo)}</b> da velocidade planejada.`);
     const blocoCusto = bloco(custo >= 0.98 ? "verde" : custo >= 0.9 ? "amarelo" : "vermelho", "Custo", isFinite(custo) ? `R$ ${custo.toFixed(2).replace(".", ",")} por R$ 1` : "–",

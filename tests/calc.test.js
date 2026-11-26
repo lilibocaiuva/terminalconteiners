@@ -43,6 +43,13 @@ F16.forEach(f => { const r = M4[f.fase]; ok("M4 · 16/10 · " + f.fase, r && nea
 { const T2 = Object.assign({}, T, { "22_restricoes": T["22_restricoes"].concat([{ ...T["22_restricoes"].find(r => r.id_restricao === "R019"), data_remocao: "2026-11-12", status: "REMOVIDA" }]) });
   const R019 = PCP.restricoes(PCP.build(T2), "2026-11-13").filter(r => r.id === "R019");
   ok("restrição atualizada (B8): R019 aparece uma vez, removida", R019.length === 1 && R019[0].aberta === false, `linhas=${R019.length} aberta=${R019[0] && R019[0].aberta}`); }
+// semana de campo transcrita do dossiê (tests/boletins.js), aplicada só em memória: controles de 13/11 e previsão nivelada (S0 do D12)
+{ const B = require('./boletins.js'), MS = PCP.build(B.aplicar(T));
+  PCP.conferir(MS, '2026-11-13', { '2026-11-13': { hh: 42194.4, custo: 10055668.57 } }).forEach(r => ok('controle 13/11 com a semana transcrita · ' + r.k, r.ok, `sistema=${r.sistema} esperado=${r.esperado}`));
+  const N = PCP.previsaoNivelada(MS, '2026-11-13', { limite: 185 });
+  ok('previsão nivelada a 185 (S0 do D12) = du 260, 13/05/2027', N.fim === 260 && N.dataFim === '2027-05-13', `fim=du ${N.fim} (${N.dataFim}); sem nivelar du ${N.base.fim}; pico ${N.picoEfetivo}`);
+  const N120 = PCP.previsaoNivelada(MS, '2026-11-13', { limite: 120 });
+  ok('nivelamento respeita o limite e só atrasa (120 pessoas)', N120.picoEfetivo <= 120 && N120.fim >= N.fim, `pico=${N120.picoEfetivo} fim=du ${N120.fim}`); }
 // controles de 13/11: só fecham depois de lançar B1 a B10 pelas telas. Rode com SEMANA=1 quando os CSV exportados do banco estiverem em dados/.
 const C13 = PCP.conferir(M, "2026-11-13", { "2026-11-13": { hh: 42194.4, custo: 10055668.57 } }) || [];
 C13.forEach(r => console.log(process.env.SEMANA ? (r.ok ? "OK   " : (falhas++, "FALHA")) : "PEND ", "controle 13/11 · " + r.k, `sistema=${r.sistema} esperado=${r.esperado}`));

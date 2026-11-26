@@ -155,6 +155,42 @@
       multa: Math.max(0, fim - duContrato) * num(M.P.multa_atraso_dia_rs), critica: M.acts.filter(a => by[a.id].folga <= 0 && by[a.id].estado !== "concluída").map(a => a.id) };
   }
 
+  /* ---------- previsão nivelada (26/11, J28): a previsao() acima, com o efetivo do canteiro limitado (padrão 185 pessoas) ----------
+   * Programação serial por menor folga (SGS serial): as atividades em andamento continuam como estão, com sua equipe;
+   * as não iniciadas entram em ordem de menor folga da previsao() (empate: início mais cedo) no primeiro dia em que
+   * (a) as predecessoras permitem (TI/II com defasagem) e (b) a equipe da tabela 07 cabe no limite em todos os dias da duração.
+   * Atividades sem equipe própria (contratadas) não ocupam o canteiro. opt.ajuste(a) permite mudar duração/equipe (cenários). */
+  function previsaoNivelada(M, D, opt = {}) {
+    const limite = opt.limite || 185, base = opt.base || previsao(M, D), duHoje = M.duDeData(D), by = {};
+    const equipe = {}; M.g("07_atividade_recursos").forEach(r => { if (r.tipo_recurso === "MAO_DE_OBRA") equipe[r.id_atividade] = (equipe[r.id_atividade] || 0) + num(r.quantidade); });
+    const uso = {}, ocupa = (ini, fim, n) => { for (let d = ini; d <= fim; d++) uso[d] = (uso[d] || 0) + n; }, cabe = (ini, fim, n) => { for (let d = ini; d <= fim; d++) if ((uso[d] || 0) + n > limite) return false; return true; };
+    const ajuste = opt.ajuste || (() => null), removidas = opt.semDependencia || {};
+    // 1) concluídas e em andamento: datas da previsao(); em andamento ocupam a equipe até o fim
+    M.acts.forEach(a => { const b = base.by[a.id], aj = ajuste(a, b) || {};
+      if (b.estado === "concluída") by[a.id] = { estado: b.estado, es: b.es, ef: b.ef, equipe: 0 };
+      else if (b.estado === "em andamento") { const resta = Math.max(1, aj.restante != null ? aj.restante : b.ef - duHoje), n = aj.equipe != null ? aj.equipe : (equipe[a.id] || 0);
+        by[a.id] = { estado: b.estado, es: b.es, ef: duHoje + resta, equipe: n }; ocupa(duHoje + 1, duHoje + resta, n); } });
+    // 2) não iniciadas: serial por menor folga, respeitando a rede e o limite
+    const pend = M.acts.filter(a => !by[a.id]).map(a => a.id), feitas = new Set(Object.keys(by));
+    while (pend.length) {
+      const prontas = pend.filter(id => M.preds[id].every(d => removidas[d.s + "<" + d.p] || feitas.has(d.p)));
+      if (!prontas.length) break; // ciclo (não deve acontecer)
+      prontas.sort((x, y) => (base.by[x].folga - base.by[y].folga) || (base.by[x].es - base.by[y].es) || (x < y ? -1 : 1));
+      const id = prontas[0], a = M.A[id], aj = ajuste(a, base.by[id]) || {};
+      const dur = Math.max(1, aj.duracao != null ? aj.duracao : a.dur); let n = aj.equipe != null ? aj.equipe : (equipe[id] || 0);
+      let ini = duHoje + 1;
+      M.preds[id].forEach(d => { if (removidas[d.s + "<" + d.p]) return; const p = by[d.p]; ini = Math.max(ini, d.tipo === "TI" ? p.ef + 1 + d.lag : p.es + d.lag); });
+      if (n > limite) n = limite;
+      while (n > 0 && !cabe(ini, ini + dur - 1, n)) ini++;
+      by[id] = { estado: "não iniciada", es: ini, ef: ini + dur - 1, equipe: n }; ocupa(ini, ini + dur - 1, n);
+      feitas.add(id); pend.splice(pend.indexOf(id), 1);
+    }
+    const fim = Math.max(...Object.values(by).map(b => b.ef)), contrato = ymd(M.P.data_contratual_entrega), duContrato = M.duDeData(contrato);
+    const pico = Math.max(0, ...Object.keys(uso).filter(d => +d > duHoje).map(d => uso[d]));
+    return { by, fim, dataFim: M.dataDeDu(fim), duContrato, atrasoContrato: fim - duContrato, multa: Math.max(0, fim - duContrato) * num(M.P.multa_atraso_dia_rs),
+      limite, picoEfetivo: pico, deslocamentoNivelamento: fim - base.fim, base };
+  }
+
   /* ---------- PPC (Last Planner) ---------- */
   function ppc(M, D) {
     const rows = M.g("21_plano_semanal").filter(r => { const d = ymd(r.data_inicio_semana); return d && d <= D; });
@@ -387,6 +423,6 @@
       maiorPerda: [["disponibilidade", A], ["eficiência", E], ["qualidade", Q]].sort((a, b) => a[1] - b[1])[0][0] };
   }
 
-  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES, equipamentosPorTipo };
+  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES, equipamentosPorTipo, previsaoNivelada };
   if (typeof module !== "undefined" && module.exports) module.exports = root.PCP;
 })(typeof window !== "undefined" ? window : globalThis);
