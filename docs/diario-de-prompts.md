@@ -397,3 +397,23 @@ Arquivos por integrante nesta pasta:
 - **Erro corrigido:** na primeira versão, quando a IA respondia, o texto dela **substituía** a conclusão do sistema, e o Gemini escreveu uma conclusão vaga, sem números. Agora a frase do sistema (entrega, atraso, multa, avanço, IDP, IDC) vem sempre primeiro, e o texto da IA entra como complemento.
 - **Limite:** o painel do app bloqueia janelas novas. No navegador comum, o botão abre a janela no próprio clique (o que os navegadores permitem) e avisa se o bloqueador barrar.
 - **Teste:** relatório de 13/11 gerado contra o banco real, com o texto da IA citando as fontes (por exemplo "10/05/2027 (tabelas 03, 04, 07 e 16, filtro: data de status)"), 6 folhas e 8 achados. Conferido por imagem. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J31 — Auditoria e tela "Histórico" (26/11/2026, Claude Code, branch auditoria)
+- **Pedido do Jorge (onda 2, item 4):**
+  - `supabase/auditoria.sql`, idempotente, com a tabela `pcp.auditoria` (quando, tabela, operação, lancado_por, id_registro, dados em jsonb) e gatilho de insert/delete em todas as tabelas do `pcp`;
+  - leitura liberada para anon, escrita só pelo gatilho;
+  - tela "Histórico" com filtro por pessoa e por tabela;
+  - aplicar pela MCP do Supabase.
+- **O que a IA fez:**
+  - **SQL:** `create table if not exists`, RLS só com leitura e o site sem permissão de escrita. A função `pcp.registrar_auditoria()` é `security definer`: só o banco escreve, e ninguém consegue chamar a função pelo site. O gatilho `auditoria_trg` está nas **31 tabelas**. Foi aplicado pela MCP e não apaga nenhuma tabela; o único "drop" é o do gatilho, para poder rodar de novo.
+  - A auditoria ficou **fora do Realtime**. Se entrasse, cada lançamento geraria dois avisos de "Novo lançamento".
+  - **Tela "Histórico"** (`js/historico.js`):
+    - "Em resumo" com quantos lançamentos cada pessoa fez;
+    - tabela "quando · quem · lançou/removeu · onde · registro";
+    - filtros por pessoa e por tabela.
+- **Teste contra o banco real:**
+  - uma restrição de teste (RZZA) lançada como "Jorge" e removida apareceu nas duas linhas do Histórico;
+  - a tentativa de escrever direto na auditoria pelo site foi **recusada** ("permission denied");
+  - as duas linhas desse teste foram apagadas da auditoria por SQL, para o histórico começar limpo.
+- **Limite:** a auditoria registra do dia 26/11 em diante. A carga inicial da base (24/11) não aparece nela.
+- `node tests/calc.test.js` deu "Tudo certo.".

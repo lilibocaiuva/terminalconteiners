@@ -102,5 +102,6 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
 - 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
+- 26/11/2026: J31, auditoria (gatilho em 31 tabelas) e tela Histórico.
 - 26/11/2026: J30, relatório gerencial (botão no Dashboard, 8 achados, texto da IA com fontes).
 - 26/11/2026: J29, tela Cenários (S1, S3 e Lívia batem com o D12; S2 só bate sem o limite de 185 pessoas).
