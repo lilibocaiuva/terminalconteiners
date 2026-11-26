@@ -12,19 +12,44 @@
   // O que entra na semana, por tela de lançamento. "esperado" só onde o número foi conferido (J3); o resto vem do dossiê impresso.
   const TIPOS = [
     { t: "15_rdo_mao_de_obra", nome: "RDO · mão de obra", data: r => r.data, esperado: { linhas: 34, extra: "3.527,0 HH" } },
-    { t: "16_rdo_producao", nome: "RDO · produção", data: r => r.data },
-    { t: "17_equipamentos_apontamento", nome: "Equipamentos · apontamento", data: r => r.data },
-    { t: "19_estoque_movimentos", nome: "Recebimentos e saídas de estoque", data: r => r.data },
-    { t: "18_compras_pedidos", nome: "Pedidos de compra", data: r => r.data_pedido },
-    { t: "23_inspecoes_qualidade", nome: "Inspeções (FVS)", data: r => r.data },
-    { t: "20_custos_apropriados", nome: "Custos apropriados", data: r => r.data, esperado: { extra: "custo direto R$ 947.734,14 + L00362 (INDIRETO)" } },
-    { t: "21_plano_semanal", nome: "Fechamento do plano semanal", data: r => (r.data_inicio_semana === INI ? INI : "") },
-    { t: "22_restricoes", nome: "Restrições", data: r => r.data_identificacao },
-    { t: "24_ocorrencias_seguranca", nome: "Ocorrências de segurança", data: r => r.data }
+    { t: "16_rdo_producao", nome: "RDO · produção", data: r => r.data, esperado: { linhas: 13 } },
+    { t: "17_equipamentos_apontamento", nome: "Equipamentos · apontamento", data: r => r.data, esperado: { linhas: 51 } },
+    { t: "19_estoque_movimentos", nome: "Recebimentos e saídas de estoque", data: r => r.data, esperado: { linhas: 12, extra: "7 entradas + 5 saídas" } },
+    { t: "18_compras_pedidos", nome: "Pedidos de compra", data: r => r.data_pedido, esperado: { linhas: 9 } },
+    { t: "23_inspecoes_qualidade", nome: "Inspeções (FVS)", data: r => r.data, esperado: { linhas: 2 } },
+    { t: "20_custos_apropriados", nome: "Custos apropriados", data: r => r.data, esperado: { linhas: 25, extra: "custo direto R$ 947.734,14 + L00362 (INDIRETO)" } },
+    { t: "21_plano_semanal", nome: "Fechamento do plano semanal", data: r => (r.data_inicio_semana === INI ? INI : ""), esperado: { linhas: 6 } },
+    { t: "22_restricoes", nome: "Restrições", data: r => (r._manual && ["R019","R021","R025","R028","R032","R033","R038","R061","R063","R065","R066","R071","R092"].includes(r.id_restricao) ? INI : r.data_identificacao), esperado: { linhas: 13, extra: "2 novas + 11 atualizadas" } },
+    { t: "24_ocorrencias_seguranca", nome: "Ocorrências de segurança", data: r => r.data, esperado: { linhas: 2 } }
   ];
 
-  // Boletins B1 a B10: preencher "tabelas" e "linhas" com o dossiê impresso. Enquanto estiver vazio, a tela mostra "conferir no dossiê".
-  const BOLETINS = ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10"].map(id => ({ id, tabelas: [], linhas: null, descricao: "" }));
+  // Boletins B1 a B10 do dossiê do G4 (Anexo — Boletins da semana de campo). Cada parte diz a tabela, quantas linhas o boletim tem e como reconhecê-las.
+  // Só contam linhas digitadas pela tela (origem TELA). Guia de digitação: docs/boletins-semana-de-campo.md.
+  const PACOTES = ["PK0088", "PK0089", "PK0090", "PK0091", "PK0092", "PK0093"];
+  const RDO = (dia, mo, prod, eq) => [
+    { t: "15_rdo_mao_de_obra", nome: "mão de obra", linhas: mo, f: r => r.data === dia },
+    { t: "16_rdo_producao", nome: "produção", linhas: prod, f: r => r.data === dia },
+    { t: "17_equipamentos_apontamento", nome: "equipamentos", linhas: eq, f: r => r.data === dia }];
+  const em = lista => v => lista.includes(v);
+  const BOLETINS = [
+    { id: "B1", descricao: "Plano semanal comprometido em 09/11 (6 pacotes)", partes: [{ t: "21_plano_semanal", nome: "pacotes", linhas: 6, f: r => PACOTES.includes(r.id_pacote) }] },
+    { id: "B2", descricao: "RDO de 09/11", partes: RDO("2026-11-09", 6, 2, 9) },
+    { id: "B3", descricao: "RDO de 10/11 (chuva 21,5 mm)", partes: RDO("2026-11-10", 6, 2, 9) },
+    { id: "B4", descricao: "RDO de 11/11", partes: RDO("2026-11-11", 6, 2, 9) },
+    { id: "B5", descricao: "RDO de 12/11 (MUN-01, PTA-03 e PTA-04 sem atividade)", partes: RDO("2026-11-12", 8, 3, 12) },
+    { id: "B6", descricao: "RDO de 13/11 (inclui A05 = 3,85%)", partes: RDO("2026-11-13", 8, 4, 12) },
+    { id: "B7", descricao: "Suprimentos: 9 pedidos, 7 recebimentos e 5 requisições", partes: [
+      { t: "18_compras_pedidos", nome: "pedidos", linhas: 9, f: r => em(["PC0056", "PC0116", "PC0143", "PC0082", "PC0105", "PC0058", "PC0039", "PC0102", "PC0111"])(r.id_pedido) },
+      { t: "19_estoque_movimentos", nome: "recebimentos", linhas: 7, f: r => r.tipo_movimento === "ENTRADA" && naSemana(r.data) && em(["PC0094", "PC0113", "PC0162", "PC0108", "PC0076", "PC0088", "PC0110"])(r.id_pedido) },
+      { t: "19_estoque_movimentos", nome: "requisições", linhas: 5, f: r => r.tipo_movimento === "SAIDA" && /-2026-S46$/.test(r.documento || "") }] },
+    { id: "B8", descricao: "Qualidade, segurança e restrições", partes: [
+      { t: "23_inspecoes_qualidade", nome: "FVS", linhas: 2, f: r => em(["FVS0031", "FVS0032"])(r.id_inspecao) },
+      { t: "24_ocorrencias_seguranca", nome: "ocorrências", linhas: 2, f: r => em(["OC003", "OC004"])(r.id_ocorrencia) },
+      { t: "22_restricoes", nome: "restrições", linhas: 13, f: r => em(["R019", "R021", "R025", "R028", "R032", "R033", "R038", "R061", "R063", "R065", "R066", "R071", "R092"])(r.id_restricao) }] },
+    { id: "B9", descricao: "Fechamento de custos (L00338 a L00362; L00362 é INDIRETO)", partes: [
+      { t: "20_custos_apropriados", nome: "lançamentos", linhas: 25, f: r => { const n = /^L(\d{5})$/.exec(r.id_lancamento || ""); return !!n && +n[1] >= 338 && +n[1] <= 362; } }] },
+    { id: "B10", descricao: "Fechamento do plano semanal em 13/11 (realizado = soma dos RDOs)", partes: [{ t: "21_plano_semanal", nome: "pacotes fechados", linhas: 6, f: r => PACOTES.includes(r.id_pacote) && String(r.quantidade_realizada || "") !== "" }] }
+  ];
 
   // Cuidados do dossiê que mais dão erro na digitação (diário, J3).
   const CUIDADOS = [
@@ -69,11 +94,13 @@
         l.x.esperado ? esc((l.x.esperado.linhas != null ? l.x.esperado.linhas + " linhas" : "") + (l.x.esperado.linhas != null && l.x.esperado.extra ? " · " : "") + (l.x.esperado.extra || "")) : "<small>conferir no dossiê</small>",
         Object.entries(l.por).map(([n, q]) => chip(`${n} · ${q}`, "blue")).join(" ") || "—"])) + `</div>` +
       `<div class="card glass" style="margin-top:16px"><div class="card-header"><h3>Boletins B1 a B10</h3></div>` +
-      tab(["Boletim", "Conteúdo", "Linhas esperadas", "Linhas lançadas"], BOLETINS.map(b => {
-        const lanc = b.tabelas.length ? linhasTipo.filter(l => b.tabelas.includes(l.x.t)).reduce((s, l) => s + l.rows.length, 0) : null;
-        return [b.id, b.descricao ? esc(b.descricao) : "<small>conferir no dossiê</small>", b.linhas == null ? "—" : String(b.linhas),
-          lanc == null ? "—" : (b.linhas != null && lanc >= b.linhas ? chip(String(lanc), "green") : String(lanc))];
-      })) + `<p class="section-sub" style="margin-top:8px">A divisão por boletim vem do dossiê impresso; preencha <code>BOLETINS</code> em <code>wwwroot/js/semana.js</code>.</p></div>` +
+      tab(["Boletim", "Conteúdo", "Esperado × lançado pela tela", "Quem lançou", "Situação"], BOLETINS.map(b => {
+        const partes = b.partes.map(p => ({ ...p, rows: (T[p.t] || []).filter(r => r._manual && p.f(r)) }));
+        const esp = partes.reduce((s, p) => s + p.linhas, 0), lanc = partes.reduce((s, p) => s + Math.min(p.rows.length, p.linhas), 0);
+        const quem = [...new Set(partes.flatMap(p => p.rows.map(r => r._by || "—")))];
+        return [b.id, esc(b.descricao), partes.map(p => `${esc(p.nome)} ${p.rows.length}/${p.linhas}`).join(" · "),
+          quem.map(n => chip(n, "blue")).join(" ") || "—", lanc >= esp ? chip("completo", "green") : lanc ? chip(`${lanc} de ${esp}`, "amber") : chip("não lançado", "red")];
+      })) + `<p class="section-sub" style="margin-top:8px">Linhas esperadas tiradas do dossiê do G4. Como digitar cada boletim: <code>docs/boletins-semana-de-campo.md</code>.</p></div>` +
       `<div class="card glass" style="margin-top:16px"><div class="card-header"><h3>Cuidados de digitação</h3></div>` +
       tab(["Item", "Situação"], CUIDADOS.map(c => [esc(c.txt), c.ok(T) ? chip("feito", "green") : chip("pendente", "amber")])) + `</div>`;
   }

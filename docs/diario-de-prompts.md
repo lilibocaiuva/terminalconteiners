@@ -234,3 +234,25 @@ Arquivos por integrante nesta pasta:
   - a divisão por boletim (B1 a B10), que depende do dossiê;
   - conferir a regra do 3D com o Anexo B;
   - decidir a ressalva do R1.
+
+### Entrada J21 — Copiloto testado e documentos do professor achados no Drive (25/11/2026, Claude Code)
+- **Pedido do Jorge:** testar o Copiloto depois de ele criar o secret, e procurar no Drive da equipe e no do professor os arquivos do G4.
+- **Copiloto:** as 5 perguntas foram feitas pelo site publicado. As primeiras voltaram "secret não configurado", porque o secret ainda estava se propagando. Depois todas voltaram **"A chave ANTHROPIC_API_KEY foi recusada"**: a API da Anthropic respondeu erro de autenticação, ou seja, o valor colado não é uma chave válida. Antes disso, o Jorge tinha criado o secret com o nome "PCP IA"; a IA avisou que a função procura `ANTHROPIC_API_KEY`, e ele criou com o nome certo. **Pendente:** colar de novo uma chave válida (começa com `sk-ant-`, criada em console.anthropic.com). As respostas das 5 perguntas serão registradas depois.
+- **Drive:** na pasta da equipe não havia nada novo. A IA procurou o que o Jorge tinha aberto e achou a pasta do professor "Materiais das Aulas › 2026.11.16 - Materiais do Trabalho › **Grupo 4 - Terminal Baía Norte**", com o **dossiê do G4** e o **enunciado completo**. As buscas anteriores não acharam esses arquivos porque estavam numa subpasta que a IA ainda não tinha percorrido.
+- **O que mudou com o enunciado:**
+  - o R1 é verificado pelos totais, que conferem; a ressalva da J20 cai;
+  - o R8 pede "gráfico no dashboard", e hoje o histograma está só na tela Efetivo;
+  - o Anexo B pede navegação com mouse para "girar, aproximar, arrastar", e hoje o 3D não arrasta a vista;
+  - as duas "ideias para ir além" do Anexo B são exatamente o que foi feito na J17.
+
+### Entrada J22 — Boletins B1 a B10 na tela e guia de digitação (25/11/2026, Claude Code, branch boletins-dossie)
+- **Pedido:** seguir com os próximos passos usando o dossiê.
+- **O que a IA fez:**
+  - `semana.js`: os boletins B1 a B10 com as linhas esperadas tiradas do dossiê. Cada um mostra esperado × lançado por parte, quem lançou e a situação (não lançado, parcial ou completo). Os números esperados por tipo também saem do dossiê: 34 linhas de mão de obra, 13 de produção, 51 de equipamentos, 12 de estoque, 9 pedidos, 2 FVS, 25 custos, 6 pacotes, 13 restrições e 2 ocorrências.
+  - **Guia `docs/boletins-semana-de-campo.md`:** o que vai em cada tela, uma sugestão de divisão entre pelo menos 3 pessoas e as armadilhas do dossiê:
+    - a tabela do Word está deslocada nas linhas sem ocorrência e em MUN-01, PTA-03, PTA-04, L00362 e R028;
+    - o PK0092 entra com 80,2;
+    - cada pacote do plano semanal entra uma vez só, no fechamento;
+    - recebimento entra como entrada de estoque, com o número do pedido.
+- **Problema achado no `calc.js`:** o dossiê traz restrições "ATUALIZADAS" (B8). Como o banco não edita, a atualização entra como linha nova, e o sistema mostraria a restrição duas vezes. Correção mínima em `restricoes()`: vale a última linha de cada código. A base não tem códigos repetidos, então nada do que já existia muda. Entrou um teste novo em `tests/calc.test.js` (a R019 atualizada aparece uma vez só, removida). Com o código antigo, esse teste falharia.
+- **Teste:** em modo demonstração, um custo L00362 lançado como "Lívia" e um MUN-01 como "Caíque" apareceram no B9 (1/25) e no B5 (1/12); "L00362 como INDIRETO" ficou "feito" e "integrantes que lançaram" ficou em 2. Os lançamentos de teste foram apagados. `node tests/calc.test.js` deu "Tudo certo.".

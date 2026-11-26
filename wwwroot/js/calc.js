@@ -292,7 +292,9 @@
 
   /* ---------- restrições (lookahead), qualidade, segurança ---------- */
   function restricoes(M, D, dias = 15) {
-    return M.g("22_restricoes").map(r => {
+    // A mesma restrição pode aparecer mais de uma vez: o banco não edita, então uma atualização (ex.: boletim B8) entra como linha nova. Vale a última lançada.
+    const ultima = {}; M.g("22_restricoes").forEach(r => { ultima[r.id_restricao] = r; });
+    return Object.values(ultima).map(r => {
       const rem = ymd(r.data_remocao), nec = ymd(r.data_necessaria), aberta = !(rem && rem <= D) && r.status !== "REMOVIDA";
       return { id: r.id_restricao, ida: r.id_atividade, atividade: (M.A[r.id_atividade] || {}).nome, tipo: r.tipo_restricao, resp: r.responsavel, ident: ymd(r.data_identificacao), nec, status: r.status, aberta,
         vencida: aberta && nec && nec < D, proxima: aberta && nec && nec >= D && diasEntre(D, nec) <= dias, diasAtraso: aberta && nec ? diasEntre(nec, D) : 0 };

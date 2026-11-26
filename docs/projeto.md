@@ -51,9 +51,9 @@
 - [ ] Avisar a Lígia: PRs #1 a #9, Vercel na conta do Jorge, não rodar `schema.sql`.
 - [x] README e CONTEXTO atualizados (25/11, PR `docs-atualizados`): sem login, sem mandar rodar `schema.sql`, mapa R1 a R12 novo e Copiloto descrito.
 
-- [ ] **Decidir a ressalva do R1:** liberar, sem login, também `IMPORTACAO` com um dos 6 nomes (mudança de uma linha na política e no `store.js`) ou fazer o teste de importação ao vivo com login.
-- [ ] Colocar o secret `ANTHROPIC_API_KEY` (Supabase > Edge Functions > Secrets) e rodar as 5 perguntas do Copiloto.
-- [ ] Passar à IA as páginas do dossiê com os boletins B1 a B10 (para preencher `BOLETINS` em `semana.js`) e o Anexo B (para conferir o 3D).
+- [x] Ressalva do R1 resolvida pelo enunciado: o R1 é verificado pelos totais, que conferem (J21).
+- [ ] O secret `ANTHROPIC_API_KEY` existe, mas a chave foi **recusada** pela Anthropic (J21): colar uma chave válida (`sk-ant-...`) e rodar as 5 perguntas.
+- [x] Dossiê e enunciado achados no Drive do professor (J21). B1 a B10 na tela Semana de campo e guia `docs/boletins-semana-de-campo.md` (J22).
 
 ### Equipe
 - [ ] Digitar a semana de campo, com pelo menos 3 pessoas. Cuidados (diário, J3):
@@ -94,3 +94,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J18, README e CONTEXTO atualizados (M7 feita).
 - 25/11/2026: J19, correção do clique nas zonas filhas do galpão (achada no teste final).
 - 25/11/2026: J20, R1 a R12 no site publicado.
+- 25/11/2026: J21 e J22, dossiê e enunciado achados, B1 a B10 e guia de digitação, restrição atualizada vale a última.
