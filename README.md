@@ -1,5 +1,7 @@
 # PCP · Terminal Baía Norte (Grupo 4 · ENG037)
 
+[![Testes](https://github.com/lilibocaiuva/terminalconteiners/actions/workflows/testes.yml/badge.svg)](https://github.com/lilibocaiuva/terminalconteiners/actions/workflows/testes.yml)
+
 **Sistema publicado:** https://lumeconsultoria.vercel.app · **Repositório:** https://github.com/lilibocaiuva/terminalconteiners
 
 > O banco já existe e já está carregado (schema `pcp` do Supabase, 31 tabelas, RLS ligado). **Nunca rode `supabase/schema.sql`:** ele começa com `drop schema if exists pcp cascade` e apaga tudo o que a equipe lançou. Ele fica no repositório só como registro de como o banco foi criado.
@@ -84,6 +86,7 @@ Mudanças no banco ficam em `supabase/*.sql` e foram aplicadas como migrações,
 `dados/` tem os 30 CSV tratados. `python3 scripts/tratar_dados.py "<planilha .xlsx>"` regenera tudo: os CSV, `dados/_log_tratamento.csv` e `docs/qualidade-dos-dados.md`. Na data de corte (06/11), o resultado é 459 linhas de mão de obra, 38.667,4 HH, custo direto de R$ 9.107.934,43 e 112 pedidos, **todos iguais aos números de controle**.
 
 ## Testes
+Rodam sozinhos no GitHub Actions em todo PR e em todo push na `main` (`.github/workflows/testes.yml`; selo no topo deste README).
 `node tests/calc.test.js` confere o motor de cálculo (`wwwroot/js/calc.js`):
 - contra os números de controle de 06/11;
 - contra o D12 do grupo: linha de base no du 233, VP de R$ 14,75 mi em 13/11, BAC de R$ 41.225.587,86;
