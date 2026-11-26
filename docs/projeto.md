@@ -74,6 +74,7 @@
 | PWA do canteiro | `pwa` | ✅ PR `pwa-canteiro` (J38). Instala no celular; sem internet, guarda na fila "pendente de envio (n)" e envia ao voltar. Falta o teste em modo avião no celular. |
 | Alertas automáticos | `sino` | ✅ PR `alertas-automaticos` (J39). Função boletim-diario (calc.js do site) + pg_cron às 7h dos dias úteis + sino no topo. E-mail só com RESEND_API_KEY e RESEND_TO. |
 | Copiloto com ferramentas | `copilotoFerramentas`, `voz` | ✅ PR `copiloto-ferramentas` (J40). 6 ferramentas só de leitura com fonte; 8 de 8 perguntas conferem. Microfone a testar pelo Jorge. |
+| Modo apresentação | `modoApresentacao` | ✅ PR `modo-apresentacao` (J41). Roteiro a–f dos 4 minutos + ensaio que lança e remove um boletim de teste (base volta igual). |
 
 Atalho: `?recursos=0` desliga todos os recursos da onda 3 neste navegador; `?recursos=1` religa.
 
@@ -124,3 +125,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 26/11/2026: J38, onda 3 item 2 (PWA do canteiro).
 - 26/11/2026: J39, onda 3 item 3 (alertas automáticos).
 - 26/11/2026: J40, onda 3 item 4 (Copiloto com ferramentas e microfone).
+- 26/11/2026: J41, onda 3 item 5 (modo apresentação).

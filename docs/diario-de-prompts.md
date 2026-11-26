@@ -570,3 +570,22 @@ Arquivos por integrante nesta pasta:
   1. Na 1ª versão, as respostas que vinham do resumo ficavam com a fonte genérica ("resumo do sistema"). Correção (v10): a IA pede a linha "Fonte:" do bloco usado e o servidor a aproveita. O `gemini-2.5-flash` obedece. O reserva (`flash-lite`) às vezes ignora, e aí fica a fonte genérica.
   2. A maioria das respostas saiu do modelo reserva, porque o principal estava sem cota (429) depois dos testes da noite. **Isso é um risco para o dia 30**: a cota gratuita do Gemini é por minuto e por dia, e o Copiloto, a leitura de foto e o relatório usam a mesma chave.
 - **Microfone:** o botão aparece no Edge/Chrome. Não foi testado com voz de verdade (a IA não tem microfone); fica para o Jorge testar.
+
+### Entrada J41 — Onda 3, item 5: modo apresentação e ensaio (26/11/2026, Claude Code)
+- **O que a IA fez (chave `RECURSOS.modoApresentacao`):** `js/apresentacao.js` põe o botão 🎬 no topo, com um roteiro guiado dos 4 minutos ao vivo:
+  - (a) Seu nome;
+  - (b) RDO do dia;
+  - (c) Gravar;
+  - (d) painel e 3D mudando;
+  - (e) conferência dos controles;
+  - (f) remover lançamento de teste.
+
+  Cada passo leva à tela certa e destaca o campo com uma borda laranja piscando.
+- **Ensaio 🧪:** lança 1 linha de mão de obra (A09, MON, 8 HH) e 1 de produção (0,01, observação "ENSAIO — remover") na data de status, mostra o painel recalculado e remove as duas pelo hash.
+- **Teste:**
+  - ensaio no banco real: 38.667,4 HH → 38.675,4 (+8) → removido → 38.667,4 ✅ "base igual à de antes";
+  - passo f): uma linha de teste de 20/11 lançada como Jorge foi removida ("1 lançamento removido");
+  - depois do teste, 0 linhas `origem = TELA` nas tabelas 15 e 16;
+  - com `?recursos=0`, o 🎬 some.
+- **O que a IA corrigiu antes de mesclar:** na 1ª versão, o passo f) apagava tudo o que a pessoa lançou desde que **abriu o site**. Se alguém digitasse a semana de campo e depois usasse o roteiro na mesma aba, apagaria a semana. Correção: conta só a partir da hora em que o 🎬 foi aberto pela 1ª vez, mostra quantas linhas vai apagar e pede confirmação. Só apaga `origem = TELA` com o nome escolhido.
+- **Como usar no dia 30:** antes de começar, escolha "Seu nome" e abra o 🎬. No fim, passo f). Se algo falhar ao vivo: `?recursos=0` e siga pelas telas normais.
