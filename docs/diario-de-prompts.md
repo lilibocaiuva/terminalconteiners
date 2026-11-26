@@ -256,3 +256,12 @@ Arquivos por integrante nesta pasta:
     - recebimento entra como entrada de estoque, com o número do pedido.
 - **Problema achado no `calc.js`:** o dossiê traz restrições "ATUALIZADAS" (B8). Como o banco não edita, a atualização entra como linha nova, e o sistema mostraria a restrição duas vezes. Correção mínima em `restricoes()`: vale a última linha de cada código. A base não tem códigos repetidos, então nada do que já existia muda. Entrou um teste novo em `tests/calc.test.js` (a R019 atualizada aparece uma vez só, removida). Com o código antigo, esse teste falharia.
 - **Teste:** em modo demonstração, um custo L00362 lançado como "Lívia" e um MUN-01 como "Caíque" apareceram no B9 (1/25) e no B5 (1/12); "L00362 como INDIRETO" ficou "feito" e "integrantes que lançaram" ficou em 2. Os lançamentos de teste foram apagados. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J23 — R8: histograma de efetivo no dashboard (25/11/2026, Claude Code, branch dashboard-efetivo)
+- **Por quê:** o enunciado verifica o R8 por "gráfico no dashboard", mas o histograma de efetivo real × previsto ficava só na tela Efetivo.
+- **O que a IA fez:**
+  - um card novo no dashboard, logo abaixo da curva S e do PPC;
+  - é o mesmo gráfico da tela Efetivo (previsto, presente e limite de 185), montado por uma função só, para os dois nunca divergirem;
+  - o título mostra o absenteísmo e o pico.
+  - Em `index.html` entrou só o card. Em `app.js` (`telaEfetivo`), o gráfico existente virou uma função usada duas vezes.
+- **Teste:** no navegador, o card mostra "absenteísmo 5,1% · pico 81 (limite 185)", com o gráfico desenhado. A tela Efetivo continua com o dela. `node tests/calc.test.js` deu "Tudo certo.".
