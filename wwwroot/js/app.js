@@ -187,10 +187,11 @@
       const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .85 })); ed.position.copy(m.position); scene.add(ed);
       m.userData.ghost = ed; meshes[z.id_zona] = m;
     });
-    let az = 0.55, pol = 0.95, dist = Math.max(TL * 1.25, 500), arrastando = false, px = 0, py = 0;
+    let az = 0.55, pol = 0.95, dist = Math.max(TL * 1.25, 500), arrastando = false, px = 0, py = 0, mover = false; // mover: botão direito ou Shift arrasta a vista (Anexo B: girar, aproximar, arrastar)
     const alvo = new THREE.Vector3(TW / 2, 0, -TL / 2), ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), c = ren.domElement;
     c.style.touchAction = "none";
-    c.addEventListener("pointerdown", e => { arrastando = true; px = e.clientX; py = e.clientY; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointerdown", e => { arrastando = true; mover = e.button === 2 || e.shiftKey; px = e.clientX; py = e.clientY; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("contextmenu", e => e.preventDefault());
     let clique = null;
     c.addEventListener("pointerup", e => { arrastando = false; if (clique && Math.abs(e.clientX - clique[0]) + Math.abs(e.clientY - clique[1]) < 5) mostrarZona(); });
     c.addEventListener("pointerdown", e => { clique = [e.clientX, e.clientY]; });
@@ -205,7 +206,9 @@
         tab(["Ativ.", "Atividade", "Previsto", "Real", "Situação"], linhas, "Nenhuma atividade ligada a esta zona na tabela 03.");
     };
     c.addEventListener("pointermove", e => {
-      if (arrastando) { az -= (e.clientX - px) * .006; pol = Math.max(.15, Math.min(1.45, pol + (e.clientY - py) * .005)); px = e.clientX; py = e.clientY; }
+      if (arrastando && mover) { const k = dist * .0012, dx = (e.clientX - px) * k, dy = (e.clientY - py) * k; // anda no chão, no sentido da tela
+        alvo.x -= dx * Math.cos(az) + dy * Math.sin(az); alvo.z -= -dx * Math.sin(az) + dy * Math.cos(az); px = e.clientX; py = e.clientY; }
+      else if (arrastando) { az -= (e.clientX - px) * .006; pol = Math.max(.15, Math.min(1.45, pol + (e.clientY - py) * .005)); px = e.clientX; py = e.clientY; }
       const r = c.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); th.mouse = [e.clientX - r.left, e.clientY - r.top];
     });
     c.addEventListener("pointerleave", () => { th.mouse = null; $("#tip3").style.display = "none"; });
