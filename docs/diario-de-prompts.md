@@ -270,3 +270,24 @@ Arquivos por integrante nesta pasta:
 - **Por quê:** o Anexo B pede navegação com o mouse para "girar, aproximar, arrastar". O 3D da Lígia girava (arrastar) e aproximava (rolagem), mas não movia a vista.
 - **O que a IA fez:** em `iniciar3D` (`app.js`), arrastar com o **botão direito**, ou com **Shift**, move o ponto de mira pelo chão, no sentido da tela. O menu do botão direito foi desligado no canvas, e a dica no topo da tela 3D explica o comando. Girar e aproximar continuam como estavam.
 - **Teste:** um Shift + arraste para a direita, simulado no navegador, levou a cena para a direita (comparado por imagem antes e depois). `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J25 — Copiloto passa a usar o Gemini, e as 5 perguntas de teste (25/11/2026, Claude Code, branch copiloto-gemini)
+- **Decisão do Jorge:** usar a API do **Gemini** no Copiloto, por custo. A chave que ele colou no secret não era da Anthropic, por isso o teste da J21 dava "chave recusada".
+- **O que a IA fez:**
+  - a Edge Function `copiloto` passou a chamar o Gemini (REST da Google, modelo `gemini-2.5-flash`, que dá para trocar pelo secret `GEMINI_MODEL`);
+  - a chave vai no cabeçalho da chamada, nunca na URL;
+  - a instrução fixa, o limite de 10 perguntas por minuto e a regra "Fonte: tabela, filtro" continuam iguais;
+  - a função usa o primeiro secret preenchido entre `GEMINI_API_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY` e "PCP IA". Só vai para o Claude se a chave começar com `sk-ant-`; o caminho do Claude continua no código como alternativa;
+  - o limite de saída subiu para 4.000 tokens, porque o raciocínio do Gemini 2.5 também conta nesse limite.
+- **Erro no caminho:** a primeira versão só reconhecia chave do Google pelo começo "AIza". A chave do Jorge não começa assim, e a função continuou mandando para a Anthropic. A regra foi invertida: Claude só com `sk-ant-`; o resto vai para o Gemini.
+- **As 5 perguntas, no site publicado, data 13/11/2026:**
+
+| Pergunta | Resposta do Copiloto | Fonte citada | Confere com o sistema? |
+|---|---|---|---|
+| Término previsto da obra | 10/05/2027 | previsão de término, data de status 13/11/2026 | ✅ igual ao dashboard |
+| IDC de cada fase | Projetos 0,97 · Canteiro 0,84 · Estrutura 0,99 · Equipamentos 0,85 · Sistemas 0,98 · Instalações e Comissionamento sem custo (–) | valor agregado por fase · tabelas 12, 16 e 20; até 13/11/2026 | ✅ |
+| Pior fornecedor | F05 Coberturas Nordeste: OTD 0,0%, 12 dias de atraso somados | fornecedores · tabelas 18 e 19; pedidos até 13/11/2026 | ✅ (4 pedidos, nenhum no prazo) |
+| PPC da S45 | 75,0% | PPC por semana · tabela 21; semanas até 13/11/2026 | ✅ (3 de 4 pacotes) |
+| OEE do PT03 | 55,4% | OEE dos postos · tabelas 26 e 27; janela 31/08 a 06/11/2026 | ✅ é o OEE do período; o do turno da M3 (30,8%) fica em outro bloco do resumo |
+
+- **Observação para a arguição:** a pergunta "OEE do PT03" é ambígua. O Copiloto respondeu com o OEE do período, que está certo. Para o turno da folha M3, pergunte "OEE do PT03 em 29/09, turno 1".
