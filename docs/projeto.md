@@ -1,7 +1,7 @@
 # projeto.md — estado do sistema e plano até a entrega
 
 **G4 · Terminal Baía Norte · ENG037 (UFBA 2026.2) · Parte 2 (Sistema): Jorge e Lígia**
-**Atualizado em:** 26/11/2026 (fim da onda 2). Este arquivo é atualizado a cada etapa, junto com `docs/diario-de-prompts.md`.
+**Atualizado em:** 26/11/2026 (fim da onda 3). Este arquivo é atualizado a cada etapa, junto com `docs/diario-de-prompts.md`.
 **Entrega digital:** até 2 h antes da apresentação do grupo, **segunda-feira, 30/11/2026**. O horário exato ainda precisa ser confirmado.
 **Links do formulário:**
 - Sistema: https://lumeconsultoria.vercel.app
@@ -77,6 +77,17 @@
 | Modo apresentação | `modoApresentacao` | ✅ PR `modo-apresentacao` (J41). Roteiro a–f dos 4 minutos + ensaio que lança e remove um boletim de teste (base volta igual). |
 
 Atalho: `?recursos=0` desliga todos os recursos da onda 3 neste navegador; `?recursos=1` religa.
+R1 a R12 conferem no site publicado com os recursos ligados e desligados (J42).
+### O que depende do Jorge depois da onda 3 (26/11/2026)
+1. **Cota do Gemini (decisão de gasto):** a foto, o Copiloto e o relatório usam a mesma chave gratuita. Nos testes a cota acabou várias vezes (429). Escolher entre: (a) não testar IA no dia 29 e confiar no reserva `flash-lite`; (b) ativar o faturamento do Google AI Studio (alguns centavos por dia de uso).
+2. Criar o secret `GEMINI_API_KEY` e apagar `ANTHROPIC_API_KEY` e "PCP IA" (pendência antiga).
+3. Testar no celular: instalar o PWA ("Adicionar à tela inicial"), lançar em modo avião e ver subir ao voltar a internet.
+4. Testar o microfone 🎤 no Copiloto (Chrome ou Edge, permitir o microfone).
+5. Opcional: e-mail do boletim diário, com os secrets `RESEND_API_KEY` e `RESEND_TO` (conta grátis no resend.com).
+6. Ensaiar o 🎬 uma vez antes do dia 30 (o ensaio não suja a base).
+7. Pendências que continuam: digitar a semana de campo B1–B10 (≥ 3 pessoas), remover `pcp-vlt.vercel.app` em Vercel → Settings → Domains, decidir como apresentar o S2, diários da Luma e da Daniele, e atualizar o diário no Drive (está na J11).
+8. Se algo falhar ao vivo: abrir `lumeconsultoria.vercel.app/?recursos=0`. Para parar o boletim automático: `select cron.unschedule('pcp-boletim-diario');`.
+
 
 ## 4. Melhorias possíveis (para estudar)
 
@@ -126,3 +137,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 26/11/2026: J39, onda 3 item 3 (alertas automáticos).
 - 26/11/2026: J40, onda 3 item 4 (Copiloto com ferramentas e microfone).
 - 26/11/2026: J41, onda 3 item 5 (modo apresentação).
+- 26/11/2026: J42, fechamento da onda 3 (R1 a R12 ligado e desligado; o que depende do Jorge).
