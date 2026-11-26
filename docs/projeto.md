@@ -1,7 +1,7 @@
 # projeto.md — estado do sistema e plano até a entrega
 
 **G4 · Terminal Baía Norte · ENG037 (UFBA 2026.2) · Parte 2 (Sistema): Jorge e Lígia**
-**Atualizado em:** 25/11/2026. Este arquivo é atualizado a cada etapa, junto com `docs/diario-de-prompts.md`.
+**Atualizado em:** 26/11/2026 (fim da onda 2). Este arquivo é atualizado a cada etapa, junto com `docs/diario-de-prompts.md`.
 **Entrega digital:** até 2 h antes da apresentação do grupo, **segunda-feira, 30/11/2026**. O horário exato ainda precisa ser confirmado.
 **Links do formulário:**
 - Sistema: https://lumeconsultoria.vercel.app
@@ -102,6 +102,7 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
 - 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
+- 26/11/2026: J36, fechamento da onda 2: R1 a R12 conferem, relatório de 13/11 em docs/, projeto da Vercel renomeado para lumeconsultoria.
 - 26/11/2026: J35, relatório: IA de 30–70 s para 10–16 s e citações corrigidas (Edge Function v8).
 - 26/11/2026: J34, domínio antigo removido, deploy automático documentado, secrets do Gemini com o Jorge.
 - 26/11/2026: J32 e J33, testes automáticos no GitHub e marca Lume Consultoria.
