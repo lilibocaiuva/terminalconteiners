@@ -589,3 +589,26 @@ Arquivos por integrante nesta pasta:
   - com `?recursos=0`, o 🎬 some.
 - **O que a IA corrigiu antes de mesclar:** na 1ª versão, o passo f) apagava tudo o que a pessoa lançou desde que **abriu o site**. Se alguém digitasse a semana de campo e depois usasse o roteiro na mesma aba, apagaria a semana. Correção: conta só a partir da hora em que o 🎬 foi aberto pela 1ª vez, mostra quantas linhas vai apagar e pede confirmação. Só apaga `origem = TELA` com o nome escolhido.
 - **Como usar no dia 30:** antes de começar, escolha "Seu nome" e abra o 🎬. No fim, passo f). Se algo falhar ao vivo: `?recursos=0` e siga pelas telas normais.
+
+### Entrada J42 — Fechamento da onda 3: R1 a R12 com os recursos ligados e desligados (26/11/2026, Claude Code)
+- **PRs da onda 3:** #35 (chaves), #36 (foto), #37 (PWA), #38 (alertas), #39 (Copiloto com ferramentas) e #40 (modo apresentação). Todos com `node tests/calc.test.js` "Tudo certo." e o CI verde **antes** do merge. Desde o #37, o script de merge espera o CI terminar; no #35 e no #36 o CI passou logo depois do merge (a IA corrigiu o script).
+- **R1 a R12 no site publicado** (Chrome, sem login, data de status 13/11):
+
+| Req. | Ligados (`?recursos=1`) | Desligados (`?recursos=0`) |
+|---|---|---|
+| R1 | ✅ 4 de 4 CONFERE em 06/11 | ✅ igual |
+| R2 | ✅ 6 nomes; Histórico com 12 registros | ✅ igual |
+| R3 | ✅ 10 telas + RDO do dia | ✅ igual |
+| R4 | ✅ 8 linhas por fase | ✅ igual |
+| R5 | ✅ VP R$ 14,75 mi; curva S | ✅ igual |
+| R6 | ✅ PPC e Pareto | ✅ igual |
+| R7 | ✅ RUP (16 linhas) | ✅ igual |
+| R8 | ✅ efetivo na tela e no dashboard | ✅ igual |
+| R9 | ✅ 39 linhas de pedidos, 33 de data-limite | ✅ igual |
+| R10 | ✅ equipamentos por tipo | ✅ igual |
+| R11 | ✅ 27 KPIs e 15 alertas | ✅ igual |
+| R12 | ✅ 3D com a frase "Em 13/11/2026, a obra está 20% pronta…" | ✅ igual |
+| Onda 3 | 📷 foto, 🔔 sino (4), 🎬 roteiro, 🎤 microfone, 8 exemplos, PWA (manifest + service worker) | todos somem: 5 exemplos, sem service worker |
+
+- **Achado do teste "desligado":** a pergunta ao Copiloto voltou "O Gemini está limitando as chamadas (cota)". Com a chave desligada, o Copiloto usa o modo antigo, que **não** tem o modelo reserva. A cota gratuita do dia foi gasta nos testes desta noite.
+- **Histórico (auditoria):** as linhas de teste desta noite aparecem como "Jorge lançou / removeu" (foto, offline, ensaio). Foram todas apagadas, e a base tem 0 linhas `origem = TELA`. O registro fica, porque a auditoria não se apaga pela tela.
