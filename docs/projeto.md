@@ -77,7 +77,7 @@
 | M5 ✅ | Identidade Lume Consultoria: nome, logo SVG e títulos (J33) | — | — | Só HTML |
 | M6 📄 | Deploy automático: dois caminhos e mensagem para a Lígia em docs/deploy-automatico.md (J34) | Baixo para a nota | Depende da Lígia | Não |
 | M7 ✅ | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
-| M8 ✅ | Domínio antigo pcp-vlt.vercel.app removido (J34; conferir depois de cada publicação) | — | — | Não |
+| M8 ⏳ | Domínio antigo: a linha de comando só remove o alias, e cada publicação o recria. Falta tirar pcp-vlt.vercel.app em Vercel → Settings → Domains (J36) | — | 2 cliques (Jorge) | Não |
 
 **Ordem sugerida:** M1 → M7 → M2 → (conferir o enunciado) M4 → M3 → M5. M1 precisa estar no ar **antes** da equipe começar a digitar.
 
@@ -102,7 +102,7 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
 - 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
-- 26/11/2026: J36, fechamento da onda 2: R1 a R12 conferem, relatório de 13/11 em docs/, projeto da Vercel renomeado para lumeconsultoria.
+- 26/11/2026: J36, fechamento da onda 2: R1 a R12 conferem, relatório de 13/11 em docs/, projeto da Vercel renomeado para lumeconsultoria; falta remover o domínio antigo no painel.
 - 26/11/2026: J35, relatório: IA de 30–70 s para 10–16 s e citações corrigidas (Edge Function v8).
 - 26/11/2026: J34, domínio antigo removido, deploy automático documentado, secrets do Gemini com o Jorge.
 - 26/11/2026: J32 e J33, testes automáticos no GitHub e marca Lume Consultoria.

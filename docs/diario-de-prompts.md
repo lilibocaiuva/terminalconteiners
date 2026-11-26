@@ -455,7 +455,7 @@ Arquivos por integrante nesta pasta:
 - **Lição registrada:** cada ajuste na IA foi conferido de novo no site publicado. A correção da velocidade criou outro erro, o das citações, que só apareceu nesse novo teste.
 
 ### Entrada J36 — Fechamento da onda 2: R1 a R12 no site publicado, relatório de 13/11 e diferenças em relação ao D12 (26/11/2026, Claude Code)
-- **Domínio antigo, de novo:** a publicação seguinte recriou `pcp-vlt.vercel.app`, que é o endereço automático do projeto (o aviso da J34 se confirmou). **Correção definitiva:** o projeto foi renomeado na Vercel (`vercel project rename pcp-vlt lumeconsultoria`), o endereço automático passou a ser o próprio `lumeconsultoria.vercel.app`, e o alias antigo foi removido mais uma vez.
+- **Domínio antigo, de novo:** a publicação seguinte recriou `pcp-vlt.vercel.app` (o aviso da J34 se confirmou). A IA renomeou o projeto na Vercel (`vercel project rename pcp-vlt lumeconsultoria`), mas **isso não resolveu**: a publicação seguinte ainda recriou o endereço, porque `pcp-vlt.vercel.app` continua na lista de domínios do projeto, e a linha de comando não consegue tirá-lo de lá. A IA removeu o alias de novo. **Solução definitiva, pendente com o Jorge:** Vercel → projeto lumeconsultoria → Settings → Domains → remover `pcp-vlt.vercel.app`.
 - **R1 a R12 no site publicado** (Chrome, sem login, depois dos PRs #24 a #32):
 
 | Req. | Situação | Evidência |
@@ -490,4 +490,5 @@ Arquivos por integrante nesta pasta:
   1. digitar a semana de campo pelo guia (pelo menos 3 pessoas, cada uma com o próprio nome). Depois disso o site passa a mostrar 13/05/2027 e os controles de 13/11 em CONFERE;
   2. no Supabase, criar o secret `GEMINI_API_KEY` e apagar `ANTHROPIC_API_KEY` e "PCP IA" (a IA não tem acesso a secrets);
   3. mandar à Lígia a mensagem de `docs/deploy-automatico.md`, se o grupo quiser publicação automática;
-  4. decidir na defesa como apresentar o S2: ele não cabe no canteiro de 185 pessoas.
+  4. decidir na defesa como apresentar o S2: ele não cabe no canteiro de 185 pessoas;
+  5. remover `pcp-vlt.vercel.app` em Vercel → Settings → Domains. Até lá, cada publicação recria o endereço antigo.
