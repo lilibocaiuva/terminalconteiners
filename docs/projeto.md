@@ -21,6 +21,7 @@
 | Semana de campo (B1 a B10) | ⏳ Nada lançado pela tela até agora (0 linhas com `origem = TELA`). |
 | Caderno (M1, M3, M4) | ✅ M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE de 30,8% e M4 por fase em 16/10. |
 | 3D (R12) | ✅ Modelo 3D unificado (Lígia + J17 + ideias do Felipe Motta): frase-resumo, semáforo de cores, painel de barras por área, etiquetas, máquinas do dia, crítica atrasada, "Hoje" e "Ver a obra crescer" (J26). |
+| Cenários | ✅ S0, S1, S2, S3 e Lívia editáveis; S1, S3 e Lívia batem com o D12; S2 só sem o limite do canteiro (J29). |
 | Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
 | Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
 | Repositório | ✅ PRs #1 a #17 mesclados na `main` (25/11: nome de quem lança, tempo real, Semana de campo, Copiloto, 3D, docs). |
@@ -101,3 +102,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
 - 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
 - 26/11/2026: J28, previsão nivelada (S0 = du 260) e semana de campo transcrita nos testes.
+- 26/11/2026: J29, tela Cenários (S1, S3 e Lívia batem com o D12; S2 só bate sem o limite de 185 pessoas).

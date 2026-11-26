@@ -191,6 +191,46 @@
       limite, picoEfetivo: pico, deslocamentoNivelamento: fim - base.fim, base };
   }
 
+  /* ---------- cenários de recuperação (26/11, J29) — premissas do D12 do grupo ----------
+   * acoes: { A10: { he: 2, frente: false }, ... } · semDependencia: ["A16<A15"] (sucessora<predecessora)
+   * Hora extra h (0 a 2 h/dia): as horas extras rendem 90% → produção diária × (8 + 0,9h) ÷ 8.
+   *   Custo extra = Hh do trabalho restante × custo médio da equipe × [(8 + 1,6h) ÷ (8 + 0,9h) − 1] (adicional de 60%, tabela 01/05).
+   * Segunda frente: equipe dobrada, cada frente perde 10% por interferência → produção × 1,8.
+   *   Custo extra = 11,1% a mais de Hh (perda de 10%) + R$ 1.200 de mobilização por pessoa + R$ 12.000/mês de encarregado
+   *   + equipamentos da atividade (tabela 07) duplicados pela diária contratada média do tipo (tabela 06) durante a nova duração.
+   * Término pela previsaoNivelada (canteiro limitado a opt.limite, padrão 185). Benefícios contra o S0 (sem ações):
+   *   multa evitada (R$/du da tabela 01) + ganho operacional (R$/du) + administração local (R$/mês ÷ 21 du) dos dias recuperados. */
+  function cenario(M, D, cfg = {}, opt = {}) {
+    const limite = opt.limite || num(M.P.efetivo_maximo_canteiro) || 185, base = opt.base || previsao(M, D), duHoje = M.duDeData(D);
+    const s0 = opt.s0 || previsaoNivelada(M, D, { limite, base });
+    const acoes = cfg.acoes || {}, semDep = {}; (cfg.semDependencia || []).forEach(k => { semDep[k] = true; });
+    const adic = (num(M.P.adicional_hora_extra_pct) || 60) / 100, rendHE = 0.9, perdaFrente = 0.1, jornada = num(M.P.jornada_h_dia) || 8, hMax = num(M.P.limite_hora_extra_dia_h) || 2;
+    const custoHora = {}; M.g("05_funcoes_mao_de_obra").forEach(r => { custoHora[r.funcao] = num(r.custo_hora_rs); });
+    const diaria = {}, nDiaria = {}; M.g("06_equipamentos").forEach(r => { diaria[r.tipo_equipamento] = (diaria[r.tipo_equipamento] || 0) + num(r.diaria_contratada_rs); nDiaria[r.tipo_equipamento] = (nDiaria[r.tipo_equipamento] || 0) + 1; });
+    const rec = {}; M.g("07_atividade_recursos").forEach(r => { (rec[r.id_atividade] ||= []).push(r); });
+    const detalhe = {}, ajuste = (a, b) => {
+      const ac = acoes[a.id]; if (!ac || !b || b.estado === "concluída") return null;
+      const h = Math.max(0, Math.min(hMax, num(ac.he))), frente = !!ac.frente; if (!h && !frente) return null;
+      const mo = (rec[a.id] || []).filter(r => r.tipo_recurso === "MAO_DE_OBRA"), n = mo.reduce((s, r) => s + num(r.quantidade), 0);
+      const cMed = n ? mo.reduce((s, r) => s + num(r.quantidade) * (custoHora[r.codigo_recurso] || 0), 0) / n : 0;
+      const resta = b.estado === "em andamento" ? Math.max(1, b.ef - duHoje) : a.dur;
+      const fator = (frente ? 2 * (1 - perdaFrente) : 1) * (jornada + rendHE * h) / jornada, nova = Math.max(1, Math.ceil(resta / fator - 1e-9));
+      const hh = n * jornada * resta, cHE = h ? hh * cMed * ((jornada + (1 + adic) * h) / (jornada + rendHE * h) - 1) : 0;
+      const equipDia = (rec[a.id] || []).filter(r => r.tipo_recurso === "EQUIPAMENTO").reduce((s, r) => s + num(r.quantidade) * (nDiaria[r.codigo_recurso] ? diaria[r.codigo_recurso] / nDiaria[r.codigo_recurso] : 0), 0);
+      const cFr = frente ? { perda: hh * cMed * (1 / (1 - perdaFrente) - 1), mobilizacao: 1200 * n, encarregado: 12000 * nova / 21, equipamentos: equipDia * nova } : null;
+      detalhe[a.id] = { he: h, frente, duracaoAntes: resta, duracaoDepois: nova, equipe: n * (frente ? 2 : 1), custoHE: cHE, frenteCustos: cFr,
+        custo: cHE + (cFr ? cFr.perda + cFr.mobilizacao + cFr.encarregado + cFr.equipamentos : 0) };
+      return b.estado === "em andamento" ? { restante: nova, equipe: n * (frente ? 2 : 1) } : { duracao: nova, equipe: n * (frente ? 2 : 1) };
+    };
+    const N = previsaoNivelada(M, D, { limite, base, ajuste, semDependencia: semDep });
+    const multaDia = num(M.P.multa_atraso_dia_rs), ganhoDia = num(M.P.ganho_operacional_dia_rs), admDia = num(M.P.administracao_local_orcada_mes_rs) / 21;
+    const recuperados = s0.fim - N.fim, custoAdicional = Object.values(detalhe).reduce((s, d) => s + d.custo, 0);
+    const multaEvitada = s0.multa - N.multa, ganho = Math.max(0, recuperados) * ganhoDia, adm = recuperados * admDia;
+    return { nome: cfg.nome || "", fim: N.fim, dataFim: N.dataFim, atrasoContrato: N.atrasoContrato, multa: N.multa, recuperados, custoAdicional,
+      multaEvitada, ganhoOperacional: ganho, admLocal: adm, saldo: multaEvitada + ganho + adm - custoAdicional, detalhe, nivelada: N, s0,
+      premissas: { limite, adicional: adic, rendimentoHE: rendHE, perdaFrente, mobilizacao: 1200, encarregadoMes: 12000, multaDia, ganhoDia, admDia } };
+  }
+
   /* ---------- PPC (Last Planner) ---------- */
   function ppc(M, D) {
     const rows = M.g("21_plano_semanal").filter(r => { const d = ymd(r.data_inicio_semana); return d && d <= D; });
@@ -423,6 +463,6 @@
       maiorPerda: [["disponibilidade", A], ["eficiência", E], ["qualidade", Q]].sort((a, b) => a[1] - b[1])[0][0] };
   }
 
-  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES, equipamentosPorTipo, previsaoNivelada };
+  root.PCP = { previsao, num, ymd, ms, diasEntre, addDias, norm, build, evm, curvaS, porFase, ppc, rup, efetivo, compras, equipamentos, operacao, restricoes, qualidade, zonas, alertas, conferir, subrede, oeeTurno, M1_ATIVIDADES, equipamentosPorTipo, previsaoNivelada, cenario };
   if (typeof module !== "undefined" && module.exports) module.exports = root.PCP;
 })(typeof window !== "undefined" ? window : globalThis);
