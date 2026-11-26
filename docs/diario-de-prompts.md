@@ -106,3 +106,19 @@ Arquivos por integrante nesta pasta:
 - **Pedido:** o Jorge perguntou se a IA estava salvando um `project.md`. Ela não estava: o `projeto.md` que ele lembrava é do sistema da Cerâmica, outra disciplina. Ele pediu um `docs/projeto.md` para o PCP, atualizado a cada etapa, e um texto com o momento do sistema, o que foi feito e o que falta, para estudar melhorias.
 - **O que a IA fez:** conferiu o banco por SQL. Só há a base importada (1.203 linhas nas tabelas de execução, nenhuma com `origem = TELA`), e 13/11 ainda não fecha. Criou o `docs/projeto.md` com o momento do sistema, as decisões com quem decidiu e por quê, as pendências e uma tabela de melhorias com valor, esforço e se mexem no código da Lígia.
 - **Achado:** sem login, todo lançamento sai como "visitante", mas o enunciado pede a semana de campo digitada por pelo menos 3 integrantes. A IA registrou isso como primeira melhoria: um campo "Seu nome" que vai para `lancado_por`. Esse campo precisa entrar antes da digitação começar e depende de aprovação, porque mexe no código da Lígia.
+
+### Entrada J13 — Nome de quem lança (25/11/2026, Claude Code, branch nome-lancamento)
+- **Pedido do Jorge:** um seletor "Seu nome" com os 6 integrantes, guardado no navegador e gravado em `lancado_por` em todo lançamento pela tela. Sem nome escolhido, não salva. No banco, sem login, só entra `origem = 'TELA'` com um desses nomes. Mexer o mínimo no `store.js` e na tela de lançamentos (a Lígia foi avisada pelo Jorge).
+- **O que a IA fez:**
+  - `store.js`: lista `EQUIPE`, nome guardado no navegador, bloqueio em `adicionar()` sem nome e `lancado_por` = nome.
+  - `index.html`: o seletor no topo de Lançamentos.
+  - `app.js`: liga o seletor e mostra o nome no canto da tela.
+  - `supabase/lancado-por.sql`: aplicado como migração, só troca a política `livre_lanca` e não cria nem apaga tabela.
+- **Teste contra o banco real:**
+  - sem nome, bloqueado na tela;
+  - com "Lívia", gravou `origem = TELA, lancado_por = Lívia`;
+  - inserção direta com nome de fora ("Fulano") recusada pelo RLS;
+  - inserção direta com `IMPORTACAO` recusada pelo RLS;
+  - a linha de teste foi removida;
+  - `node tests/calc.test.js` deu "Tudo certo.".
+- **Cuidado registrado:** a política pedida também bloqueia a importação sem login. O botão "Carregar dados tratados do repositório" e a tela Importar CSV passam a dar erro para visitante. A base já está carregada, mas o R1 (importar CSV) precisa de atenção no teste final.

@@ -352,6 +352,9 @@
     const st = await Store.iniciar();
     if (st.modo === "nuvem" && !st.usuario) return void (location.href = "login.html");
     $("#modoTxt").textContent = st.modo === "nuvem" ? "Banco na nuvem" : "Modo demonstração"; $("#uname").textContent = st.usuario || "Demonstração"; $("#av").textContent = (st.usuario || "D").slice(0, 2).toUpperCase();
+    const ns = $("#nomeSel"), mostraNome = () => { if (Store.nome) { $("#uname").textContent = Store.nome; $("#av").textContent = Store.nome.slice(0, 2).toUpperCase(); } }; // quem lança (lancado_por)
+    ns.innerHTML = `<option value="">— escolha —</option>` + Store.EQUIPE.map(n => `<option${n === Store.nome ? " selected" : ""}>${esc(n)}</option>`).join("");
+    ns.onchange = () => { Store.nome = ns.value; mostraNome(); if (Store.nome) toast(`Lançamentos vão sair como ${Store.nome}.`, "success"); }; mostraNome();
     $("#logoutBtn").onclick = () => Store.sair(); if (st.modo !== "nuvem") $("#logoutBtn").style.display = "none"; else $("#br").style.display = "";
     const dt = $("#dt"); dt.value = D; dt.onchange = () => { if (!dt.value) return; D = dt.value; calcular(); desenharTudo(); desenharForm(); };
     $$("[data-dt]").forEach(b => b.onclick = () => { D = b.dataset.dt; dt.value = D; calcular(); desenharTudo(); });

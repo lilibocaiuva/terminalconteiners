@@ -40,7 +40,7 @@
 ## 3. Pendências até a entrega
 
 ### Sistema (Jorge)
-- [ ] **Identificar quem lança.** Sem login, todo lançamento sai como "visitante", mas o enunciado pede a semana de campo digitada por **pelo menos 3 integrantes**. Proposta: um campo "Seu nome" que vai para `lancado_por`. Muda o `store.js` e a tela de lançamentos, então precisa ser aprovado antes (ver seção 4).
+- [x] **Identificar quem lança** (25/11, PR `nome-lancamento`). Seletor "Seu nome" com os 6 integrantes, guardado no navegador e gravado em `lancado_por`. Sem nome, não salva. O banco só aceita, sem login, `origem = 'TELA'` com um desses nomes (`supabase/lancado-por.sql`). Efeito colateral: o botão "Carregar dados tratados do repositório" e a tela Importar CSV deixam de gravar sem login (a base já está carregada).
 - [ ] Coordenar a digitação dos boletins B1 a B10 pela tela Lançamentos.
 - [ ] Conferir 13/11 depois da digitação (42.194,4 HH e R$ 10.055.668,57) por SQL e na tela.
 - [ ] Passar os testes R1 a R12 do enunciado no site publicado e anotar o que faltar.
@@ -62,7 +62,7 @@
 
 | # | Melhoria | Valor para a nota | Esforço | Mexe no código da Lígia? |
 |---|---|---|---|---|
-| M1 | Campo "Seu nome" nos lançamentos, gravado em `lancado_por` | Alto: prova que ≥ 3 integrantes digitaram (R2/R3) | Pequeno | Sim (`store.js` e tela de lançamentos) |
+| M1 ✅ | Campo "Seu nome" nos lançamentos, gravado em `lancado_por` | Alto: prova que ≥ 3 integrantes digitaram (R2/R3) | Pequeno | Sim (`store.js` e tela de lançamentos) |
 | M2 | Checklist da semana de campo: linhas esperadas por boletim × lançadas e por quem | Alto: mostra ao professor que a quinzena fechou | Médio | Não (tela nova) |
 | M3 | Previsão de término com nivelamento de efetivo (hoje 06/05/2027; o D12 dá 13/05/2027, du 260) | Médio: alinha sistema e documentos | Médio/alto | Sim (`calc.js`) |
 | M4 | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
@@ -79,3 +79,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 
 ## 6. Histórico deste arquivo
 - 25/11/2026: criado (J12), com o estado depois da carga da base e da troca de endereço.
+- 25/11/2026: J13, nome de quem lança (M1 feita).
