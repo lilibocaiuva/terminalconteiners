@@ -547,3 +547,26 @@ Arquivos por integrante nesta pasta:
 - **Decisões da IA para o Jorge revisar:**
   - "dados até" é o último dia com RDO lançado. Por isso hoje o boletim fala de 06/11: a semana de campo ainda não foi digitada.
   - O agendamento roda mesmo com o sino desligado. Ele só grava na tabela do boletim. Para parar: `select cron.unschedule('pcp-boletim-diario');`.
+
+### Entrada J40 — Onda 3, item 4: Copiloto com ferramentas e microfone (26/11/2026, Claude Code)
+- **O que a IA fez (chaves `RECURSOS.copilotoFerramentas` e `RECURSOS.voz`):**
+  - `supabase/functions/copiloto/ferramentas.js`: 6 ferramentas **somente leitura**: `pedidos_atrasados(fornecedor?)`, `rup_por_encarregado()`, `ppc_semana(semana)`, `evm_fase(data)`, `equipamento_tipo(tipo, data)` e `zona_avanco(zona, data)`. Cada uma chama o calc.js do site publicado e devolve os dados com "fonte: tabela, filtro". Nunca há SQL livre: o modelo só escolhe a ferramenta e os parâmetros.
+  - Edge Function `copiloto` (v10): novo modo "ferramentas" (function calling do Gemini, até 5 voltas). A base é lida com a service_role e guardada por 60 s. Se o Gemini principal estiver sem cota ou sobrecarregado, usa o `gemini-2.5-flash-lite`. Se as ferramentas falharem, a pergunta volta ao modo de antes (resumo). O limite de 10 perguntas por minuto continua.
+  - `js/copiloto.js`: com a chave ligada, manda `modo: "ferramentas"` e a data escolhida, mostra "consultou: <ferramentas>" na fonte e traz 3 exemplos novos. Microfone 🎤 (Web Speech API, pt-BR) só aparece se o navegador suportar.
+- **Teste das 8 perguntas** (data de status 13/11; respostas conferidas com o calc.js no Node):
+
+| Pergunta | Resposta do Copiloto | Ferramenta / fonte | Confere? |
+|---|---|---|---|
+| Término previsto | 10/05/2027 | resumo | ✅ (sem a semana de campo) |
+| IDC por fase | 0,97 · 0,84 · 0,99 · – · 0,85 · 0,98 · – | resumo | ✅ |
+| Pior fornecedor | F05 Coberturas Nordeste, OTD 0% (4 de 4 fora do prazo) | resumo, bloco de fornecedores | ✅ |
+| PPC da S45 | 75% | `ppc_semana` · tabela 21, semana 2026-S45 | ✅ |
+| OEE do PT03 | 55,4% | resumo | ✅ (0,679 × 0,819 × 0,996) |
+| Pedidos atrasados do F03 *(nova)* | PC0076, PC0052, PC0061, PC0081 e PC0063, com os dias de atraso | `pedidos_atrasados` · tabelas 18 e 19, fornecedor F03 | ✅ (5 pedidos) |
+| Pior RUP por encarregado *(nova)* | Amaro Sodré, 1,477× | `rup_por_encarregado` · tabelas 15 e 16 × 03 | ✅ |
+| Avanço da zona GALPAO *(nova)* | 18,5% real × 38,7% previsto | `zona_avanco` · tabelas 13, 03 e 16 | ✅ |
+
+- **O que a IA errou e como foi corrigido:**
+  1. Na 1ª versão, as respostas que vinham do resumo ficavam com a fonte genérica ("resumo do sistema"). Correção (v10): a IA pede a linha "Fonte:" do bloco usado e o servidor a aproveita. O `gemini-2.5-flash` obedece. O reserva (`flash-lite`) às vezes ignora, e aí fica a fonte genérica.
+  2. A maioria das respostas saiu do modelo reserva, porque o principal estava sem cota (429) depois dos testes da noite. **Isso é um risco para o dia 30**: a cota gratuita do Gemini é por minuto e por dia, e o Copiloto, a leitura de foto e o relatório usam a mesma chave.
+- **Microfone:** o botão aparece no Edge/Chrome. Não foi testado com voz de verdade (a IA não tem microfone); fica para o Jorge testar.
