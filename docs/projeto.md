@@ -66,7 +66,7 @@
 | M1 ✅ | Campo "Seu nome" nos lançamentos, gravado em `lancado_por` | Alto: prova que ≥ 3 integrantes digitaram (R2/R3) | Pequeno | Sim (`store.js` e tela de lançamentos) |
 | M2 ✅ | Checklist da semana de campo: linhas esperadas por boletim × lançadas e por quem | Alto: mostra ao professor que a quinzena fechou | Médio | Não (tela nova) |
 | M3 | Previsão de término com nivelamento de efetivo (hoje 06/05/2027; o D12 dá 13/05/2027, du 260) | Médio: alinha sistema e documentos | Médio/alto | Sim (`calc.js`) |
-| M4 | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
+| M4 ✅ (falta o secret) | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
 | M5 | Identidade Lume Consultoria na interface (nome, logo; hoje aparece "PCP TBN") | Baixo/médio: apresentação | Pequeno | Sim (HTML/CSS) |
 | M6 | Deploy automático a cada merge (ligar a Vercel ao GitHub) | Baixo para a nota, alto para a rotina | Pequeno (precisa da autorização da Lígia) | Não |
 | M7 | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
@@ -83,3 +83,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J13, nome de quem lança (M1 feita).
 - 25/11/2026: J14, tempo real (Supabase Realtime).
 - 25/11/2026: J15, tela Semana de campo (M2 feita, falta a divisão por boletim do dossiê).
+- 25/11/2026: J16, Copiloto (Edge Function + painel). Falta o secret ANTHROPIC_API_KEY e as 5 perguntas de teste.

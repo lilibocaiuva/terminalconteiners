@@ -42,6 +42,7 @@
     R.E = P.evm(M, D); R.PV = P.previsao(M, D); R.F = P.porFase(R.E); R.PPC = P.ppc(M, D); R.RUP = P.rup(M, R.E, D); R.EF = P.efetivo(M, D);
     R.CO = P.compras(M, D, opcoesCompras()); R.EQ = P.equipamentos(M, D); R.OP = P.operacao(M, D); R.RE = P.restricoes(M, D); R.QU = P.qualidade(M, D);
     R.AL = P.alertas(M, D, { deslocamentoDu: 0, margemDu: CFG.MARGEM_DU, margemF03Du: CFG.MARGEM_F03_DU, alertaDu: CFG.ALERTA_DU });
+    if (window.COPILOTO) COPILOTO.atualizar({ M, R, D, P }); // painel Copiloto (js/copiloto.js) usa os cálculos da data escolhida
   }
 
   /* ---------- telas ---------- */

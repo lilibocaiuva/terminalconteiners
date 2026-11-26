@@ -146,3 +146,27 @@ Arquivos por integrante nesta pasta:
   - os cuidados de digitação da J3: MUN-01, PTA-03 e PTA-04 sem atividade; L00362 como INDIRETO; PK0092 com 80,2.
 - **Limite (honesto):** o dossiê impresso com os boletins não está no repositório, no Drive acessível nem no computador. Por isso a tabela B1 a B10 ficou com o conteúdo e as linhas esperadas "a conferir no dossiê", num lugar só (`BOLETINS` em `semana.js`). Os números esperados da semana que a tela usa são só os já conferidos (J3 e seção 5 do dossiê).
 - **Teste contra o banco real:** uma linha de RDO lançada como "Jorge" em 10/11 apareceu na tela (1 linha, Jorge). A linha foi removida em seguida e a tabela 15 voltou a 459 linhas. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J16 — Copiloto de IA (25/11/2026, Claude Code, branch copiloto-ia)
+- **Pedido do Jorge:**
+  - uma Edge Function "copiloto" que recebe `{pergunta, resumo}` e chama a API do Claude com o modelo `claude-sonnet-5-5`;
+  - instrução fixa: responder só com o resumo e terminar com "Fonte: tabela, filtro";
+  - a chave fica no secret `ANTHROPIC_API_KEY`, que o Jorge coloca. A chave nunca é pedida no chat;
+  - limite de 10 perguntas por minuto;
+  - no site, um painel lateral que monta o resumo com o `calc.js` na data escolhida.
+- **O que a IA fez:**
+  - `supabase/functions/copiloto/index.ts`, publicada no projeto e ativa:
+    - usa o SDK oficial `@anthropic-ai/sdk`;
+    - a instrução fixa trata o resumo como dado, não como instrução;
+    - esforço `low`, porque é pergunta e resposta curta;
+    - fallback do servidor (`fallbacks: "default"`): se o modelo recusar por política, a API tenta outro modelo na mesma chamada;
+    - erros tratados pelos tipos do SDK;
+    - separa a linha "Fonte:" da resposta;
+    - limite de 10 por minuto por IP e no total, guardado na memória da função (sem criar tabela).
+  - `wwwroot/js/copiloto.js`, arquivo próprio:
+    - o botão "Copiloto" abre o painel lateral, com 5 perguntas prontas;
+    - o resumo tem cerca de 7,8 mil caracteres, em blocos `[tabela; filtro]`: previsão de término, valor agregado geral e por fase, PPC por semana com Pareto, fornecedores por OTD, OEE dos postos, OEE do turno da M3, RUP, efetivo e equipamentos;
+    - em `app.js` entrou só uma linha, depois do cálculo.
+- **Erro corrigido:** o painel abria por baixo da barra do topo. Passou a começar abaixo dela, conferido no navegador.
+- **Teste:** a chamada do site chega à função e volta com "O secret ANTHROPIC_API_KEY ainda não foi configurado no Supabase.". As 5 perguntas de teste (término previsto, IDC por fase, pior fornecedor, PPC da S45, OEE do PT03) ficam para depois que o Jorge colocar o secret. O resultado será registrado aqui. `node tests/calc.test.js` deu "Tudo certo.".
+- **Limite conhecido:** o contador de 10 por minuto vale por instância da função. Se o Supabase abrir várias instâncias ao mesmo tempo, cada uma conta separado. Para um limite exato seria preciso uma tabela, e o grupo decidiu não criar tabelas.
