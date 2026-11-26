@@ -200,3 +200,8 @@ Arquivos por integrante nesta pasta:
   - dizia que os testes R1 a R12 "não foram enviados";
   - dizia que o 3D só tinha sido testado com bibliotecas simuladas, quando ele já foi conferido no site publicado.
 - **Cuidado documentado:** a importação sem login deixou de gravar desde o item 1 (J13). Ficou escrito no README.
+
+### Entrada J19 — Correção achada no teste final do 3D (25/11/2026, Claude Code, branch 3d-clique-filhas)
+- **Como apareceu:** no teste de R1 a R12 no site publicado, o clique numa zona vermelha dentro do galpão (OVA) mostrava "Nenhuma atividade ligada a esta zona". A regra da J17 tinha pintado de vermelho as zonas filhas sem atividade própria, mas o clique delas continuava vazio. Uma zona vermelha que "não tem nada" confunde o professor.
+- **Correção:** em `3d-extra.js`, a filha pintada passa a usar as informações da zona mãe no clique e na dica. Clicando em qualquer parte vermelha do galpão, aparecem o GALPAO e as atividades A08, A09 e A10, com previsto, real e situação.
+- **Teste:** cliques simulados em quatro pontos do galpão mostraram o GALPAO nos quatro. `node tests/calc.test.js` deu "Tudo certo.".

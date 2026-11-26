@@ -27,7 +27,9 @@
     });
     // Zonas filhas sem atividade própria (ex.: DES, OVA e ACS dentro do GALPAO) ficam por cima da mãe: acompanham o vermelho dela.
     const idsCriticos = new Set(zonasCriticas.map(z => z.id));
-    Z.forEach(z => { const m = th.meshes[z.id]; if (m && z.pai && idsCriticos.has(z.pai) && !(z.atividades || []).length) m.material.color.setRGB(...VERMELHO); });
+    // O clique e a dica nessas filhas mostram as atividades da zona mãe (é ela que está crítica).
+    Z.forEach(z => { const m = th.meshes[z.id]; if (m && z.pai && idsCriticos.has(z.pai) && !(z.atividades || []).length) {
+      m.material.color.setRGB(...VERMELHO); if (th.info && th.info[z.pai]) th.info[z.id] = th.info[z.pai]; } });
 
     // 2) equipamentos do dia (último dia com apontamento até a data, dentro da mesma semana)
     (th.equip || []).forEach(o => th.scene.remove(o)); th.equip = [];
