@@ -445,3 +445,11 @@ Arquivos por integrante nesta pasta:
   - criar `GEMINI_API_KEY` com a mesma chave;
   - apagar `ANTHROPIC_API_KEY` e "PCP IA".
   - A função já procura `GEMINI_API_KEY` primeiro (J25), então a troca não derruba o Copiloto.
+
+### Entrada J35 — Relatório: IA mais rápida e citando a fonte certa (26/11/2026, Claude Code, branch relatorio-ia-rapido)
+- **Como apareceu:** ao gerar o relatório de 13/11 no site publicado, o texto da IA não veio. Os logs da função mostraram chamadas de **30 a 72 segundos** e uma resposta 502 (JSON cortado). A causa é o "raciocínio" do Gemini 2.5, que gasta tempo e tokens antes de escrever.
+- **Correções:**
+  1. No modo relatório, o raciocínio do Gemini foi desligado (`thinkingBudget: 0`), porque ali ele só redige números prontos. O tempo caiu para **10 a 16 s**. A Edge Function está na versão 8.
+  2. O site tenta uma segunda vez antes de sair só com as tabelas, e a mensagem de espera diz "leva até um minuto".
+  3. **Erro novo, causado pela correção 1:** sem o raciocínio, a IA passou a citar o nome do campo do JSON, como "(achados, n 3)", em vez da fonte. A instrução ganhou um exemplo explícito ("PPC de 76% (tabela 21, semanas até 13/11/2026)") e a proibição de usar nomes de campo. Depois disso, as citações saíram certas: "(tabela 21, semanas até 13/11/2026)", "(tabelas 12, 16 e 20, filtro: até a data)".
+- **Lição registrada:** cada ajuste na IA foi conferido de novo no site publicado. A correção da velocidade criou outro erro, o das citações, que só apareceu nesse novo teste.
