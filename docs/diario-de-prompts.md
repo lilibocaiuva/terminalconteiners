@@ -170,3 +170,14 @@ Arquivos por integrante nesta pasta:
 - **Erro corrigido:** o painel abria por baixo da barra do topo. Passou a começar abaixo dela, conferido no navegador.
 - **Teste:** a chamada do site chega à função e volta com "O secret ANTHROPIC_API_KEY ainda não foi configurado no Supabase.". As 5 perguntas de teste (término previsto, IDC por fase, pior fornecedor, PPC da S45, OEE do PT03) ficam para depois que o Jorge colocar o secret. O resultado será registrado aqui. `node tests/calc.test.js` deu "Tudo certo.".
 - **Limite conhecido:** o contador de 10 por minuto vale por instância da função. Se o Supabase abrir várias instâncias ao mesmo tempo, cada uma conta separado. Para um limite exato seria preciso uma tabela, e o grupo decidiu não criar tabelas.
+
+### Entrada J17 — 3D: crítica atrasada em vermelho e equipamentos do dia (25/11/2026, Claude Code, branch 3d-alem)
+- **Pedido do Jorge:** no 3D, zona em vermelho quando tem atividade crítica atrasada, e os equipamentos do dia na cena (tabela 17), conforme o Anexo B.
+- **O que a IA fez:** arquivo próprio `wwwroot/js/3d-extra.js`, chamado por uma linha no fim do `atualizar3D()` da Lígia, sem mexer no resto do 3D.
+  - **Vermelho:** "crítica" é folga ≤ 0 na previsão da rede na data do controle; "atrasada" é real < previsto. A zona fica em vermelho forte, diferente do vermelho claro de "avanço baixo", e a legenda lista as atividades.
+  - **Equipamentos:** uma peça por equipamento apontado no último dia da tabela 17, até 7 dias antes da data. A peça fica na zona da atividade em que o equipamento trabalhou; equipamento sem atividade vai para o canteiro. Cor da peça: amarelo operando, laranja em manutenção, cinza parado. A legenda lista "equipamento → zona · horas".
+- **Erros corrigidos no caminho:**
+  - em 13/11 não aparecia nenhum equipamento. O último apontamento é de 06/11, exatamente 7 dias antes, e o filtro usava "< 7". Passou a "≤ 7";
+  - o GALPAO ficava vermelho mas não se via: ele é semitransparente e baixo, e as zonas filhas (DES, OVA, ACS), cinza e na altura cheia, cobriam o galpão. Agora o galpão crítico fica mais opaco, e as filhas sem atividade própria acompanham o vermelho. A IA achou isso inspecionando a cor e a altura de cada peça da cena no navegador.
+- **Resultado:** em 26/10, o GALPAO aparece em vermelho (A09 e A10 críticas atrasadas) e 9 equipamentos estão na cena (6 em PCH, 3 no galpão); em 13/11, só a A10. `node tests/calc.test.js` deu "Tudo certo.".
+- **Limite:** o texto do Anexo B não estava disponível (nem no repositório, nem no Drive acessível). A regra foi feita a partir do pedido do Jorge e precisa ser conferida com o anexo.
