@@ -265,3 +265,8 @@ Arquivos por integrante nesta pasta:
   - o título mostra o absenteísmo e o pico.
   - Em `index.html` entrou só o card. Em `app.js` (`telaEfetivo`), o gráfico existente virou uma função usada duas vezes.
 - **Teste:** no navegador, o card mostra "absenteísmo 5,1% · pico 81 (limite 185)", com o gráfico desenhado. A tela Efetivo continua com o dela. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J24 — 3D: arrastar a vista (Anexo B) (25/11/2026, Claude Code, branch 3d-arrastar)
+- **Por quê:** o Anexo B pede navegação com o mouse para "girar, aproximar, arrastar". O 3D da Lígia girava (arrastar) e aproximava (rolagem), mas não movia a vista.
+- **O que a IA fez:** em `iniciar3D` (`app.js`), arrastar com o **botão direito**, ou com **Shift**, move o ponto de mira pelo chão, no sentido da tela. O menu do botão direito foi desligado no canvas, e a dica no topo da tela 3D explica o comando. Girar e aproximar continuam como estavam.
+- **Teste:** um Shift + arraste para a direita, simulado no navegador, levou a cena para a direita (comparado por imagem antes e depois). `node tests/calc.test.js` deu "Tudo certo.".
