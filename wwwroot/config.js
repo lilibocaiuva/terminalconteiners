@@ -12,3 +12,20 @@ window.CFG = {
   // Parâmetros da regra de data-limite de pedido (D12): margem de segurança em dias úteis
   MARGEM_DU: 5, MARGEM_F03_DU: 10, ALERTA_DU: 10
 };
+
+// Onda 3 (26/11/2026): cada recurso novo tem uma chave. false = o recurso some da tela e o sistema volta a ser o das ondas 1 e 2.
+// Atalho para a apresentação, sem editar arquivo: abra o site com ?recursos=0 (desliga todos) ou ?recursos=1 (volta ao que está aqui).
+// A escolha fica guardada neste navegador até usar o outro atalho.
+window.RECURSOS = {
+  fotoBoletim: true,        // botão "Ler boletim por foto" em Lançamentos (Edge Function ler-boletim)
+  pwa: true,                // instalar no celular + lançar sem internet (fila "pendente de envio")
+  sino: true,               // sino com o boletim diário automático (Edge Function boletim-diario)
+  copilotoFerramentas: true, // Copiloto consulta o banco por ferramentas somente leitura
+  voz: true,                // microfone no Copiloto (só aparece se o navegador suportar)
+  modoApresentacao: true    // roteiro guiado dos 4 minutos ao vivo + ensaio
+};
+(function () {
+  let modo = null;
+  try { const q = new URLSearchParams(location.search).get("recursos"); if (q === "0" || q === "1") localStorage.setItem("pcp_recursos", q); modo = localStorage.getItem("pcp_recursos"); } catch (e) { /* sem storage: vale o padrão acima */ }
+  if (modo === "0") Object.keys(window.RECURSOS).forEach(k => { window.RECURSOS[k] = false; });
+})();
