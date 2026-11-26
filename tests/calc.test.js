@@ -39,6 +39,10 @@ const F16 = PCP.porFase(PCP.evm(M, "2026-10-16")), M4 = { "Projetos e licenças"
   "Instalações prediais e utilidades": [2006, 0, 0, 0], "Equipamentos de processo": [27221, 19.0, 8.5, 2723], "Sistemas e pessoas": [1920, 72.6, 65.0, 1271], "Comissionamento e partida": [541, 0, 0, 0] };
 F16.forEach(f => { const r = M4[f.fase]; ok("M4 · 16/10 · " + f.fase, r && near(f.bac / 1e3, r[0], 0.5) && near(100 * f.plan, r[1], 0.05) && near(100 * f.av, r[2], 0.05) && near(f.cr / 1e3, r[3], 0.5),
   `orç ${(f.bac/1e3).toFixed(0)} prev ${(100*f.plan).toFixed(1)}% fís ${(100*f.av).toFixed(1)}% CR ${(f.cr/1e3).toFixed(0)}`); });
+// restrição atualizada pela tela (boletim B8): o banco não edita, a atualização entra como linha nova e vale a última
+{ const T2 = Object.assign({}, T, { "22_restricoes": T["22_restricoes"].concat([{ ...T["22_restricoes"].find(r => r.id_restricao === "R019"), data_remocao: "2026-11-12", status: "REMOVIDA" }]) });
+  const R019 = PCP.restricoes(PCP.build(T2), "2026-11-13").filter(r => r.id === "R019");
+  ok("restrição atualizada (B8): R019 aparece uma vez, removida", R019.length === 1 && R019[0].aberta === false, `linhas=${R019.length} aberta=${R019[0] && R019[0].aberta}`); }
 // controles de 13/11: só fecham depois de lançar B1 a B10 pelas telas. Rode com SEMANA=1 quando os CSV exportados do banco estiverem em dados/.
 const C13 = PCP.conferir(M, "2026-11-13", { "2026-11-13": { hh: 42194.4, custo: 10055668.57 } }) || [];
 C13.forEach(r => console.log(process.env.SEMANA ? (r.ok ? "OK   " : (falhas++, "FALHA")) : "PEND ", "controle 13/11 · " + r.k, `sistema=${r.sistema} esperado=${r.esperado}`));
