@@ -1,0 +1,81 @@
+# projeto.md — estado do sistema e plano até a entrega
+
+**G4 · Terminal Baía Norte · ENG037 (UFBA 2026.2) · Parte 2 (Sistema): Jorge e Lígia**
+**Atualizado em:** 25/11/2026. Este arquivo é atualizado a cada etapa, junto com `docs/diario-de-prompts.md`.
+**Entrega digital:** até 2 h antes da apresentação do grupo, **segunda-feira, 30/11/2026**. O horário exato ainda precisa ser confirmado.
+**Links do formulário:**
+- Sistema: https://lumeconsultoria.vercel.app
+- Repositório: https://github.com/lilibocaiuva/terminalconteiners
+
+---
+
+## 1. Momento do sistema
+
+| Item | Situação |
+|---|---|
+| Site publicado | ✅ No ar na Vercel (conta do Jorge). Abre direto, sem login. O endereço antigo `pcp-vlt.vercel.app` também funciona. |
+| Banco | ✅ Supabase do LifeOS, schema `pcp` (31 tabelas), separado de `public` (LifeOS) e `ceramica`. |
+| Base carregada | ✅ 30 tabelas, 4.706 linhas, todas `origem = IMPORTACAO`. |
+| Controles de 06/11 | ✅ Conferem por SQL e na tela: 459 linhas · 38.667,4 HH · R$ 9.107.934,43 · 112 pedidos. |
+| Controles de 13/11 | ⏳ Ainda DIFERE (38.667,4 × 42.194,4 HH; R$ 9,11 mi × R$ 10,06 mi) até a semana de campo ser lançada. |
+| Semana de campo (B1 a B10) | ⏳ Nada lançado pela tela até agora (0 linhas com `origem = TELA`). |
+| Caderno (M1, M3, M4) | ✅ M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE de 30,8% e M4 por fase em 16/10. |
+| 3D (R12) | ✅ Zonas coloridas pelo avanço, controle de data e clique que lista as atividades (conferido no site publicado). |
+| Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
+| Repositório | ✅ PRs #1 a #9 mesclados na `main`. |
+
+## 2. Decisões tomadas (e por quê)
+
+| Data | Decisão | Quem decidiu | Motivo |
+|---|---|---|---|
+| 23/11 | Manter a stack da Lígia (HTML + JS puro, Chart.js, Three.js, supabase-js por CDN, sem build) | Grupo | Já atende R1 a R12; reescrever arriscaria o prazo. |
+| 24/11 | Banco no mesmo projeto Supabase do LifeOS, schema `pcp` | Jorge | Limite de 2 projetos gratuitos; o schema separado não mistura os dados. |
+| 24/11 | Uma tabela por CSV, com `origem`, `lancado_por`, `lancado_em` e `hash` | Jorge | "Banco limpo para o professor" e bloqueio de lançamento repetido. |
+| 24/11 | Mesclar as 4 branches na ordem fixa, com teste antes de cada merge e merge commit (não squash) | Jorge | Branches empilhadas; o squash duplicaria commits. |
+| 24/11 | Acesso sem login | Jorge | R1 a R12 não exigem login; fica mais fácil para a equipe e para o professor. |
+| 24/11 | Sem login, apagar só linhas lançadas pela tela (`origem = 'TELA'`) | Jorge, entre as opções apresentadas | Ninguém consegue zerar a base importada antes da apresentação. |
+| 24/11 | Endereço `lumeconsultoria.vercel.app` | Jorge | Marca da equipe. |
+| 24/11 | Nunca rodar `supabase/schema.sql` de novo | Jorge e IA | Ele começa com `drop schema pcp cascade`; o aviso está no README. |
+
+## 3. Pendências até a entrega
+
+### Sistema (Jorge)
+- [ ] **Identificar quem lança.** Sem login, todo lançamento sai como "visitante", mas o enunciado pede a semana de campo digitada por **pelo menos 3 integrantes**. Proposta: um campo "Seu nome" que vai para `lancado_por`. Muda o `store.js` e a tela de lançamentos, então precisa ser aprovado antes (ver seção 4).
+- [ ] Coordenar a digitação dos boletins B1 a B10 pela tela Lançamentos.
+- [ ] Conferir 13/11 depois da digitação (42.194,4 HH e R$ 10.055.668,57) por SQL e na tela.
+- [ ] Passar os testes R1 a R12 do enunciado no site publicado e anotar o que faltar.
+- [ ] Ensaiar o boletim surpresa: lançar, ver o dashboard e o 3D mudarem, remover.
+- [ ] Avisar a Lígia: PRs #1 a #9, Vercel na conta do Jorge, não rodar `schema.sql`.
+- [ ] Atualizar o README no que ficou desatualizado: o passo a passo ainda manda rodar `schema.sql` e criar usuários; diz que os testes R1 a R12 "não foram enviados"; diz que o 3D só foi testado com bibliotecas simuladas. O `CONTEXTO.md` também ainda fala em login.
+
+### Equipe
+- [ ] Digitar a semana de campo, com pelo menos 3 pessoas. Cuidados (diário, J3):
+  - MUN-01, PTA-03 e PTA-04 entram sem atividade;
+  - o L00362 é INDIRETO;
+  - o realizado do PK0092 é 80,2.
+- [ ] Parte 1: D1 a D12 e caderno manuscrito, com os números batendo com o sistema.
+- [ ] Parte 3: diagnóstico e apresentação com os números de 13/11.
+- [ ] Diários individuais: faltam os da Daniele e da Luma.
+- [ ] Luma: mandar a base tratada em CSV ou Google Sheets, para fechar a comparação da J2.
+
+## 4. Melhorias possíveis (para estudar)
+
+| # | Melhoria | Valor para a nota | Esforço | Mexe no código da Lígia? |
+|---|---|---|---|---|
+| M1 | Campo "Seu nome" nos lançamentos, gravado em `lancado_por` | Alto: prova que ≥ 3 integrantes digitaram (R2/R3) | Pequeno | Sim (`store.js` e tela de lançamentos) |
+| M2 | Checklist da semana de campo: linhas esperadas por boletim × lançadas e por quem | Alto: mostra ao professor que a quinzena fechou | Médio | Não (tela nova) |
+| M3 | Previsão de término com nivelamento de efetivo (hoje 06/05/2027; o D12 dá 13/05/2027, du 260) | Médio: alinha sistema e documentos | Médio/alto | Sim (`calc.js`) |
+| M4 | Copiloto de IA (o README diz "não implementado; se o enunciado exigir") | Depende do enunciado: conferir antes | Alto | Não (tela nova) |
+| M5 | Identidade Lume Consultoria na interface (nome, logo; hoje aparece "PCP TBN") | Baixo/médio: apresentação | Pequeno | Sim (HTML/CSS) |
+| M6 | Deploy automático a cada merge (ligar a Vercel ao GitHub) | Baixo para a nota, alto para a rotina | Pequeno (precisa da autorização da Lígia) | Não |
+| M7 | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
+| M8 | Remover o domínio antigo `pcp-vlt.vercel.app` | Baixo | Mínimo | Não |
+
+**Ordem sugerida:** M1 → M7 → M2 → (conferir o enunciado) M4 → M3 → M5. M1 precisa estar no ar **antes** da equipe começar a digitar.
+
+## 5. Como republicar
+Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel está logada:
+`npx.cmd vercel --prod --yes --build-env SUPABASE_URL=... --build-env SUPABASE_ANON_KEY=...` (só a chave `anon`). O domínio `lumeconsultoria.vercel.app` passa sozinho para a nova versão.
+
+## 6. Histórico deste arquivo
+- 25/11/2026: criado (J12), com o estado depois da carga da base e da troca de endereço.
