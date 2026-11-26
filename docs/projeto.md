@@ -25,7 +25,7 @@
 | Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
 | Repositório | ✅ PRs #1 a #17 mesclados na `main` (25/11: nome de quem lança, tempo real, Semana de campo, Copiloto, 3D, docs). |
 | Teste R1 a R12 | ✅ 12 de 12 conferem no site publicado (J20). Ressalva no R1: sem login, o banco recusa importação. |
-| Copiloto | ⏳ Função publicada; falta o secret ANTHROPIC_API_KEY e as 5 perguntas de teste. |
+| Copiloto | ✅ Gemini (gemini-2.5-flash) desde 25/11; as 5 perguntas de teste conferem com o sistema (J25). |
 
 ## 2. Decisões tomadas (e por quê)
 
@@ -52,7 +52,7 @@
 - [x] README e CONTEXTO atualizados (25/11, PR `docs-atualizados`): sem login, sem mandar rodar `schema.sql`, mapa R1 a R12 novo e Copiloto descrito.
 
 - [x] Ressalva do R1 resolvida pelo enunciado: o R1 é verificado pelos totais, que conferem (J21).
-- [ ] O secret `ANTHROPIC_API_KEY` existe, mas a chave foi **recusada** pela Anthropic (J21): colar uma chave válida (`sk-ant-...`) e rodar as 5 perguntas.
+- [x] Copiloto no Gemini, com as 5 perguntas de teste respondidas e conferidas (J25). Recomendado: guardar a chave no secret `GEMINI_API_KEY` (hoje está em `ANTHROPIC_API_KEY`, e a função aceita os dois).
 - [x] Dossiê e enunciado achados no Drive do professor (J21). B1 a B10 na tela Semana de campo e guia `docs/boletins-semana-de-campo.md` (J22).
 
 ### Equipe
@@ -97,3 +97,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J21 e J22, dossiê e enunciado achados, B1 a B10 e guia de digitação, restrição atualizada vale a última.
 - 25/11/2026: J23, histograma de efetivo no dashboard (R8).
 - 25/11/2026: J24, arrastar a vista no 3D (Anexo B).
+- 25/11/2026: J25, Copiloto no Gemini e 5 perguntas de teste.

@@ -62,8 +62,8 @@ Para o boletim surpresa: use o RDO do dia, que já traz a equipe prevista; ajust
 
 ## Copiloto (IA)
 - **Como funciona:** o botão **Copiloto** abre um painel lateral. O site monta um resumo dos cálculos (`calc.js`) na data escolhida no topo, em blocos `[tabela; filtro]`: término, valor agregado geral e por fase, PPC por semana, fornecedores, OEE, RUP, efetivo e equipamentos. Esse resumo e a pergunta vão para a Edge Function `copiloto` do Supabase (`supabase/functions/copiloto/index.ts`).
-- **O que a função faz:** chama a API do Claude (modelo `claude-sonnet-5-5`) com uma instrução fixa: responder só com o resumo e terminar com `Fonte: tabela, filtro`.
-- **Chave:** fica no secret `ANTHROPIC_API_KEY` do Supabase (Edge Functions > Secrets). Nunca vai para o repositório nem para o site.
+- **O que a função faz:** chama a API do **Gemini** (modelo `gemini-2.5-flash`, que pode ser trocado pelo secret `GEMINI_MODEL`) com uma instrução fixa: responder só com o resumo e terminar com `Fonte: tabela, filtro`. O grupo escolheu o Gemini por custo; o código ainda aceita uma chave da Anthropic (`sk-ant-...`), e aí usa o Claude.
+- **Chave:** fica no secret `GEMINI_API_KEY` do Supabase (Edge Functions > Secrets); a função também lê `ANTHROPIC_API_KEY`. Nunca vai para o repositório nem para o site.
 - **Limite:** 10 perguntas por minuto.
 
 ## Publicar uma nova versão
