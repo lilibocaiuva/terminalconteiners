@@ -71,6 +71,7 @@
 | Item | Chave | Situação |
 |---|---|---|
 | Boletim por foto | `fotoBoletim` | ✅ PR `boletim-por-foto` (J37). B2: 54 de 56 campos certos; B9: 173 de 175 numa leitura e 125 de 175 em outra. Revisão obrigatória. |
+| PWA do canteiro | `pwa` | ✅ PR `pwa-canteiro` (J38). Instala no celular; sem internet, guarda na fila "pendente de envio (n)" e envia ao voltar. Falta o teste em modo avião no celular. |
 
 Atalho: `?recursos=0` desliga todos os recursos da onda 3 neste navegador; `?recursos=1` religa.
 
@@ -118,3 +119,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 26/11/2026: J30, relatório gerencial (botão no Dashboard, 8 achados, texto da IA com fontes).
 - 26/11/2026: J29, tela Cenários (S1, S3 e Lívia batem com o D12; S2 só bate sem o limite de 185 pessoas).
 - 26/11/2026: J37, onda 3 item 1 (boletim por foto).
+- 26/11/2026: J38, onda 3 item 2 (PWA do canteiro).
