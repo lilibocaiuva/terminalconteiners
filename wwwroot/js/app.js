@@ -164,86 +164,10 @@
     $("#tOc").innerHTML = tab(["Ocorrência", "Data", "Tipo", "Atv", "Função", "Dias perdidos", "Hora extra no dia", "Chuva"], q.ocorrencias.map(o => [esc(o.id), dbr(o.d), o.tipo === "QUASE_ACIDENTE" ? chip("quase acidente", "amber") : chip(o.tipo.toLowerCase().replace(/_/g, " "), "red"), esc(o.ida), esc(o.funcao), o.diasPerdidos, o.he ? "sim" : "não", o.chuva ? "sim" : "não"]));
   }
 
-  /* ---------- modelo 3D ---------- */
-  const cor3 = av => { const a = Math.max(0, Math.min(1, av)); const c = a < .5 ? [[239, 68, 68], [245, 158, 11], a / .5] : [[245, 158, 11], [16, 185, 129], (a - .5) / .5];
-    return c[0].map((v, i) => Math.round(v + (c[1][i] - v) * c[2])); };
-  function iniciar3D() {
-    const box = $("#cv3");
-    if (!window.THREE) { $("#msg3").textContent = "Biblioteca Three.js não carregou (sem internet?). Recarregue a página."; return false; }
-    if (th) return true;
-    const w = box.clientWidth || 900, h = box.clientHeight || 520, Z = M.g("13_layout_zonas"), ter = Z.find(z => z.id_zona === "TERRENO") || { largura_x_m: 190.9, comprimento_y_m: 472 };
-    const TW = P.num(ter.largura_x_m), TL = P.num(ter.comprimento_y_m);
-    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, w / h, 1, 5000), ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); ren.setSize(w, h); box.appendChild(ren.domElement);
-    scene.add(new THREE.AmbientLight(0xffffff, .7)); const sun = new THREE.DirectionalLight(0xffffff, .7); sun.position.set(-200, 500, 200); scene.add(sun);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(TW, TL), new THREE.MeshLambertMaterial({ color: 0x2b3a4d })); ground.rotation.x = -Math.PI / 2; ground.position.set(TW / 2, -0.05, -TL / 2); scene.add(ground);
-    const meshes = {};
-    Z.filter(z => z.id_zona !== "TERRENO").forEach(z => {
-      const x = P.num(z.x_m), y = P.num(z.y_m), ww = P.num(z.largura_x_m), ll = P.num(z.comprimento_y_m), edif = z.tipo_zona === "EDIFICACAO", filhoEdif = z.id_zona_pai === "GALPAO";
-      const g = new THREE.BoxGeometry(ww, 1, ll); g.translate(0, 0.5, 0);
-      const mat = new THREE.MeshLambertMaterial({ color: 0x64748b, transparent: edif, opacity: edif ? 0.28 : 1, depthWrite: !edif });
-      const m = new THREE.Mesh(g, mat); m.position.set(x + ww / 2, filhoEdif ? 0.02 : 0, -(y + ll / 2)); m.userData = { id: z.id_zona, nome: z.nome_zona, H: P.num(z.altura_m), edif };
-      scene.add(m);
-      const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .85 })); ed.position.copy(m.position); scene.add(ed);
-      m.userData.ghost = ed; meshes[z.id_zona] = m;
-    });
-    let az = 0.55, pol = 0.95, dist = Math.max(TL * 1.25, 500), arrastando = false, px = 0, py = 0, mover = false; // mover: botão direito ou Shift arrasta a vista (Anexo B: girar, aproximar, arrastar)
-    const alvo = new THREE.Vector3(TW / 2, 0, -TL / 2), ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), c = ren.domElement;
-    c.style.touchAction = "none";
-    c.addEventListener("pointerdown", e => { arrastando = true; mover = e.button === 2 || e.shiftKey; px = e.clientX; py = e.clientY; c.setPointerCapture(e.pointerId); });
-    c.addEventListener("contextmenu", e => e.preventDefault());
-    let clique = null;
-    c.addEventListener("pointerup", e => { arrastando = false; if (clique && Math.abs(e.clientX - clique[0]) + Math.abs(e.clientY - clique[1]) < 5) mostrarZona(); });
-    c.addEventListener("pointerdown", e => { clique = [e.clientX, e.clientY]; });
-    const mostrarZona = () => { // R12: clique na zona mostra as atividades e o avanço
-      ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects(Object.values(meshes).filter(m => m.visible), false)[0], box3 = $("#info3");
-      if (!hit || !th.info) { box3.style.display = "none"; return; }
-      const z = th.info[hit.object.userData.id]; if (!z) return; const E = th.E;
-      const linhas = (z.atividades || []).map(id => E.lista.find(a => a.id === id)).filter(Boolean)
-        .map(a => [esc(a.id), esc(a.nome), pct(a.plan), pct(a.av), a.av >= a.plan - .005 ? chip("em dia", "green") : chip("atrasada", "red")]);
-      box3.style.display = "block";
-      box3.innerHTML = `<b>${esc(z.id)} · ${esc(z.nome)}</b> — avanço real ${z.av == null ? "—" : pct(z.av)} · previsto ${z.plan == null ? "—" : pct(z.plan)} (média ponderada pelo custo orçado)` +
-        tab(["Ativ.", "Atividade", "Previsto", "Real", "Situação"], linhas, "Nenhuma atividade ligada a esta zona na tabela 03.");
-    };
-    c.addEventListener("pointermove", e => {
-      if (arrastando && mover) { const k = dist * .0012, dx = (e.clientX - px) * k, dy = (e.clientY - py) * k; // anda no chão, no sentido da tela
-        alvo.x -= dx * Math.cos(az) + dy * Math.sin(az); alvo.z -= -dx * Math.sin(az) + dy * Math.cos(az); px = e.clientX; py = e.clientY; }
-      else if (arrastando) { az -= (e.clientX - px) * .006; pol = Math.max(.15, Math.min(1.45, pol + (e.clientY - py) * .005)); px = e.clientX; py = e.clientY; }
-      const r = c.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); th.mouse = [e.clientX - r.left, e.clientY - r.top];
-    });
-    c.addEventListener("pointerleave", () => { th.mouse = null; $("#tip3").style.display = "none"; });
-    c.addEventListener("wheel", e => { e.preventDefault(); dist = Math.max(80, Math.min(1800, dist * (1 + e.deltaY * .001))); }, { passive: false });
-    th = { scene, cam, ren, meshes, mouse: null };
-    window.addEventListener("resize", () => { const w2 = box.clientWidth; if (w2) { ren.setSize(w2, box.clientHeight || 520); cam.aspect = w2 / (box.clientHeight || 520); cam.updateProjectionMatrix(); } });
-    (function laco() {
-      cam.position.set(alvo.x + dist * Math.sin(pol) * Math.sin(az), dist * Math.cos(pol), alvo.z + dist * Math.sin(pol) * Math.cos(az)); cam.lookAt(alvo);
-      if (th.mouse) { ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects(Object.values(meshes).filter(m => m.visible), false)[0], tip = $("#tip3");
-        if (hit && th.info && th.info[hit.object.userData.id]) { const i = th.info[hit.object.userData.id]; tip.style.display = "block"; tip.innerHTML = `<b>${esc(i.id)}</b> · ${esc(i.nome)}<br>${i.av == null ? "sem atividade ligada" : `real ${pct(i.av)} · previsto ${pct(i.plan)}`}`; } else tip.style.display = "none"; }
-      ren.render(scene, cam); requestAnimationFrame(laco);
-    })();
-    return true;
-  }
-  function atualizar3D() {
-    if (!iniciar3D()) return; const slider = $("#sl3"), ini = M.dataDeDu(1);
-    const total = Math.max(1, Math.ceil(P.diasEntre(ini, D) / 7)); slider.max = total;
-    if (d3 == null || +slider.value > total) slider.value = total;
-    const n = +slider.value, data = n >= total ? D : P.addDias(ini, n * 7); $("#dt3").textContent = dbr(data) + (data === D ? " (data de status)" : "");
-    const E = P.evm(M, data), Z = P.zonas(M, data, E); th.info = {}; th.E = E; $("#info3").style.display = "none"; let leg = "";
-    Z.forEach(z => { th.info[z.id] = z; const m = th.meshes[z.id]; if (!m) return; const tem = z.av != null, H = m.userData.H || 0.5, vis = Math.max(H, 0.8);
-      if (!tem) { m.scale.y = vis; m.material.color.setRGB(.39, .45, .55); m.userData.ghost.scale.y = vis; return; }
-      const c = cor3(z.av); m.material.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255);
-      m.scale.y = Math.max(0.15, vis * (0.06 + 0.94 * z.av)); m.userData.ghost.scale.y = Math.max(0.15, vis * (0.06 + 0.94 * z.plan));
-      leg += `<span class="chip ${z.av >= .66 ? "green" : z.av >= .33 ? "amber" : "red"}" style="margin:2px">${esc(z.id)} ${pct(z.av)} <small>(prev. ${pct(z.plan)})</small></span>`; });
-    $("#leg3").innerHTML = leg + `<p class="section-sub" style="margin-top:8px">Cinza = zona sem atividade ligada no cadastro (tabela 03, campo id_zona). Cada zona sobe até a altura da tabela 13 conforme o avanço; o contorno branco mostra o previsto na linha de base.</p>`;
-    if (window.EXTRA3D) $("#leg3").insertAdjacentHTML("beforeend", EXTRA3D.aplicar(th, M, P, data, E).html); // crítica atrasada em vermelho e equipamentos do dia (js/3d-extra.js)
-    $("#msg3").textContent = `Avanço físico geral em ${dbr(data)}: ${pct(E.avancoReal, 1)} real × ${pct(E.avancoPlan, 1)} previsto.`; d3 = data;
-  }
-  let timer3 = null;
-  function play3() {
-    const b = $("#play3"), s = $("#sl3"); if (timer3) { clearInterval(timer3); timer3 = null; b.textContent = "▶ Reproduzir"; return; }
-    if (+s.value >= +s.max) s.value = 0; b.textContent = "❚❚ Parar";
-    timer3 = setInterval(() => { if (+s.value >= +s.max) { clearInterval(timer3); timer3 = null; b.textContent = "▶ Reproduzir"; return; } s.value = +s.value + 1; atualizar3D(); }, 350);
-  }
+  /* ---------- modelo 3D: js/modelo3d.js (versão unificada de 25/11: base da Lígia + crítica e equipamentos da J17 + ideias do modelo do Felipe Motta) ---------- */
+  const ctx3D = () => ({ M, P, D });
+  function atualizar3D() { if (window.MODELO3D && M) MODELO3D.atualizar(ctx3D()); }
+  function play3() { if (window.MODELO3D) MODELO3D.reproduzir(ctx3D); }
 
   /* ---------- lançamentos ---------- */
   let ultimo = {};                                   // valores "grudentos" entre um lançamento e o seguinte

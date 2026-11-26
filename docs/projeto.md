@@ -20,7 +20,7 @@
 | Controles de 13/11 | ⏳ Ainda DIFERE (38.667,4 × 42.194,4 HH; R$ 9,11 mi × R$ 10,06 mi) até a semana de campo ser lançada. |
 | Semana de campo (B1 a B10) | ⏳ Nada lançado pela tela até agora (0 linhas com `origem = TELA`). |
 | Caderno (M1, M3, M4) | ✅ M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE de 30,8% e M4 por fase em 16/10. |
-| 3D (R12) | ✅ Zonas coloridas pelo avanço, controle de data e clique que lista as atividades. Zona em vermelho forte com atividade crítica atrasada; equipamentos do dia (tab. 17) na cena. |
+| 3D (R12) | ✅ Modelo 3D unificado (Lígia + J17 + ideias do Felipe Motta): frase-resumo, semáforo de cores, painel de barras por área, etiquetas, máquinas do dia, crítica atrasada, "Hoje" e "Ver a obra crescer" (J26). |
 | Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
 | Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
 | Repositório | ✅ PRs #1 a #17 mesclados na `main` (25/11: nome de quem lança, tempo real, Semana de campo, Copiloto, 3D, docs). |
@@ -98,3 +98,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J23, histograma de efetivo no dashboard (R8).
 - 25/11/2026: J24, arrastar a vista no 3D (Anexo B).
 - 25/11/2026: J25, Copiloto no Gemini e 5 perguntas de teste.
+- 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.

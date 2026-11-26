@@ -32,7 +32,7 @@ Sistema web de acompanhamento de PCP da obra. Ele importa e trata os CSV do doss
 | R9 suprimentos | Suprimentos: abertos, atrasados por fornecedor, OTD e **data-limite de pedido** com alerta |
 | R10 equipamentos | Equipamentos e OEE: por tipo e por unidade (disponibilidade, utilização, MTBF, MTTR); OEE dos postos |
 | R11 dashboard | Dashboard de uma tela com filtro de data, alertas e conferência com os números de controle e com o caderno |
-| R12 3D | Modelo 3D (Three.js): zonas da tabela 13 coloridas pelo avanço, controle de data e reprodução semana a semana, clique na zona mostra as atividades. Zona em **vermelho forte** quando tem atividade crítica atrasada; **equipamentos do dia** (tabela 17) aparecem na zona em que trabalharam |
+| R12 3D | **Modelo 3D da obra** (Three.js): frase-resumo em português simples, barra geral (pronto × deveria), painel lateral com uma barra por área que enche e fica verde, semáforo de cores na cena e nas barras (verde pronta, azul no ritmo, amarelo atrasada, vermelho segurando a entrega, cinza não começou), etiquetas sobre cada área, contorno do previsto, máquinas do dia (tabela 17), controle de data com "Hoje" e "Ver a obra crescer", clique mostra as atividades; girar, aproximar e arrastar (Anexo B) |
 | Caderno | Dashboard > "Conferência com o caderno": M1 (sub-rede, A23 → A26 → A35 → A36 em 117 du), M3 (OEE do PT03 em 29/09, turno 1 = 30,8%) e M4 (valor agregado por fase em 16/10) |
 | Extra | **Copiloto** (botão no canto da tela): responde perguntas usando só os cálculos do sistema na data escolhida e cita a fonte |
 
@@ -46,7 +46,7 @@ Sistema web de acompanhamento de PCP da obra. Ele importa e trata os CSV do doss
 | Suprimentos | pedidos em aberto e atrasados, OTD por fornecedor, data-limite de pedido com alerta, fretes expressos sem necessidade |
 | Equipamentos e OEE | equipamentos de obra por tipo e por unidade; OEE real × previsto, MTBF e MTTR dos postos |
 | Qualidade e segurança | FVS, taxa de reprovação, ocorrências |
-| Modelo 3D | zonas com altura e cor pelo avanço, contorno = previsto, controle de data, crítica atrasada em vermelho, equipamentos do dia |
+| Modelo 3D | a obra em 3D para quem não é da área: frase-resumo, painel de barras por área (ideia do modelo do Felipe Motta), semáforo de cores, etiquetas, máquinas do dia e animação semana a semana |
 | Semana de campo | controles de 06/11 e 13/11 (verdes quando batem), integrantes que lançaram (meta: 3), linhas lançadas por tipo e por quem, cuidados de digitação |
 | Lançamentos | Seu nome, RDO do dia e as demais telas de lançamento |
 | Importar CSV | trata na entrada (duplicatas, erros de digitação, DIVERSOS, textos) e baixa o relatório |

@@ -291,3 +291,29 @@ Arquivos por integrante nesta pasta:
 | OEE do PT03 | 55,4% | OEE dos postos · tabelas 26 e 27; janela 31/08 a 06/11/2026 | ✅ é o OEE do período; o do turno da M3 (30,8%) fica em outro bloco do resumo |
 
 - **Observação para a arguição:** a pergunta "OEE do PT03" é ambígua. O Copiloto respondeu com o OEE do período, que está certo. Para o turno da folha M3, pergunte "OEE do PT03 em 29/09, turno 1".
+
+### Entrada J26 — 3D para quem não é da área, unificado com o modelo do Felipe Motta (25/11/2026, Claude Code, branch 3d-visual)
+- **Pedido do Jorge:** olhar o HTML do modelo 3D que o Felipe Motta fez e unificar com o que já existe. Ele gostou das barras à direita que ficam verdes conforme a obra avança. Quer um 3D "magnífico", muito visual, que um leigo entenda: "sou uma consultoria falando com uma empresa que não entende do que eu estou fazendo". Também pediu que a IA trate tudo assim daqui em diante; isso foi salvo na memória da IA e no `CONTEXTO.md`.
+- **Onde estava o arquivo:** `D17_Modelo_3D_G6_Ceramica_Jacuipe.html`, na pasta do outro trabalho (Gestão de Projetos, Cerâmica, G6), e não na do PCP. A IA leu o arquivo e aproveitou as ideias, não o código: a fábrica de cerâmica tem outros elementos e outras tabelas.
+- **O que veio de cada um:**
+  - **Lígia:** zonas da tabela 13, altura pelo avanço, contorno do previsto, clique e controle de data.
+  - **J17 e J24:** crítica atrasada em vermelho, máquinas do dia, arrastar a vista.
+  - **Felipe:** painel lateral com barras que enchem, cores de situação, botões "Hoje" e reproduzir, dica ao passar o mouse, grade no chão.
+- **O que a IA fez:** um módulo só, `wwwroot/js/modelo3d.js`, que substitui o `3d-extra.js` e o 3D que ficava dentro do `app.js` (o `app.js` agora só chama o módulo).
+  - **Frase-resumo no topo:** "Em 13/11/2026, a obra está 20% pronta. Pelo plano, deveria estar em 36%. O que está segurando a entrega: Edificação principal. Previsão de entrega: 10/05/2027, 14 dias úteis depois do prazo do contrato." Embaixo, uma barra geral com um traço branco marcando o "deveria".
+  - **Semáforo de cores**, igual na cena, nas barras e na legenda, com a contagem de áreas em cada cor:
+    - verde: pronta;
+    - azul: em obra, no ritmo;
+    - amarelo: atrasada;
+    - vermelho: atrasada e segurando a entrega;
+    - cinza: ainda não começou (e nem deveria).
+  - **Painel à direita**, no estilo do Felipe: uma barra por área, as mais graves primeiro, com o traço do "deveria". Clicar na linha destaca a área na cena e abre as atividades, cada uma com barra, ícone e "x% pronta · deveria y%".
+  - **Etiquetas flutuando sobre cada área** (ícone, nome e %). Nas quadras do pátio, que são faixas compridas lado a lado, as etiquetas ficam espalhadas ao longo do comprimento para não se sobreporem.
+  - **Máquinas do dia** em forma de máquina (corpo branco e cabine escura), com uma luz em cima: verde trabalhando, cinza parada, vermelha em manutenção. Passando o mouse aparece o que a máquina fez no dia.
+  - **Controles:** "📍 Hoje" e "▶ Ver a obra crescer". A dica de navegação fica escrita embaixo da cena. As regras técnicas ficam em "Detalhes técnicos", fechado por padrão, para o professor.
+- **Erros corrigidos no caminho:**
+  - as etiquetas das quadras do pátio se amontoavam no centro;
+  - as máquinas eram amarelas, a mesma cor de "atrasada", e passaram a ser brancas;
+  - a câmera inicial estava longe demais e foi aproximada.
+  - Tudo foi conferido por imagem no navegador.
+- **Teste:** em 13/11, o painel lista 1 área segurando a entrega (Edificação principal, por causa da A10), 4 atrasadas, 1 no ritmo (Canteiro, 68%) e 5 que ainda não começaram. O clique no Galpão mostrou A08 pronta, A09 atrasada e A10 segurando a entrega. A animação foi de 08/06 até hoje sem erro no console. `node tests/calc.test.js` deu "Tudo certo.".
