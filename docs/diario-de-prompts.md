@@ -350,3 +350,34 @@ Arquivos por integrante nesta pasta:
   - o texto dos testes foi estragado pelas aspas do terminal e refeito pelo editor;
   - o nome `pior` foi repetido no `leigo.js`, o que travava o "Em resumo" no navegador. Os testes do Node não carregam esse arquivo, e o erro só apareceu no console. **Correção de processo:** a partir de agora, antes de cada merge, a sintaxe de todos os arquivos `wwwroot/js` é checada (`node --check`).
 - **Testes novos:** controles de 13/11 com a semana transcrita (2), S0 nivelado = du 260 e respeito ao limite. `node tests/calc.test.js` deu "Tudo certo.".
+
+### Entrada J29 — Tela "Cenários" com S0, S1, S2, S3 e o replanejamento da Lívia (26/11/2026, Claude Code, branch simulador-cenarios)
+- **Pedido do Jorge (onda 2, item 2):**
+  - para cada atividade não concluída: hora extra (0 a 2 h/dia), segunda frente e remover dependência;
+  - S0 a S3 e o cenário da Lívia já montados, e editáveis;
+  - para cada um: término, atraso, multa, ganho operacional e adm. local recuperados, custo e saldo, numa tabela e num gráfico, com a fonte;
+  - testes: S1 a S3 a ±3 du e ±10% do D12.
+- **O que a IA fez:**
+  - **`cenario()` em `calc.js`:** função nova, com as premissas do D12:
+    - a 9ª e a 10ª hora rendem 90%; o custo da hora extra leva o adicional de 60% da tabela 01;
+    - a segunda frente produz × 1,8 (perde 10%), custa R$ 1.200 de mobilização por pessoa, R$ 12.000/mês de encarregado e os equipamentos duplicados pela diária da tabela 06;
+    - o término sai da `previsaoNivelada` (J28);
+    - os benefícios são medidos contra o S0, com multa, ganho operacional e adm. local (R$ 214.000 ÷ 21 du) da tabela 01.
+  - **Tela "Cenários"** (`js/cenarios.js`, arquivo próprio):
+    - destaque do melhor saldo em linguagem simples;
+    - tabela comparativa com a coluna do D12 ao lado, e a fonte de cada número;
+    - gráfico de custo × o que volta para a empresa × saldo;
+    - editor por atividade, com hora extra, segunda frente, "não esperar por…" e o efeito em du e R$;
+    - os cenários editados ficam no navegador, com botão para restaurar o padrão.
+- **Resultado (13/11, com a semana de campo, canteiro limitado a 185 pessoas):**
+
+| Cenário | Sistema | D12 | Situação |
+|---|---|---|---|
+| S1 hora extra | du 245 (22/04/2027), R$ 71,3 mil | du 243, R$ 71 mil | ✅ +2 du, +0,4% |
+| S2 segunda frente | du 230 (31/03/2027), R$ 282 mil | du 223, R$ 277 mil | ⚠️ +7 du (ver abaixo) |
+| S3 misto | du 231 (01/04/2027), R$ 204,6 mil | du 230, R$ 201 mil | ✅ +1 du, +1,8% |
+| Lívia | du 243 (19/04/2027), R$ 47,7 mil | du 243, ~R$ 51 mil | ✅ 0 du, −6,5% |
+
+- **Por que o S2 difere (achado para a defesa):** sem o limite de 185 pessoas, o sistema dá **du 223 = 19/03/2027, exatamente o D12**. Com o limite, a segunda frente nas cinco atividades precisaria de até **300 pessoas** ao mesmo tempo. O nivelamento então segura o comissionamento (A35) por 7 dias, e o término vai para du 230. Ou seja, **o S2 do D12 não cabe no canteiro**. Para valer, ele precisa de menos atividades em paralelo ou de uma licença para passar de 185 pessoas. Os dois casos estão nos testes.
+- **Erro da IA:** a primeira versão da tabela mostrava "−6 du" para entrega antes do prazo, o que confunde o leitor leigo. Passou para "6 du antes do prazo".
+- **Testes novos:** S1, S3, Lívia e S2 sem limite a ±3 du e ±10% do D12, e o S2 com 185 pessoas terminando depois. `node tests/calc.test.js` deu "Tudo certo.".

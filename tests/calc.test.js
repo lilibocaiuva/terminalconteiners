@@ -49,7 +49,19 @@ F16.forEach(f => { const r = M4[f.fase]; ok("M4 · 16/10 · " + f.fase, r && nea
   const N = PCP.previsaoNivelada(MS, '2026-11-13', { limite: 185 });
   ok('previsão nivelada a 185 (S0 do D12) = du 260, 13/05/2027', N.fim === 260 && N.dataFim === '2027-05-13', `fim=du ${N.fim} (${N.dataFim}); sem nivelar du ${N.base.fim}; pico ${N.picoEfetivo}`);
   const N120 = PCP.previsaoNivelada(MS, '2026-11-13', { limite: 120 });
-  ok('nivelamento respeita o limite e só atrasa (120 pessoas)', N120.picoEfetivo <= 120 && N120.fim >= N.fim, `pico=${N120.picoEfetivo} fim=du ${N120.fim}`); }
+  ok('nivelamento respeita o limite e só atrasa (120 pessoas)', N120.picoEfetivo <= 120 && N120.fim >= N.fim, `pico=${N120.picoEfetivo} fim=du ${N120.fim}`);
+  // cenários do D12 (J29): término a ±3 du e custo a ±10% do D12, na data 13/11 com a semana lançada e o canteiro limitado a 185
+  const as = (ids, o) => Object.fromEntries(ids.map(i => [i, o])), cinco = ['A10', 'A12', 'A14', 'A15', 'A16'], base = PCP.previsao(MS, '2026-11-13');
+  const cen = (c, lim) => PCP.cenario(MS, '2026-11-13', c, { base, limite: lim }), du = d => MS.duDeData(d);
+  const confere = (nome, r, dataD12, custoD12) => ok(`cenário ${nome} ≈ D12 (${dataD12}, R$ ${custoD12 / 1e3} mil)`, Math.abs(r.fim - du(dataD12)) <= 3 && Math.abs(r.custoAdicional / custoD12 - 1) <= 0.10,
+    `sistema du ${r.fim} (${r.dataFim}) R$ ${Math.round(r.custoAdicional)}; D12 du ${du(dataD12)}`);
+  confere('S1 hora extra', cen({ acoes: as(cinco, { he: 2 }) }), '2027-04-19', 71000);
+  confere('S3 misto', cen({ acoes: Object.assign(as(['A10', 'A14'], { he: 2 }), as(['A12', 'A15', 'A16'], { frente: true })) }), '2027-03-31', 201000);
+  confere('Lívia (A16 sem esperar A15)', cen({ acoes: as(['A10', 'A12', 'A16'], { he: 2 }), semDependencia: ['A16<A15'] }), '2027-04-19', 51000);
+  // S2: o D12 não limitou o canteiro. Sem limite bate; com 185 pessoas a 2ª frente nas cinco atividades estoura o canteiro e atrasa (diário J29)
+  const S2 = { acoes: as(cinco, { frente: true }) }, S2livre = cen(S2, 99999), S2c = cen(S2, 185);
+  confere('S2 segunda frente, sem limite de canteiro (como no D12)', S2livre, '2027-03-19', 277000);
+  ok('S2 com o canteiro a 185 pessoas termina depois (estoura o limite)', S2c.fim > S2livre.fim && S2livre.nivelada.picoEfetivo > 185, `185: du ${S2c.fim} · sem limite: du ${S2livre.fim}, pico ${S2livre.nivelada.picoEfetivo} pessoas`); }
 // controles de 13/11: só fecham depois de lançar B1 a B10 pelas telas. Rode com SEMANA=1 quando os CSV exportados do banco estiverem em dados/.
 const C13 = PCP.conferir(M, "2026-11-13", { "2026-11-13": { hh: 42194.4, custo: 10055668.57 } }) || [];
 C13.forEach(r => console.log(process.env.SEMANA ? (r.ok ? "OK   " : (falhas++, "FALHA")) : "PEND ", "controle 13/11 · " + r.k, `sistema=${r.sistema} esperado=${r.esperado}`));
