@@ -99,3 +99,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J24, arrastar a vista no 3D (Anexo B).
 - 25/11/2026: J25, Copiloto no Gemini e 5 perguntas de teste.
 - 25/11/2026: J26, 3D para leigos unificado com o modelo do Felipe Motta.
+- 26/11/2026: J27, "Em resumo" em todas as telas e 3D sem textos fixos.
