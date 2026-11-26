@@ -181,3 +181,22 @@ Arquivos por integrante nesta pasta:
   - o GALPAO ficava vermelho mas não se via: ele é semitransparente e baixo, e as zonas filhas (DES, OVA, ACS), cinza e na altura cheia, cobriam o galpão. Agora o galpão crítico fica mais opaco, e as filhas sem atividade própria acompanham o vermelho. A IA achou isso inspecionando a cor e a altura de cada peça da cena no navegador.
 - **Resultado:** em 26/10, o GALPAO aparece em vermelho (A09 e A10 críticas atrasadas) e 9 equipamentos estão na cena (6 em PCH, 3 no galpão); em 13/11, só a A10. `node tests/calc.test.js` deu "Tudo certo.".
 - **Limite:** o texto do Anexo B não estava disponível (nem no repositório, nem no Drive acessível). A regra foi feita a partir do pedido do Jorge e precisa ser conferida com o anexo.
+
+### Entrada J18 — README e CONTEXTO em dia (25/11/2026, Claude Code, branch docs-atualizados)
+- **Pedido do Jorge:** README e CONTEXTO sem login, sem mandar rodar `schema.sql`, com o mapa R1 a R12 atualizado e o Copiloto descrito.
+- **O que a IA fez:**
+  - **README reescrito:**
+    - aviso para nunca rodar `schema.sql`;
+    - acesso livre com "Seu nome";
+    - tempo real;
+    - mapa R1 a R12 com a tela Semana de campo, o 3D novo e o Copiloto;
+    - seções da semana de campo e do Copiloto;
+    - como publicar uma versão nova;
+    - lista dos `supabase/*.sql` aplicados.
+  - **CONTEXTO:** a linha "Sistema" agora fala de acesso livre, Copiloto, banco compartilhado e a proibição do `schema.sql`. Entrou uma convenção nova: telas novas ficam em arquivo próprio.
+  - **Partes da Lígia mantidas:** a tabela de telas, dados e tratamento, e testes continuam, só atualizadas.
+- **Correções no texto antigo:**
+  - o README mandava criar usuários e rodar `schema.sql`;
+  - dizia que os testes R1 a R12 "não foram enviados";
+  - dizia que o 3D só tinha sido testado com bibliotecas simuladas, quando ele já foi conferido no site publicado.
+- **Cuidado documentado:** a importação sem login deixou de gravar desde o item 1 (J13). Ficou escrito no README.

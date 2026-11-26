@@ -1,64 +1,96 @@
 # PCP · Terminal Baía Norte (Grupo 4 · ENG037)
 
-**Sistema publicado:** https://lumeconsultoria.vercel.app (acesso livre, sem login; quem tem usuário no Supabase pode entrar por login.html) · **Repositório:** https://github.com/lilibocaiuva/terminalconteiners
+**Sistema publicado:** https://lumeconsultoria.vercel.app · **Repositório:** https://github.com/lilibocaiuva/terminalconteiners
 
-> O banco já está criado no schema `pcp` (31 tabelas, RLS ligado; acesso sem login liberado por `supabase/acesso-livre.sql`). **Não rode `supabase/schema.sql` de novo:** ele começa com `drop schema if exists pcp cascade` e apaga tudo o que a equipe lançou.
+> O banco já existe e já está carregado (schema `pcp` do Supabase, 31 tabelas, RLS ligado). **Nunca rode `supabase/schema.sql`:** ele começa com `drop schema if exists pcp cascade` e apaga tudo o que a equipe lançou. Ele fica no repositório só como registro de como o banco foi criado.
 
-Sistema web de acompanhamento de PCP da obra: importa os CSV, trata os dados, calcula os indicadores, controla efetivo, suprimentos e equipamentos com alertas, e mostra a obra evoluindo em 3D. Layout, tema e login herdados do VLTManager.
+Sistema web de acompanhamento de PCP da obra. Ele importa e trata os CSV do dossiê, calcula os indicadores, controla efetivo, suprimentos e equipamentos com alertas, mostra a obra evoluindo em 3D e responde perguntas sobre os números (Copiloto). A primeira versão é da Lígia; layout e tema vêm do VLTManager.
 
-- **Sem build:** tudo em `wwwroot/` (HTML, CSS e JS puro). Gráficos com Chart.js, 3D com Three.js, banco e login com Supabase (carregados por CDN).
-- **Banco:** schema `pcp` dentro do projeto Supabase do Jorge (o mesmo projeto guarda `public` = LifeOS e `ceramica` = ENGN62; nada se mistura). Uma tabela por CSV do dossiê (`pcp.rdo_mao_de_obra`, `pcp.custos_apropriados`...), com as colunas do dicionário e quatro colunas de controle: `origem` (IMPORTACAO ou TELA), `lancado_por`, `lancado_em` e `hash` (bloqueia a mesma linha duas vezes).
-- **Dois modos:** com Supabase configurado, grava no banco na nuvem e exige login; sem ele, abre em **modo demonstração** (lê `dados/*.csv` e guarda os lançamentos novos só no navegador).
-
-## Colocar no ar (Vercel, Netlify ou GitHub Pages)
-1. **Supabase (projeto existente, não criar outro):** rode `supabase/schema.sql` (cria o schema `pcp` e as 30 tabelas), depois `supabase/comentarios.sql` (dicionário nas tabelas) e `supabase/rls.sql` (só usuários logados leem e lançam). Em **Project Settings > Data API > Exposed schemas**, acrescente `pcp`. Crie um usuário (e-mail e senha) para cada integrante em Authentication > Users.
-2. **Variáveis de ambiente na plataforma** (nenhuma chave vai para o Git): `SUPABASE_URL` e `SUPABASE_ANON_KEY` (Settings > API). O comando de build `node scripts/gerar-env.js` grava `wwwroot/env.js`; o `vercel.json` já aponta o build e a pasta `wwwroot`. Na Netlify: build `node scripts/gerar-env.js`, publish `wwwroot`.
-3. **Primeiro acesso:** entre, vá em **Importar CSV** e clique em **Carregar dados tratados do repositório** (grava os 30 arquivos de `dados/`; linhas repetidas são ignoradas).
-4. **Teste local:** `cd wwwroot && python3 -m http.server 8000` e abra `http://localhost:8000/login.html` (modo demonstração).
+- **Sem build:** tudo em `wwwroot/` (HTML, CSS e JS puro). Gráficos com Chart.js, 3D com Three.js r128 e banco com supabase-js, carregados por CDN. O único passo de build é `scripts/gerar-env.js`, que grava as chaves em `wwwroot/env.js` na hora da publicação.
+- **Banco:** schema `pcp` dentro do projeto Supabase do Jorge. O mesmo projeto guarda `public` (LifeOS) e `ceramica` (ENGN62), e nada se mistura. É uma tabela por CSV (`15_rdo_mao_de_obra` → `pcp.rdo_mao_de_obra`), com as colunas do dicionário e mais quatro colunas de controle:
+  - `origem`: IMPORTACAO ou TELA;
+  - `lancado_por` e `lancado_em`;
+  - `hash`: impede lançar a mesma linha duas vezes.
+- **Acesso livre, sem login:** qualquer pessoa abre o site e vê tudo. Para lançar, escolha **Seu nome** no topo da tela Lançamentos (Caíque, Daniele, Jorge, Lígia, Lívia ou Luma); o nome vai para `lancado_por`. O banco, sem login:
+  - só aceita linhas `origem = 'TELA'` com um desses nomes;
+  - só deixa apagar linhas lançadas pela tela; a base importada fica protegida.
+  - Quem tem usuário no Supabase ainda pode entrar por `login.html`.
+- **Tempo real:** o que um integrante lança aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime).
+- **Modo demonstração:** sem as chaves do Supabase, o site lê `dados/*.csv` e guarda os lançamentos só no navegador.
 
 ## Requisitos do enunciado (R1 a R12) → onde estão no sistema
-| Req. | Tela |
+| Req. | Onde |
 |---|---|
-| R1 importar | Importar CSV (trata na entrada) e "Carregar dados tratados do repositório"; conferência no Dashboard |
-| R2 nuvem | Supabase, schema `pcp`, com login; o que um integrante lança aparece para os outros |
-| R3 lançamentos | Lançamentos: RDO do dia, equipamentos, pedidos, estoque, custos, plano semanal, restrições, FVS, ocorrências (gravam `origem = TELA` e `lancado_por`) |
-| R4 avanço | Avanço e RUP (por fase e por atividade) |
-| R5 valor agregado | Dashboard (VP, VA, CR, IDP, IDC, EAC, curva S) com filtro de data |
-| R6 PPC | PPC e restrições (semanal, acumulado, Pareto das causas padronizadas) |
+| R1 importar | Importar CSV (trata na entrada e baixa o relatório de qualidade). A base tratada já está no banco: 4.706 linhas, com os controles de 06/11 conferidos no Dashboard e na Semana de campo. Sem login, o banco não aceita linhas `IMPORTACAO` (ver "Cuidados"). |
+| R2 nuvem | Supabase, schema `pcp`. O que um integrante lança aparece para os outros na hora (tempo real), com o nome de quem lançou |
+| R3 lançamentos | Lançamentos: RDO do dia (equipe já preenchida) e telas para equipamentos, pedidos, estoque, custos, plano semanal, restrições, FVS e ocorrências, com validação. Gravam `origem = TELA` e `lancado_por` = Seu nome. A tela **Semana de campo** mostra o que já foi lançado e por quem |
+| R4 avanço | Avanço e RUP: por fase e por atividade, previsto × real |
+| R5 valor agregado | Dashboard: VP, VA, CR, IDP, IDC, EAC e curva S, com filtro de data |
+| R6 PPC | PPC e restrições: semanal, acumulado e Pareto das causas padronizadas |
 | R7 RUP | Avanço e RUP: 5 piores, 5 melhores e por encarregado |
-| R8 efetivo | Efetivo: real × previsto, absenteísmo |
-| R9 suprimentos | Suprimentos: abertos, atrasados por fornecedor, data-limite de pedido |
-| R10 equipamentos | Equipamentos e OEE: por tipo e por unidade |
-| R11 dashboard | Dashboard de uma tela com filtro de data |
-| R12 3D | Modelo 3D (Three.js): zonas da tabela 13, cor pelo avanço, controle de data, clique mostra as atividades |
-| Caderno | Dashboard > "Conferência com o caderno": M1 (sub-rede), M3 (OEE do turno), M4 (VA por fase em 16/10) |
+| R8 efetivo | Efetivo: real × previsto, absenteísmo, hora extra e limite de 185 pessoas |
+| R9 suprimentos | Suprimentos: abertos, atrasados por fornecedor, OTD e **data-limite de pedido** com alerta |
+| R10 equipamentos | Equipamentos e OEE: por tipo e por unidade (disponibilidade, utilização, MTBF, MTTR); OEE dos postos |
+| R11 dashboard | Dashboard de uma tela com filtro de data, alertas e conferência com os números de controle e com o caderno |
+| R12 3D | Modelo 3D (Three.js): zonas da tabela 13 coloridas pelo avanço, controle de data e reprodução semana a semana, clique na zona mostra as atividades. Zona em **vermelho forte** quando tem atividade crítica atrasada; **equipamentos do dia** (tabela 17) aparecem na zona em que trabalharam |
+| Caderno | Dashboard > "Conferência com o caderno": M1 (sub-rede, A23 → A26 → A35 → A36 em 117 du), M3 (OEE do PT03 em 29/09, turno 1 = 30,8%) e M4 (valor agregado por fase em 16/10) |
+| Extra | **Copiloto** (botão no canto da tela): responde perguntas usando só os cálculos do sistema na data escolhida e cita a fonte |
 
 ## Telas
 | Tela | O que mostra |
 |---|---|
-| Dashboard | VP, VA, CR, IDP, IDC, EAC, término previsto e multa, PPC, curva S, alertas, conferência com os números de controle |
+| Dashboard | VP, VA, CR, IDP, IDC, EAC, término previsto e multa, PPC, curva S, alertas, conferência com os números de controle e com o caderno |
 | Avanço e RUP | avanço por fase e por atividade (previsto × real), RUP real × orçada por atividade e por encarregado |
 | PPC e restrições | PPC semanal e acumulado × meta, Pareto das causas, PPC por encarregado, restrições do lookahead |
 | Efetivo | histograma diário × previsto × limite de 185, absenteísmo por função, hora extra |
-| Suprimentos | pedidos em aberto e atrasados, OTD por fornecedor, **data-limite de pedido** com alerta, fretes expressos sem necessidade |
-| Equipamentos e OEE | disponibilidade, utilização, MTBF, MTTR e preventiva dos equipamentos de obra; OEE real × previsto, MTBF e MTTR dos postos |
+| Suprimentos | pedidos em aberto e atrasados, OTD por fornecedor, data-limite de pedido com alerta, fretes expressos sem necessidade |
+| Equipamentos e OEE | equipamentos de obra por tipo e por unidade; OEE real × previsto, MTBF e MTTR dos postos |
 | Qualidade e segurança | FVS, taxa de reprovação, ocorrências |
-| Modelo 3D | zonas da tabela 13 com altura e cor pelo avanço; controle de data semana a semana; contorno = previsto |
-| Lançamentos | **RDO do dia** (equipe já preenchida) e telas para equipamentos, pedidos, estoque, custos, plano semanal, restrições, FVS e ocorrências, com validação |
+| Modelo 3D | zonas com altura e cor pelo avanço, contorno = previsto, controle de data, crítica atrasada em vermelho, equipamentos do dia |
+| Semana de campo | controles de 06/11 e 13/11 (verdes quando batem), integrantes que lançaram (meta: 3), linhas lançadas por tipo e por quem, cuidados de digitação |
+| Lançamentos | Seu nome, RDO do dia e as demais telas de lançamento |
 | Importar CSV | trata na entrada (duplicatas, erros de digitação, DIVERSOS, textos) e baixa o relatório |
+| Copiloto | painel lateral; 5 perguntas prontas; resposta com "Fonte: tabela, filtro" |
 
 ## Semana de campo (09 a 13/11/2026)
-Os boletins B1 a B10 estão no dossiê impresso e **não foram digitados aqui**. Para lançá-los: aba Lançamentos (RDO do dia, equipamentos, recebimentos, FVS, custos, fechamento do plano semanal). Depois, escolha a data **13/11** no topo: o painel "Conferência" compara com os números de controle (42.194,4 HH e R$ 10.055.668,57). Para o boletim surpresa: use o RDO do dia (equipe prevista já preenchida, só ajustar presença, horas e quantidade).
+Os boletins B1 a B10 vêm no dossiê impresso e são digitados pela tela **Lançamentos**, por pelo menos 3 integrantes, cada um com o seu nome escolhido. A tela **Semana de campo** acompanha o progresso. Os controles de 13/11 ficam verdes quando batem: **42.194,4 HH** e **R$ 10.055.668,57** de custo direto. Cuidados (diário, J3):
+- MUN-01, PTA-03 e PTA-04 entram sem atividade;
+- o L00362 é INDIRETO;
+- o realizado do PK0092 é 80,2.
+
+Para o boletim surpresa: use o RDO do dia, que já traz a equipe prevista; ajuste presença, horas e quantidade.
+
+## Copiloto (IA)
+- **Como funciona:** o botão **Copiloto** abre um painel lateral. O site monta um resumo dos cálculos (`calc.js`) na data escolhida no topo, em blocos `[tabela; filtro]`: término, valor agregado geral e por fase, PPC por semana, fornecedores, OEE, RUP, efetivo e equipamentos. Esse resumo e a pergunta vão para a Edge Function `copiloto` do Supabase (`supabase/functions/copiloto/index.ts`).
+- **O que a função faz:** chama a API do Claude (modelo `claude-sonnet-5-5`) com uma instrução fixa: responder só com o resumo e terminar com `Fonte: tabela, filtro`.
+- **Chave:** fica no secret `ANTHROPIC_API_KEY` do Supabase (Edge Functions > Secrets). Nunca vai para o repositório nem para o site.
+- **Limite:** 10 perguntas por minuto.
+
+## Publicar uma nova versão
+1. Mudança numa branch → PR → `node tests/calc.test.js` tem de dar "Tudo certo." → merge na `main`.
+2. No terminal onde a Vercel está logada:
+   `npx vercel --prod --build-env SUPABASE_URL=... --build-env SUPABASE_ANON_KEY=...`
+   (no Windows, `npx.cmd`). Só a chave `anon`; a `service_role` nunca entra no site nem no Git.
+3. O endereço `lumeconsultoria.vercel.app` passa sozinho para a nova versão.
+
+Mudanças no banco ficam em `supabase/*.sql` e foram aplicadas como migrações, sem criar nem apagar tabelas:
+- `acesso-livre.sql`;
+- `lancado-por.sql`;
+- `realtime.sql`.
+
+**Teste local:** sirva a pasta `wwwroot/` com qualquer servidor estático (ex.: `python -m http.server 8000` dentro de `wwwroot`) e abra `http://localhost:8000`. Com o `env.js` vazio, o site abre em modo demonstração.
 
 ## Dados e tratamento
-`dados/` tem os 30 CSV tratados. `python3 scripts/tratar_dados.py "<planilha .xlsx>"` regenera tudo (CSV, `dados/_log_tratamento.csv` e `docs/qualidade-dos-dados.md`). Resultado na data de corte (06/11): 459 linhas de mão de obra, 38.667,4 HH, custo direto R$ 9.107.934,43 e 112 pedidos, **todos iguais aos números de controle**.
+`dados/` tem os 30 CSV tratados. `python3 scripts/tratar_dados.py "<planilha .xlsx>"` regenera tudo: os CSV, `dados/_log_tratamento.csv` e `docs/qualidade-dos-dados.md`. Na data de corte (06/11), o resultado é 459 linhas de mão de obra, 38.667,4 HH, custo direto de R$ 9.107.934,43 e 112 pedidos, **todos iguais aos números de controle**.
 
 ## Testes
-`node tests/calc.test.js` confere o motor de cálculo (inclui M1: A23→A26→A35→A36 em 117 du; M3: OEE 30,8%; M4: as 7 fases em 16/10) (`wwwroot/js/calc.js`) contra os números de controle e contra o D12 do grupo: linha de base no du 233, VP de R$ 14,75 mi em 13/11, BAC R$ 41.225.587,86, controles de 06/11.
+`node tests/calc.test.js` confere o motor de cálculo (`wwwroot/js/calc.js`):
+- contra os números de controle de 06/11;
+- contra o D12 do grupo: linha de base no du 233, VP de R$ 14,75 mi em 13/11, BAC de R$ 41.225.587,86;
+- contra o caderno: M1 (A23 → A26 → A35 → A36 em 117 du), M3 (OEE de 30,8%) e M4 (as 7 fases em 16/10).
 
-## O que conferir antes de entregar
-- **Enunciado R1 a R12:** os testes de aceitação detalhados do enunciado não foram enviados para quem montou este sistema. A tabela de telas acima segue os slides do professor (entrar, calcular, controlar, mostrar). Passe cada teste do enunciado no sistema publicado e anote o que faltar.
-- **Previsão de término:** com os dados até 06/11 dá 06/05/2027 (+12 du sobre o contrato). O D12 do grupo, que usa a semana de campo e nivelamento, dá 13/05/2027 (du 260). A diferença some em parte quando a semana for lançada; o nivelamento de efetivo não está no sistema.
-- **Copiloto de IA:** não implementado. Se o enunciado exigir, é a tela a acrescentar.
-- **Três.js/Chart.js** vêm de CDN: o 3D e os gráficos precisam de internet. Os cálculos e as tabelas foram testados em navegador automatizado; os gráficos e o 3D foram testados só com bibliotecas simuladas, então confira no site publicado.
-- **Diário de prompts:** `docs/diario-de-prompts-sistema.md` registra esta parte; cada integrante deve completar com as suas próprias conversas.
+## Cuidados
+- **Importação sem login:** desde 25/11 o banco só aceita, sem login, linhas digitadas pela tela com o nome de um integrante. A tela Importar CSV e o botão "Carregar dados tratados do repositório" funcionam no modo demonstração e para quem entra com login; para visitante, o banco recusa. A base já está carregada.
+- **Previsão de término:** com os dados até 13/11 (sem a semana de campo) dá 10/05/2027, 14 du além do contrato. O D12 do grupo, que usa a semana de campo e nivelamento, dá 13/05/2027 (du 260). O nivelamento de efetivo não está no sistema.
+- **Bibliotecas por CDN:** Three.js, Chart.js e supabase-js vêm de CDN; o 3D, os gráficos e o banco precisam de internet.
+- **Diários de prompts:** `docs/diario-de-prompts.md` (grupo e Jorge) e `docs/diario-de-prompts-sistema.md` (Lígia). O estado do sistema e as pendências ficam em `docs/projeto.md`.
