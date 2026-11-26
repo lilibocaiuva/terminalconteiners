@@ -20,7 +20,7 @@
 | Controles de 13/11 | ⏳ Ainda DIFERE (38.667,4 × 42.194,4 HH; R$ 9,11 mi × R$ 10,06 mi) até a semana de campo ser lançada. |
 | Semana de campo (B1 a B10) | ⏳ Nada lançado pela tela até agora (0 linhas com `origem = TELA`). |
 | Caderno (M1, M3, M4) | ✅ M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE de 30,8% e M4 por fase em 16/10. |
-| 3D (R12) | ✅ Zonas coloridas pelo avanço, controle de data e clique que lista as atividades (conferido no site publicado). |
+| 3D (R12) | ✅ Zonas coloridas pelo avanço, controle de data e clique que lista as atividades. Zona em vermelho forte com atividade crítica atrasada; equipamentos do dia (tab. 17) na cena. |
 | Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
 | Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
 | Repositório | ✅ PRs #1 a #9 mesclados na `main`. |
@@ -84,3 +84,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J14, tempo real (Supabase Realtime).
 - 25/11/2026: J15, tela Semana de campo (M2 feita, falta a divisão por boletim do dossiê).
 - 25/11/2026: J16, Copiloto (Edge Function + painel). Falta o secret ANTHROPIC_API_KEY e as 5 perguntas de teste.
+- 25/11/2026: J17, 3D com crítica atrasada em vermelho e equipamentos do dia.

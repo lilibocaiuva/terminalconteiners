@@ -231,6 +231,7 @@
       m.scale.y = Math.max(0.15, vis * (0.06 + 0.94 * z.av)); m.userData.ghost.scale.y = Math.max(0.15, vis * (0.06 + 0.94 * z.plan));
       leg += `<span class="chip ${z.av >= .66 ? "green" : z.av >= .33 ? "amber" : "red"}" style="margin:2px">${esc(z.id)} ${pct(z.av)} <small>(prev. ${pct(z.plan)})</small></span>`; });
     $("#leg3").innerHTML = leg + `<p class="section-sub" style="margin-top:8px">Cinza = zona sem atividade ligada no cadastro (tabela 03, campo id_zona). Cada zona sobe até a altura da tabela 13 conforme o avanço; o contorno branco mostra o previsto na linha de base.</p>`;
+    if (window.EXTRA3D) $("#leg3").insertAdjacentHTML("beforeend", EXTRA3D.aplicar(th, M, P, data, E).html); // crítica atrasada em vermelho e equipamentos do dia (js/3d-extra.js)
     $("#msg3").textContent = `Avanço físico geral em ${dbr(data)}: ${pct(E.avancoReal, 1)} real × ${pct(E.avancoPlan, 1)} previsto.`; d3 = data;
   }
   let timer3 = null;
