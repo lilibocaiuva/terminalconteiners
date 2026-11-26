@@ -12,6 +12,9 @@
   const dbr = s => (s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "–");
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // Onda 3 (item 4): com RECURSOS.copilotoFerramentas, o Copiloto também consulta o banco por ferramentas somente leitura (supabase/functions/copiloto/ferramentas.js).
+  const FERR = () => !!(root.RECURSOS && root.RECURSOS.copilotoFerramentas), VOZ = () => !!(root.RECURSOS && root.RECURSOS.voz);
+  const EXEMPLOS_FERR = ["Quais pedidos do fornecedor F03 estão atrasados?", "Qual encarregado tem a pior RUP?", "Como está o avanço da zona GALPAO?"];
   const EXEMPLOS = ["Qual é o término previsto da obra?", "Qual é o IDC de cada fase?", "Qual é o pior fornecedor e por quê?", "Qual foi o PPC da semana 45?", "Qual é o OEE do PT03?"];
 
   // Um bloco por assunto, sempre com [tabela; filtro] na primeira linha: é daí que o modelo tira a "Fonte".
@@ -58,9 +61,9 @@
     const p = document.createElement("aside"); p.id = "copPainel"; p.setAttribute("aria-label", "Copiloto");
     p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Copiloto</h3><button class="btn btn-ghost btn-xs" id="copFechar">Fechar</button></div>
       <p class="section-sub" id="copData"></p>
-      <div class="cop-ex">${EXEMPLOS.map(q => `<button class="btn btn-ghost btn-xs" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+      <div class="cop-ex">${EXEMPLOS.concat(FERR() ? EXEMPLOS_FERR : []).map(q => `<button class="btn btn-ghost btn-xs" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
       <textarea class="select-input" id="copQ" maxlength="500" placeholder="Pergunte sobre prazo, custo, PPC, fornecedores, OEE…"></textarea>
-      <button class="btn btn-primary" id="copEnviar">Perguntar</button>
+      <div style="display:flex;gap:8px"><button class="btn btn-primary" id="copEnviar" style="flex:1">Perguntar</button><button class="btn btn-ghost" id="copMic" title="Falar a pergunta" style="display:none">🎤</button></div>
       <div class="card glass" id="copSaida" style="display:none"><div id="copResp"></div><div class="cop-fonte" id="copFonte"></div></div>
       <p class="section-sub" style="font-size:.8em">Responde só com o resumo dos cálculos do sistema na data escolhida. Até 10 perguntas por minuto.</p>`;
     document.body.appendChild(btn); document.body.appendChild(p);
@@ -68,6 +71,22 @@
     document.getElementById("copFechar").onclick = () => p.classList.remove("aberto");
     p.querySelectorAll("[data-q]").forEach(b => (b.onclick = () => { document.getElementById("copQ").value = b.dataset.q; perguntar(); }));
     document.getElementById("copEnviar").onclick = () => perguntar();
+    microfone();
+  }
+  // Microfone (Web Speech API, pt-BR): só aparece se o navegador suportar e RECURSOS.voz estiver ligado.
+  function microfone() {
+    const SR = root.SpeechRecognition || root.webkitSpeechRecognition, b = document.getElementById("copMic");
+    if (!SR || !VOZ() || !b) return;
+    b.style.display = ""; let rec = null;
+    b.onclick = () => {
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1;
+      const q = document.getElementById("copQ"); b.textContent = "⏺️"; b.title = "Ouvindo… clique para parar";
+      rec.onresult = e => { q.value = [...e.results].map(r => r[0].transcript).join(" "); if (e.results[e.results.length - 1].isFinal) { rec.stop(); perguntar(); } };
+      rec.onerror = e => { const r = document.getElementById("copResp"); document.getElementById("copSaida").style.display = "block"; r.textContent = "Microfone: " + (e.error === "not-allowed" ? "permissão negada no navegador." : e.error); };
+      rec.onend = () => { rec = null; b.textContent = "🎤"; b.title = "Falar a pergunta"; };
+      rec.start();
+    };
   }
   function atualizarData() { const el = document.getElementById("copData"); if (el && estado) el.textContent = `Dados de ${dbr(estado.D)} (data escolhida no topo).`; }
 
@@ -78,11 +97,11 @@
     if (!root.Store || !root.Store.client) { resp.textContent = "O Copiloto precisa do banco na nuvem (Supabase configurado)."; return null; }
     resp.textContent = "Pensando…"; b.disabled = true;
     try {
-      const { data, error } = await root.Store.client.functions.invoke("copiloto", { body: { pergunta: q, resumo: montarResumo() } });
+      const { data, error } = await root.Store.client.functions.invoke("copiloto", { body: { pergunta: q, resumo: montarResumo(), ...(FERR() && estado ? { modo: "ferramentas", data: estado.D } : {}) } });
       let r = data;
       if (error) { try { r = await error.context.json(); } catch (e) { r = { erro: error.message }; } }
       if (!r || r.erro) { resp.textContent = (r && r.erro) || "Sem resposta."; return r; }
-      resp.textContent = r.resposta; fonte.textContent = r.fonte ? "Fonte: " + r.fonte : "Fonte: (o modelo não indicou)";
+      resp.textContent = r.resposta; fonte.textContent = (r.fonte ? "Fonte: " + r.fonte : "Fonte: (o modelo não indicou)") + (r.ferramentas && r.ferramentas.length ? "  ·  consultou: " + r.ferramentas.map(f => f.nome).join(", ") : "");
       return r;
     } catch (e) { resp.textContent = "Falha ao chamar o Copiloto: " + e.message; return null; } finally { b.disabled = false; }
   }
