@@ -7,7 +7,8 @@
 ## Convenções
 - Os nomes de tabela e de coluna são exatamente os do dossiê (`dic_campos` na planilha). Não renomear.
 - Datas AAAA-MM-DD. Decimal com ponto nos CSV. Valores monetários em R$.
-- Telas novas ficam em arquivo próprio (`js/semana.js`, `js/copiloto.js`, `js/3d-extra.js`) para mexer o mínimo no código da Lígia.
+- Telas novas ficam em arquivo próprio (`js/semana.js`, `js/copiloto.js`, `js/modelo3d.js`) para mexer o mínimo no código da Lígia.
+- Tudo o que o cliente vê deve ser entendido por um leigo: semáforo de cores (verde pronto, azul no ritmo, amarelo atrasado, vermelho segurando a entrega, cinza não começou), frases curtas em português simples e o número técnico sempre com a leitura ao lado.
 - `wwwroot/js/store.js` é a única camada que conhece o banco: lê cada tabela de `pcp` e devolve tudo como texto, igual ao CSV, para `calc.js`.
 - `wwwroot/js/calc.js` contém **todos** os cálculos (funções puras, sem tela). Mudou fórmula → rode `node tests/calc.test.js`.
 - `dados/` tem os CSV **já tratados**. Quem trata é `scripts/tratar_dados.py`; cada correção vai para `dados/_log_tratamento.csv`.
