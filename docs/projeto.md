@@ -86,3 +86,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J16, Copiloto (Edge Function + painel). Falta o secret ANTHROPIC_API_KEY e as 5 perguntas de teste.
 - 25/11/2026: J17, 3D com crítica atrasada em vermelho e equipamentos do dia.
 - 25/11/2026: J18, README e CONTEXTO atualizados (M7 feita).
+- 25/11/2026: J19, correção do clique nas zonas filhas do galpão (achada no teste final).
