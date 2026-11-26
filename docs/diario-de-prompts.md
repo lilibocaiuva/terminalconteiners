@@ -434,3 +434,14 @@ Arquivos por integrante nesta pasta:
   - Só mudaram `index.html` e `login.html`; nenhum cálculo foi tocado. O relatório gerencial (J30) já saía como "Lume Consultoria".
 - **Domínio antigo:** ver a entrada J34.
 - `node tests/calc.test.js` deu "Tudo certo.", conferido por imagem.
+
+### Entrada J34 — Domínio antigo removido, deploy automático documentado e secrets do Gemini (26/11/2026, Claude Code, branch deploy-automatico)
+- **Domínio antigo (onda 2, item 6):** `vercel domains rm pcp-vlt.vercel.app` falhou ("Domain not found"): esse comando só serve para domínios próprios, não para o endereço `.vercel.app` do projeto. A IA usou `vercel alias rm pcp-vlt.vercel.app`, que removeu o endereço; ele passou a responder 404, e `lumeconsultoria.vercel.app` continua com 200. **Cuidado:** a Vercel pode recriar o endereço automático do projeto numa publicação futura. Se voltar, remova em Vercel → Settings → Domains.
+- **Deploy automático (item 7):** `docs/deploy-automatico.md` tem os dois caminhos e o texto da mensagem para a Lígia:
+  - (1) a Lígia instala o app da Vercel só neste repositório, e o Jorge liga o projeto;
+  - (2) um workflow com os segredos `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`, criados pela Lígia.
+  - O `deploy.yml` ficou só no documento: se entrasse no repositório sem os segredos, falharia a cada merge.
+- **Secrets do Gemini (item 8):** o conector do Supabase que a IA usa **não lê nem grava secrets das Edge Functions**, e a IA nunca pede chave no chat. Por isso a troca fica com o Jorge, pelo painel:
+  - criar `GEMINI_API_KEY` com a mesma chave;
+  - apagar `ANTHROPIC_API_KEY` e "PCP IA".
+  - A função já procura `GEMINI_API_KEY` primeiro (J25), então a troca não derruba o Copiloto.
