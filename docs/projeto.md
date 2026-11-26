@@ -95,3 +95,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 25/11/2026: J19, correção do clique nas zonas filhas do galpão (achada no teste final).
 - 25/11/2026: J20, R1 a R12 no site publicado.
 - 25/11/2026: J21 e J22, dossiê e enunciado achados, B1 a B10 e guia de digitação, restrição atualizada vale a última.
+- 25/11/2026: J23, histograma de efetivo no dashboard (R8).

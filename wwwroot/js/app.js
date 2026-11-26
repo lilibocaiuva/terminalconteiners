@@ -121,9 +121,10 @@
     const e = R.EF;
     $("#kpiEf").innerHTML = kpi("Pico de efetivo", e.pico, e.pico > e.limite ? "down" : "up", `limite do canteiro ${e.limite}`) + kpi("Dias acima do limite", e.acima.length, e.acima.length ? "down" : "up", "NR-18 · vivência") +
       kpi("Absenteísmo", pct(e.absenteismo, 1), "neutral", "1 − presente ÷ previsto") + kpi("Hora extra", pct(e.pctHE, 1), "neutral", "HE ÷ (normais + extras)");
-    graf("cE", { type: "bar", data: { labels: e.dias.map(x => dbr(x.d).slice(0, 5)), datasets: [
+    const cfgEf = () => ({ type: "bar", data: { labels: e.dias.map(x => dbr(x.d).slice(0, 5)), datasets: [
       { label: "Previsto", data: e.dias.map(x => x.prev), backgroundColor: "rgba(148,163,184,.5)" }, { label: "Presente", data: e.dias.map(x => x.pres), backgroundColor: "rgba(6,182,212,.8)" },
-      { type: "line", label: `Limite ${e.limite}`, data: e.dias.map(() => e.limite), borderColor: "#ef4444", borderDash: [6, 4], pointRadius: 0 }] }, options: { scales: { x: { ticks: { maxTicksLimit: 14 } } } } });
+      { type: "line", label: `Limite ${e.limite}`, data: e.dias.map(() => e.limite), borderColor: "#ef4444", borderDash: [6, 4], pointRadius: 0 }] }, options: { scales: { x: { ticks: { maxTicksLimit: 14 } } } } }); // R8: o mesmo histograma vai para a tela Efetivo e para o dashboard
+    graf("cE", cfgEf()); graf("cEd", cfgEf()); if ($("#hEd")) $("#hEd").textContent = `Efetivo real × previsto · absenteísmo ${pct(e.absenteismo, 1)} · pico ${e.pico} (limite ${e.limite})`;
     const nome = {}; (T["05_funcoes_mao_de_obra"] || []).forEach(f => { nome[f.funcao] = f.nome_funcao; });
     $("#tFunc").innerHTML = tab(["Função", "Nome", "Previsto (pessoa-dia)", "Presente", "Absenteísmo"], e.porFuncao.map(f => [esc(f.f), esc(nome[f.f] || ""), br(f.prev, 0), br(f.pres, 0), pct(f.abs, 1)]));
   }
