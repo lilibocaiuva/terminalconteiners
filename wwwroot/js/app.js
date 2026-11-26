@@ -365,7 +365,15 @@
     $("#margemDu").value = CFG.MARGEM_DU; $("#margemF03").value = CFG.MARGEM_F03_DU; $("#alertaDu").value = CFG.ALERTA_DU;
     try { T = await Store.carregar(); } catch (e) { return toast("Erro ao ler o banco: " + e.message, "error"); }
     if (!T["03_atividades"] || !T["03_atividades"].length) { toast(st.modo === "nuvem" ? "Banco vazio. Vá em Importar CSV e use 'Carregar dados tratados do repositório'." : "Não achei os CSV em dados/.", "warning"); irPara("importar"); return; }
-    calcular(); desenharTudo(); desenharForm(); desenharRDO();
+    calcular(); desenharTudo(); desenharForm(); desenharRDO(); tempoReal();
+  }
+  // Tempo real: junta os eventos de ~1 s (um RDO grava várias linhas), recarrega uma vez e avisa quem lançou.
+  function tempoReal() {
+    let fila = [], tm = null;
+    Store.assinar(ev => { fila.push(ev); clearTimeout(tm); tm = setTimeout(async () => {
+      const lote = fila; fila = []; if (!ocupado) await recarregar(true);
+      [...new Set(lote.filter(e => e.tipo === "INSERT" && !e.meu).map(e => e.por || "alguém"))].forEach(n => toast(`Novo lançamento de ${n}`, "info"));
+    }, 1000); });
   }
   document.addEventListener("DOMContentLoaded", iniciar);
 })();

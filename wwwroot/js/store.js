@@ -87,7 +87,7 @@
         return { ...o, hash: r.hash, origem: origem === "importacao" ? "IMPORTACAO" : "TELA", lancado_por: quem };
       });
       const { data, error } = await sb.from(pg(tabela)).upsert(lote, { onConflict: "hash", ignoreDuplicates: true }).select("id");
-      if (error) throw new Error(error.message); novos += data.length;
+      if (error) throw new Error(error.message); novos += data.length; lote.forEach(r => meus.add(r.hash));
     }
     return { inseridas: novos, duplicadas: regs.length - novos };
   }
@@ -97,8 +97,17 @@
     }
     const { error } = await sb.from(pg(tabela)).delete().eq("id", linha._id); if (error) throw new Error(error.message);
   }
+  // Tempo real (supabase/realtime.sql): avisa cada inserção/remoção no schema pcp. "meus" guarda o que esta aba gravou, para não avisar a si mesma.
+  const meus = new Set();
+  function assinar(aoMudar) {
+    if (!configurado || !sb) return null;
+    return sb.channel("pcp-lancamentos")
+      .on("postgres_changes", { event: "INSERT", schema: SCHEMA }, p => aoMudar({ tipo: "INSERT", tabela: p.table, por: p.new && p.new.lancado_por, meu: !!(p.new && meus.has(p.new.hash)) }))
+      .on("postgres_changes", { event: "DELETE", schema: SCHEMA }, p => aoMudar({ tipo: "DELETE", tabela: p.table }))
+      .subscribe();
+  }
   async function dadosDoRepositorio(t) { const r = await fetch(`dados/${t}.csv`); return r.ok ? root.CSV.toObjects(await r.text()) : []; }
 
   root.Store = { TABELAS, configurado, iniciar, sair, carregar, adicionar, remover, dadosDoRepositorio, hashRow, get usuario() { return usuario; }, get client() { return sb; },
-    EQUIPE, get nome() { return nome; }, set nome(n) { n = String(n || "").normalize("NFC"); nome = EQUIPE.includes(n) ? n : ""; try { localStorage.setItem(LS_NOME, nome); } catch (e) { /* sem storage: vale só nesta aba */ } } };
+    assinar, EQUIPE, get nome() { return nome; }, set nome(n) { n = String(n || "").normalize("NFC"); nome = EQUIPE.includes(n) ? n : ""; try { localStorage.setItem(LS_NOME, nome); } catch (e) { /* sem storage: vale só nesta aba */ } } };
 })(window);

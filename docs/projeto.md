@@ -22,6 +22,7 @@
 | Caderno (M1, M3, M4) | ✅ M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE de 30,8% e M4 por fase em 16/10. |
 | 3D (R12) | ✅ Zonas coloridas pelo avanço, controle de data e clique que lista as atividades (conferido no site publicado). |
 | Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
+| Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
 | Repositório | ✅ PRs #1 a #9 mesclados na `main`. |
 
 ## 2. Decisões tomadas (e por quê)
@@ -80,3 +81,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 ## 6. Histórico deste arquivo
 - 25/11/2026: criado (J12), com o estado depois da carga da base e da troca de endereço.
 - 25/11/2026: J13, nome de quem lança (M1 feita).
+- 25/11/2026: J14, tempo real (Supabase Realtime).
