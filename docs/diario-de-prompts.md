@@ -122,3 +122,17 @@ Arquivos por integrante nesta pasta:
   - a linha de teste foi removida;
   - `node tests/calc.test.js` deu "Tudo certo.".
 - **Cuidado registrado:** a política pedida também bloqueia a importação sem login. O botão "Carregar dados tratados do repositório" e a tela Importar CSV passam a dar erro para visitante. A base já está carregada, mas o R1 (importar CSV) precisa de atenção no teste final.
+
+### Entrada J14 — Tempo real (25/11/2026, Claude Code, branch tempo-real)
+- **Pedido do Jorge:** Supabase Realtime nas tabelas do `pcp`. Quando chegar um lançamento, recarregar os dados e mostrar "Novo lançamento de <nome>". Testar com duas abas.
+- **O que a IA fez:**
+  - `supabase/realtime.sql`: aplicado como migração. Acrescenta as 30 tabelas do `pcp` à publicação `supabase_realtime`, sem criar tabela e sem tocar em `public` ou `ceramica`.
+  - `store.js`: função `assinar()`, que ouve INSERT e DELETE no schema e marca o que a própria aba gravou.
+  - `app.js`: junta os eventos de cerca de 1 s (um RDO grava várias linhas), recarrega uma vez e mostra um aviso por pessoa.
+- **Teste com duas abas, contra o banco real:**
+  - a aba B lançou uma restrição como "Caíque";
+  - a aba A mostrou "Novo lançamento de Caíque" e recarregou;
+  - a aba B não avisou a si mesma;
+  - a linha de teste foi removida e a aba A recarregou de novo;
+  - `node tests/calc.test.js` deu "Tudo certo.".
+- **Decisão da IA:** a remoção também recarrega a tela, mas sem aviso, porque o evento de remoção não traz o nome de quem removeu.
