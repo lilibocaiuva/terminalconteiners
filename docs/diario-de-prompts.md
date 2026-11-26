@@ -530,3 +530,20 @@ Arquivos por integrante nesta pasta:
   - Com `?recursos=0`: sem service worker, sem manifest e o resto do site normal.
 - **O que a IA não previu:** a fila fica no aparelho, e não na aba. A 1ª linha foi enviada pela **outra aba** (que estava com internet) logo que entrou na fila. O comportamento está certo (é o mesmo aparelho) e o hash impede o envio duplicado, mas o teste mostrou "pendente (1)" em vez de "(2)". Ficou anotado aqui.
 - **Limite honesto:** a internet foi simulada no navegador (navigator.onLine e fetch). Falta o teste no celular de verdade, em modo avião (fica com o Jorge).
+
+### Entrada J39 — Onda 3, item 3: alertas automáticos (boletim diário + sino) (26/11/2026, Claude Code)
+- **O que a IA fez (chave `RECURSOS.sino`):**
+  - `supabase/boletim-diario.sql` (idempotente, sem drop): tabela `pcp.boletim_diario` (data única, `dados_ate`, `resumo` jsonb, `texto`, `email_enviado`), leitura para anon, escrita só da função. Ativa `pg_cron` e `pg_net` (não estavam ligadas no projeto) e agenda `pcp-boletim-diario` em `0 10 * * 1-5` (7h de Brasília, dias úteis).
+  - Edge Function `boletim-diario`: lê as 30 tabelas com a service_role (variável padrão do servidor, nunca no site nem no repositório) e monta o boletim com o **calc.js do site publicado** (baixado de `lumeconsultoria.vercel.app/js/calc.js` a cada execução; reserva: GitHub). Nenhuma fórmula foi reescrita nem copiada. A montagem do texto fica em `boletim.js`, sem IA.
+  - Conteúdo: pedidos vencidos e que vencem em 7 dias, PPC da última semana, dias com efetivo acima de 185, preventivas vencidas e controles do dossiê que não batem.
+  - E-mail: só com os secrets `RESEND_API_KEY` e `RESEND_TO`. Sem eles, a função responde "e-mail não configurado", sem erro. No máximo um e-mail por dia.
+  - `js/sino.js`: sino 🔔 no topo, com número vermelho (pontos de atenção), o boletim de hoje em blocos, o histórico por dia e o botão "Gerar agora".
+- **Teste:**
+  - função chamada à mão → `ok`, boletim de 26/11 com dados até 06/11: 3 pedidos vencidos (PC0076, PC0052, PC0061), 10 vencendo em 7 dias, PPC da S45 em 75% (meta 80%), pico de 81 pessoas, nenhuma preventiva vencida, controles conferem;
+  - o mesmo resultado no teste local (Node, mesmo calc.js);
+  - chamada pelo `pg_net`, como o cron fará → resposta 200;
+  - sino com "4" e o boletim; com `?recursos=0` o sino some.
+- **O que a IA errou e como foi corrigido:** a 1ª chamada deu "permission denied for table boletim_diario". A IA tinha liberado leitura para anon e esquecido a escrita da service_role. Correção: `grant select, insert, update ... to service_role`, registrado no mesmo .sql.
+- **Decisões da IA para o Jorge revisar:**
+  - "dados até" é o último dia com RDO lançado. Por isso hoje o boletim fala de 06/11: a semana de campo ainda não foi digitada.
+  - O agendamento roda mesmo com o sino desligado. Ele só grava na tabela do boletim. Para parar: `select cron.unschedule('pcp-boletim-diario');`.
