@@ -19,7 +19,7 @@
   let nome = (() => { try { const n = localStorage.getItem(LS_NOME); return EQUIPE.includes(n) ? n : ""; } catch (e) { return ""; } })();
   const SCHEMA = C.SUPABASE_SCHEMA || "pcp";
   const pg = t => t.replace(/^\d\d_/, "");                 // 15_rdo_mao_de_obra -> rdo_mao_de_obra
-  const CTRL = ["id", "origem", "lancado_por", "lancado_em", "hash"];
+  const CTRL = ["id", "origem", "lancado_por", "lancado_em", "hash", "assistido_ia"]; // assistido_ia: onda 3 (supabase/assistido-ia.sql)
   const paraTexto = v => (v == null ? "" : String(v));       // o motor de cálculo (calc.js) lê tudo como texto, igual ao CSV
   const paraBanco = v => (v == null || String(v).trim() === "" ? null : v); // vazio vira NULL (colunas date/numeric)
 
@@ -91,6 +91,19 @@
     }
     return { inseridas: novos, duplicadas: regs.length - novos };
   }
+  // Onda 3 (boletim por foto): igual ao adicionar() manual, mas marca assistido_ia = true. O hash é o mesmo da linha digitada,
+  // então uma linha lida da foto e a mesma linha digitada não entram duas vezes. Sem banco (demonstração), grava como o adicionar().
+  async function adicionarAssistido(tabela, linhas) {
+    if (!configurado) return adicionar(tabela, linhas, "manual");
+    if (!nome) throw new Error('Escolha "Seu nome" no topo da tela de Lançamentos antes de gravar.');
+    let novos = 0; const regs = linhas.map(d => { const c = {}; Object.keys(d).filter(k => !k.startsWith("_")).forEach(k => { c[k] = d[k]; }); return { c, hash: hashRow(c) }; });
+    for (let i = 0; i < regs.length; i += 400) {
+      const lote = regs.slice(i, i + 400).map(r => { const o = {}; Object.keys(r.c).forEach(k => { o[k] = paraBanco(r.c[k]); }); return { ...o, hash: r.hash, origem: "TELA", lancado_por: nome, assistido_ia: true }; });
+      const { data, error } = await sb.from(pg(tabela)).upsert(lote, { onConflict: "hash", ignoreDuplicates: true }).select("id");
+      if (error) throw new Error(error.message); novos += data.length; lote.forEach(r => meus.add(r.hash));
+    }
+    return { inseridas: novos, duplicadas: regs.length - novos };
+  }
   async function remover(tabela, linha) {
     if (!configurado) {
       const loc = lerLocal(); loc[tabela] = (loc[tabela] || []).filter(x => x.h !== linha._key); memoria[tabela] = loc[tabela]; gravarLocal(loc); return;
@@ -108,6 +121,6 @@
   }
   async function dadosDoRepositorio(t) { const r = await fetch(`dados/${t}.csv`); return r.ok ? root.CSV.toObjects(await r.text()) : []; }
 
-  root.Store = { TABELAS, configurado, iniciar, sair, carregar, adicionar, remover, dadosDoRepositorio, hashRow, get usuario() { return usuario; }, get client() { return sb; },
+  root.Store = { TABELAS, configurado, iniciar, sair, carregar, adicionar, adicionarAssistido, remover, dadosDoRepositorio, hashRow, get usuario() { return usuario; }, get client() { return sb; },
     assinar, EQUIPE, get nome() { return nome; }, set nome(n) { n = String(n || "").normalize("NFC"); nome = EQUIPE.includes(n) ? n : ""; try { localStorage.setItem(LS_NOME, nome); } catch (e) { /* sem storage: vale só nesta aba */ } } };
 })(window);

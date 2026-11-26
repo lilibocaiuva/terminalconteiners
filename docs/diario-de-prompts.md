@@ -492,3 +492,28 @@ Arquivos por integrante nesta pasta:
   3. mandar à Lígia a mensagem de `docs/deploy-automatico.md`, se o grupo quiser publicação automática;
   4. decidir na defesa como apresentar o S2: ele não cabe no canteiro de 185 pessoas;
   5. remover `pcp-vlt.vercel.app` em Vercel → Settings → Domains. Até lá, cada publicação recria o endereço antigo.
+
+### Entrada J37 — Onda 3, item 1: boletim por foto (26/11/2026, Claude Code)
+- **Prompt do Jorge (onda 3):** "Rode esse prompt abaixo e depois liste essas e as demais correções e etapas necessárias. Eu vou dormir". Regras do Jorge: uma branch e um PR por item, testes e CI antes de cada merge, não alterar funções da Lígia, cada recurso atrás de uma chave em `config.js`, republicar a cada merge, chaves só nos secrets do Supabase.
+- **Chaves (PR #35):** `window.RECURSOS` em `config.js` (fotoBoletim, pwa, sino, copilotoFerramentas, voz, modoApresentacao). Atalho para a apresentação: `?recursos=0` desliga tudo e `?recursos=1` religa (fica guardado no navegador).
+- **O que a IA fez:**
+  - `supabase/assistido-ia.sql`: coluna `assistido_ia boolean not null default false` nas tabelas 15 a 24 (idempotente, sem drop). Aplicada no banco.
+  - Edge Function `ler-boletim` (Gemini com imagem, mesmo secret do Copiloto). A resposta é conferida contra o dicionário das tabelas 15 a 24: tabela ou campo desconhecido é descartado, data vira AAAA-MM-DD, número vira número, opção fora da lista fica com confiança 0.
+  - `js/foto.js`: botão "📷 Ler boletim por foto" em Lançamentos. Os formulários abrem preenchidos, com os campos duvidosos em **amarelo**. Só grava depois de "Seu nome" e "Gravar". Grava com `lancado_por` = nome e `assistido_ia` = true, por uma função nova `Store.adicionarAssistido`, com o mesmo hash da linha digitada.
+  - Em `store.js`, só dois acréscimos: `assistido_ia` na lista de colunas de controle e a função nova. Em `app.js`, um acréscimo: `window.APP` (leitura de T, M e D para os módulos novos).
+- **Teste com "fotos" do B2 e do B9** (imagens geradas a partir das tabelas transcritas do dossiê; o B2 sem os 9 equipamentos, que não estão transcritos):
+
+| Boletim | Campos certos | Errados | Linhas lidas | Observação |
+|---|---:|---:|---:|---|
+| B2 (1ª leitura) | — | — | — | A IA não devolveu JSON válido |
+| B2 (depois da correção) | 54 de 56 | 2 | 8 de 8 | Trocou a observação "Hora extra autorizada" da linha A09 para a A23 |
+| B9 (1ª leitura) | 173 de 175 | 2 | 25 de 25 | L00345 lido com EAP 1.5.1 e A23 (era 1.3.1 e A09) |
+| B9 (2ª leitura) | 125 de 175 | 50 | 25 de 25 | Juntou EAP e atividade na mesma coluna ("1.3.2 A10"); todas as linhas ficaram amarelas |
+
+- **O que a IA errou e como foi corrigido:**
+  1. Na 1ª leitura do B2, a resposta não veio em JSON válido. Correção: a função extrai o JSON do texto e tenta de novo sem raciocínio.
+  2. O Gemini respondeu 503 (sobrecarregado) e 429 (cota) várias vezes no teste. Correção: modelo reserva `gemini-2.5-flash-lite` (secret opcional `GEMINI_MODEL_RESERVA`).
+  3. As horas perdidas vazias travavam a gravação ("obrigatório"). Correção: o campo recebe o mesmo padrão do formulário manual (0), em amarelo.
+  4. EAP e atividade juntas na mesma coluna (2ª leitura do B9). Correção na tela: se o valor não existe na lista, mas um pedaço dele existe, usa o pedaço; a EAP, o encarregado, a unidade e a zona vêm da atividade, como no formulário manual. Tudo em amarelo.
+- **Lição:** a mesma foto deu 99% de acerto numa leitura e 71% na seguinte. Por isso a revisão humana é obrigatória e o recurso **não** serve para digitar B1 a B10.
+- **Teste de gravação:** uma linha do B2 com a data trocada para 20/11 (fora da semana de campo) foi gravada como Jorge, com `assistido_ia` = true (id 461) e apagada em seguida. Com `?recursos=0`, o botão some e o resto de Lançamentos funciona.

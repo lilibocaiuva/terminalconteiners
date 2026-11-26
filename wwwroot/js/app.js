@@ -309,5 +309,7 @@
       [...new Set(lote.filter(e => e.tipo === "INSERT" && !e.meu).map(e => e.por || "alguém"))].forEach(n => toast(`Novo lançamento de ${n}`, "info"));
     }, 1000); });
   }
+  // Onda 3: acesso de leitura para os módulos novos (foto.js, offline.js, apresentacao.js), sem mexer nas funções acima.
+  window.APP = { get T() { return T; }, get M() { return M; }, get D() { return D; }, get R() { return R; }, recarregar, toast, irPara };
   document.addEventListener("DOMContentLoaded", iniciar);
 })();
