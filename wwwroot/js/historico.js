@@ -28,9 +28,9 @@
     const fp = $("#histPessoa") ? $("#histPessoa").value : "", ft = $("#histTabela") ? $("#histTabela").value : "";
     const vis = linhas.filter(l => (!fp || (l.lancado_por || "—") === fp) && (!ft || l.tabela === ft));
     const porPessoa = {}; linhas.filter(l => l.operacao === "INSERT").forEach(l => { const p = l.lancado_por || "—"; porPessoa[p] = (porPessoa[p] || 0) + 1; });
-    box.innerHTML = `<div class="leigo"><h3>Em resumo</h3><div class="leigo-grade">` +
-      Object.entries(porPessoa).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<div class="leigo-bloco" style="border-left-color:#3b82f6"><div class="tit">👤 ${esc(p)}</div><div class="val" style="color:#3b82f6">${n}</div><div class="txt">lançamento(s) feitos pela tela</div></div>`).join("") +
-      (Object.keys(porPessoa).length ? "" : `<div class="leigo-bloco" style="border-left-color:#94a3b8"><div class="txt">Nenhum lançamento registrado ainda. Tudo o que for lançado ou removido a partir de agora aparece aqui.</div></div>`) + `</div></div>` +
+    box.innerHTML = `<div class="leigo"><h3>Por pessoa</h3><div class="leigo-grade">` +
+      Object.entries(porPessoa).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<div class="leigo-bloco tom-azul"><div class="tit"><i data-lucide="user"></i> ${esc(p)}</div><div class="val">${n}</div><div class="txt">apontamento(s) feitos pela tela</div></div>`).join("") +
+      (Object.keys(porPessoa).length ? "" : `<div class="leigo-bloco"><div class="txt">Nenhum apontamento registrado ainda. Tudo o que for lançado ou removido a partir de agora aparece aqui.</div></div>`) + `</div></div>` +
       `<div class="card glass"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
         <label>Pessoa <select id="histPessoa" class="select-input"><option value="">todas</option>${pessoas.map(p => `<option${p === fp ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></label>
         <label>Tabela <select id="histTabela" class="select-input"><option value="">todas</option>${tabelas.map(t => `<option value="${esc(t)}"${t === ft ? " selected" : ""}>${esc(nome(t))}</option>`).join("")}</select></label>

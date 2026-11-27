@@ -38,10 +38,10 @@
   function montarPainel() {
     const sec = $("#section-lancar"); if (!sec || $("#fotoCard")) return;
     estilo();
-    const btn = document.createElement("button"); btn.className = "btn btn-primary"; btn.id = "fotoBtn"; btn.textContent = "📷 Ler boletim por foto";
+    const btn = document.createElement("button"); btn.className = "btn btn-primary"; btn.id = "fotoBtn"; btn.innerHTML = '<i data-lucide="camera"></i>Ler boletim por foto';
     btn.style.marginLeft = "12px"; const cab = sec.querySelector(".section-header"); cab.appendChild(btn);
     const card = document.createElement("div"); card.className = "card glass"; card.id = "fotoCard"; card.style.cssText = "margin-bottom:16px;display:none";
-    card.innerHTML = `<div class="card-header"><h3>📷 Ler boletim por foto</h3></div>
+    card.innerHTML = `<div class="card-header"><h3>Ler boletim por foto</h3></div>
       <div class="leigo" style="margin-bottom:10px"><div class="leigo-grade">
         <div class="leigo-bloco" style="border-left-color:#3b82f6"><div class="tit">1. Foto</div><div class="txt">Tire a foto do boletim reto e com boa luz.</div></div>
         <div class="leigo-bloco" style="border-left-color:#f59e0b"><div class="tit">2. Revise</div><div class="txt">A IA preenche os campos. Os <b>amarelos</b> são os que ela teve dúvida: confira.</div></div>
@@ -101,7 +101,7 @@
           const v = l.valores[c.k] == null ? "" : l.valores[c.k], conf = l.confianca[c.k], ref = validosRef(c);
           const duvida = (v !== "" && conf < LIMIAR) || (v !== "" && ref && !ref.has(String(v))) || (v === "" && !c.opc && !c.auto && !c.de && !(c.def != null));
           return `<div><label>${esc(c.k)}${c.opc ? " (opcional)" : ""}</label><input class="select-input${duvida ? " ia-duvida" : ""}" data-i="${i}" data-k="${esc(c.k)}" value="${esc(v)}"${c.t === "date" ? ' placeholder="AAAA-MM-DD"' : ""}${c.opts ? ` list="fotoOp_${esc(c.k)}"` : ""} title="confiança da leitura: ${Math.round(100 * (conf || 0))}%"></div>`;
-        }).join("")}</div>${erros ? `<div class="foto-err">⚠ ${esc(erros)}</div>` : ""}</div>`;
+        }).join("")}</div>${erros ? `<div class="foto-err">${esc(erros)}</div>` : ""}</div>`;
     }).join("") +
       [...new Set(linhas.flatMap(l => FM.FORMS[l.tabela].campos.filter(c => c.opts)))].map(c => `<datalist id="fotoOp_${esc(c.k)}">${c.opts.filter(Boolean).map(o => `<option value="${esc(o)}">`).join("")}</datalist>`).join("") +
       (data && data.descartes && data.descartes.length ? `<p class="section-sub">Ignorado por não existir no dicionário: ${esc(data.descartes.join(", "))}</p>` : "") +
