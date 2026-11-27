@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
   const COR = { verde: "#16a34a", azul: "#3b82f6", amarelo: "#f59e0b", vermelho: "#dc2626" };
-  const ICONE = { verde: "circle-check", azul: "info", amarelo: "triangle-alert", vermelho: "octagon-alert" }; // ícones Lucide
+  const ICONE = { verde: "✅", azul: "🔵", amarelo: "⚠️", vermelho: "⛔" };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = v => (isFinite(v) ? Math.round(100 * v) + "%" : "–");
   const mil = v => (isFinite(v) ? "R$ " + (Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + " milhões" : Math.round(v / 1e3).toLocaleString("pt-BR") + " mil") : "–");
@@ -23,12 +23,12 @@
       .leigo-bloco .txt{font-size:.95rem;line-height:1.4}`;
     document.head.appendChild(s);
   }
-  const bloco = (cor, titulo, valor, frase) => `<div class="leigo-bloco tom-${cor}"><div class="tit"><i data-lucide="${ICONE[cor]}"></i> ${esc(titulo)}</div><div class="val">${esc(valor)}</div><div class="txt">${frase}</div></div>`;
+  const bloco = (cor, titulo, valor, frase) => `<div class="leigo-bloco" style="border-left-color:${COR[cor]}"><div class="tit">${ICONE[cor]} ${esc(titulo)}</div><div class="val" style="color:${COR[cor]}">${esc(valor)}</div><div class="txt">${frase}</div></div>`;
   function por(secao, blocos) {
     const sec = document.getElementById("section-" + secao); if (!sec) return;
     let box = sec.querySelector(".leigo");
     if (!box) { box = document.createElement("div"); box.className = "leigo"; const cab = sec.querySelector(".section-header"); cab ? cab.after(box) : sec.prepend(box); }
-    box.innerHTML = `<h3>Resumo para a diretoria</h3><div class="leigo-grade">${blocos.join("")}</div>`;
+    box.innerHTML = `<h3>Em resumo</h3><div class="leigo-grade">${blocos.join("")}</div>`;
   }
 
   function desenhar({ R, D, M }) {

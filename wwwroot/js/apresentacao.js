@@ -44,23 +44,23 @@
   function montar() {
     const tema = $("#themeToggle"); if (!tema || $("#aprBtn")) return;
     estilo();
-    const b = document.createElement("button"); b.className = "navbar-btn"; b.id = "aprBtn"; b.title = "Modo apresentação (roteiro dos 4 minutos)"; b.innerHTML = '<i data-lucide="presentation"></i>'; b.setAttribute("aria-label", "Modo apresentação");
+    const b = document.createElement("button"); b.className = "navbar-btn"; b.id = "aprBtn"; b.title = "Modo apresentação (roteiro dos 4 minutos)"; b.innerHTML = '<span style="font-size:17px">🎬</span>';
     tema.parentNode.insertBefore(b, tema);
     const p = document.createElement("div"); p.id = "aprPainel"; document.body.appendChild(p);
     b.onclick = () => { if (!inicioSessao) inicioSessao = new Date(Date.now() - 60e3).toISOString(); p.style.display = p.style.display === "none" || !p.style.display ? "block" : "none"; desenhar(); };
   }
   function desenhar(log) {
     const p = $("#aprPainel"), s = PASSOS[passo];
-    p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="display:inline-flex;align-items:center;gap:6px"><i data-lucide="presentation"></i>Modo apresentação</b><button class="btn btn-ghost btn-xs" id="aprFechar" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+    p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>🎬 Modo apresentação</b><button class="btn btn-ghost btn-xs" id="aprFechar">✕</button></div>
       <div class="apr-passos">${PASSOS.map((_, i) => `<span class="${i < passo ? "ok" : i === passo ? "at" : ""}"></span>`).join("")}</div>
       <div style="font-size:18px;font-weight:800;margin:4px 0">${esc(s.t)}</div><div style="font-size:14px;line-height:1.5">${esc(s.txt)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-        <button class="btn btn-ghost btn-xs" id="aprAnt"${passo ? "" : " disabled"}><i data-lucide="chevron-left"></i>Voltar</button>
-        <button class="btn btn-primary btn-xs" id="aprIr">${passo === 5 ? "<i data-lucide='trash-2'></i>Remover apontamentos desta sessão" : "Mostrar na tela"}</button>
+        <button class="btn btn-ghost btn-xs" id="aprAnt"${passo ? "" : " disabled"}>◀ Voltar</button>
+        <button class="btn btn-primary btn-xs" id="aprIr">${passo === 5 ? "🗑️ Remover lançamentos desta sessão" : "Mostrar na tela"}</button>
         ${(s.extra || []).map((x, i) => `<button class="btn btn-ghost btn-xs" data-extra="${i}">${esc(x[0])}</button>`).join("")}
-        <button class="btn btn-ghost btn-xs" id="aprProx"${passo === PASSOS.length - 1 ? " disabled" : ""}>Próximo<i data-lucide="chevron-right"></i></button></div>
+        <button class="btn btn-ghost btn-xs" id="aprProx"${passo === PASSOS.length - 1 ? " disabled" : ""}>Próximo ▶</button></div>
       <hr style="border:none;border-top:1px solid rgba(133,153,181,.25);margin:12px 0 8px">
-      <button class="btn btn-ghost btn-xs" id="aprEnsaio" title="Lança um boletim fictício marcado como teste, mostra o painel mudando e remove em seguida"><i data-lucide="flask-conical"></i>Ensaio (lança e remove um boletim de teste)</button>
+      <button class="btn btn-ghost btn-xs" id="aprEnsaio" title="Lança um boletim fictício marcado como teste, mostra o painel mudando e remove em seguida">🧪 Ensaio (lança e remove um boletim de teste)</button>
       <div class="apr-log" id="aprLog">${log || ""}</div>`;
     $("#aprFechar").onclick = () => { p.style.display = "none"; };
     $("#aprAnt").onclick = () => { passo = Math.max(0, passo - 1); desenhar(); PASSOS[passo].ir(); };
@@ -89,7 +89,7 @@
       const { data, error } = await S.client.from(t).delete().in("id", ids).eq("origem", "TELA").select("id");
       if (error) escreve("Erro em " + t + ": " + esc(error.message)); else n += data.length;
     }
-    escreve(`${n} apontamento(s) removido(s).`);
+    escreve(`✅ ${n} lançamento(s) removido(s).`);
     if (root.APP) await root.APP.recarregar(true);
   }
 
@@ -105,7 +105,7 @@
     try {
       const antes = hh(); escreve(`1/4 Homens-hora até ${D.split("-").reverse().join("/")} antes: <b>${antes.toLocaleString("pt-BR")}</b>`);
       const a1 = await S.adicionar("15_rdo_mao_de_obra", [mo], "manual"), a2 = await S.adicionar("16_rdo_producao", [pr], "manual");
-      if (a1.pendente || a2.pendente) { escreve("Sem internet: o ensaio ficou na fila. Remova depois, com internet."); return; }
+      if (a1.pendente || a2.pendente) { escreve("⚠️ Sem internet: o ensaio ficou na fila. Remova depois, com internet."); return; }
       escreve(`2/4 Lançado (${a1.inseridas + a2.inseridas} linha(s) de teste, marcadas "ENSAIO — remover").`);
       await A.recarregar(true); A.irPara("dashboard");
       escreve(`3/4 Painel recalculado: homens-hora agora <b>${hh().toLocaleString("pt-BR")}</b> (+${(hh() - antes).toLocaleString("pt-BR")}).`);
@@ -114,7 +114,7 @@
       const r2 = await S.client.from("rdo_producao").delete().eq("hash", h2).eq("origem", "TELA").select("id");
       if (r1.error || r2.error) throw new Error((r1.error || r2.error).message);
       await A.recarregar(true);
-      const fim = hh(); escreve(`4/4 Removido (${(r1.data || []).length + (r2.data || []).length} linha(s)). Homens-hora de volta a <b>${fim.toLocaleString("pt-BR")}</b> ${Math.abs(fim - antes) < 0.01 ? "· base igual à de antes" : "· diferente: confira"}.`);
+      const fim = hh(); escreve(`4/4 Removido (${(r1.data || []).length + (r2.data || []).length} linha(s)). Homens-hora de volta a <b>${fim.toLocaleString("pt-BR")}</b> ${Math.abs(fim - antes) < 0.01 ? "✅ base igual à de antes" : "⚠️ diferente: confira"}.`);
     } catch (e) { escreve("Erro no ensaio: " + esc(e.message) + ". Use o passo f) para limpar."); }
     finally { btn.disabled = false; }
   }

@@ -14,12 +14,12 @@
 
   // Semáforo: a mesma cor na cena, na barra lateral e na legenda.
   const SIT = {
-    critica: { cor: 0xdc2626, css: "#dc2626", icone: '<span class="sit-dot" style="background:#dc2626"></span>', nome: "Atrasada e segurando a entrega", curto: "segura a entrega", ordem: 0 },
-    atrasada: { cor: 0xf59e0b, css: "#f59e0b", icone: '<span class="sit-dot" style="background:#f59e0b"></span>', nome: "Atrasada", curto: "atrasada", ordem: 1 },
-    andamento: { cor: 0x3b82f6, css: "#3b82f6", icone: '<span class="sit-dot" style="background:#3b82f6"></span>', nome: "Em obra, no ritmo", curto: "no ritmo", ordem: 2 },
-    naoComecou: { cor: 0x94a3b8, css: "#94a3b8", icone: '<span class="sit-dot" style="background:#94a3b8"></span>', nome: "Ainda não começou (nem deveria)", curto: "não começou", ordem: 3 },
-    pronta: { cor: 0x16a34a, css: "#16a34a", icone: '<span class="sit-dot" style="background:#16a34a"></span>', nome: "Pronta", curto: "pronta", ordem: 4 },
-    semObra: { cor: 0x64748b, css: "#64748b", icone: '<span class="sit-dot" style="background:#64748b"></span>', nome: "Sem obra prevista nesta área", curto: "sem obra", ordem: 5 }
+    critica: { cor: 0xdc2626, css: "#dc2626", icone: "⛔", nome: "Atrasada e segurando a entrega", curto: "segura a entrega", ordem: 0 },
+    atrasada: { cor: 0xf59e0b, css: "#f59e0b", icone: "⚠️", nome: "Atrasada", curto: "atrasada", ordem: 1 },
+    andamento: { cor: 0x3b82f6, css: "#3b82f6", icone: "🔨", nome: "Em obra, no ritmo", curto: "no ritmo", ordem: 2 },
+    naoComecou: { cor: 0x94a3b8, css: "#94a3b8", icone: "⏳", nome: "Ainda não começou (nem deveria)", curto: "não começou", ordem: 3 },
+    pronta: { cor: 0x16a34a, css: "#16a34a", icone: "✅", nome: "Pronta", curto: "pronta", ordem: 4 },
+    semObra: { cor: 0x64748b, css: "#64748b", icone: "▫️", nome: "Sem obra prevista nesta área", curto: "sem obra", ordem: 5 }
   };
   const FOLGA_RITMO = 0.05; // até 5 pontos abaixo do previsto ainda conta como "no ritmo"
 
@@ -139,7 +139,7 @@
       const tip = $("#tip3");
       if (th.mouse && !arr) {
         const s = zonaSob();
-        if (s && s.equip) { const q = s.equip; tip.style.display = "block"; tip.innerHTML = `<b>${esc(q.id)}</b> · ${esc(q.descricao)}<br>${esc(q.frase)}`; }
+        if (s && s.equip) { const q = s.equip; tip.style.display = "block"; tip.innerHTML = `🚜 <b>${esc(q.id)}</b> · ${esc(q.descricao)}<br>${esc(q.frase)}`; }
         else if (s && s.zona && th.info[s.alvoInfo]) { const i = th.info[s.alvoInfo]; tip.style.display = "block"; tip.innerHTML = `${SIT[i.sit].icone} <b>${esc(i.nome)}</b><br>${esc(i.frase)}<br><small>clique para ver as atividades</small>`; }
         else tip.style.display = "none";
         if (tip.style.display === "block") { tip.style.left = Math.min(th.mouse[0] + 14, W - 260) + "px"; tip.style.top = Math.min(th.mouse[1] + 14, H - 90) + "px"; }
@@ -181,7 +181,7 @@
       o.mesh.scale.y = tem ? Math.max(0.15, vis * (0.06 + 0.94 * z.av)) : vis;
       o.contorno.scale.y = tem ? Math.max(0.15, vis * (0.06 + 0.94 * z.plan)) : vis;
       o.rotVisivel = false; // sem textos fixos sobre a cena: só a área clicada ganha etiqueta (o resto fica na dica e no painel)
-      o.rot.style.borderLeftColor = SIT[sit].css; o.rot.textContent = `${o.nome.split(" (")[0]} · ${pct(z.av)}`;
+      o.rot.style.borderLeftColor = SIT[sit].css; o.rot.textContent = `${SIT[sit].icone} ${o.nome.split(" (")[0]} · ${pct(z.av)}`;
     });
     // áreas dentro de uma edificação, sem obra própria, mostram a situação da edificação (ex.: DES, OVA e ACS dentro do Galpão)
     Object.values(th.zonas).forEach(o => { if (o.pai && th.zonas[o.pai] && th.zonas[o.pai].edif && o.sit === "semObra" && th.zonas[o.pai].sit) {
@@ -217,11 +217,11 @@
       `<div class="m3-geral" title="Barra = quanto está pronto; traço branco = quanto deveria estar"><i style="width:${(100 * E.avancoReal).toFixed(1)}%;background:${corGeral}"></i><em style="left:calc(${(100 * E.avancoPlan).toFixed(1)}% - 1px)"></em></div>` +
       `<small>Barra colorida = o que já está pronto · traço branco = onde deveria estar.</small><br>` +
       (seguram.length ? `${SIT.critica.icone} <b>O que está segurando a entrega:</b> ${seguram.map(i => esc(i.nome.split(" (")[0])).join(", ")}. ` : "") +
-      (PV.dataFim ? `<b>Previsão de entrega:</b> ${dbr(PV.dataFim)}` + (PV.atrasoContrato > 0 ? ` — <b>${PV.atrasoContrato} dias úteis depois do prazo do contrato</b>.` : " — dentro do prazo do contrato.") : "");
-    $("#m3Legenda").innerHTML = ["critica", "atrasada", "andamento", "naoComecou", "pronta"].map(k => `<span><i style="background:${SIT[k].css}"></i>${SIT[k].nome}${contagem[k] ? ` <b>(${contagem[k]})</b>` : ""}</span>`).join("") +
-      `<span><i style="background:transparent;border:1px dashed #fff"></i>Contorno = altura prevista</span><span title="Luz verde = trabalhando · cinza = parada · vermelha = em manutenção"><i style="background:#22c55e;border-radius:50%"></i>Máquina trabalhando no dia</span>`;
+      (PV.dataFim ? `📅 <b>Previsão de entrega:</b> ${dbr(PV.dataFim)}` + (PV.atrasoContrato > 0 ? ` — <b>${PV.atrasoContrato} dias úteis depois do prazo do contrato</b>.` : " — dentro do prazo do contrato.") : "");
+    $("#m3Legenda").innerHTML = ["critica", "atrasada", "andamento", "naoComecou", "pronta"].map(k => `<span><i style="background:${SIT[k].css}"></i>${SIT[k].icone} ${SIT[k].nome}${contagem[k] ? ` <b>(${contagem[k]})</b>` : ""}</span>`).join("") +
+      `<span>⬜ contorno branco = até onde deveria ter subido</span><span>👆 passe o mouse ou clique numa área para ver o nome e o andamento</span><span>🚜 máquinas trabalhando no dia (luz verde = trabalhando, cinza = parada, vermelha = em manutenção)</span>`;
     const itens = Object.values(th.info).filter(i => i.sit !== "semObra" && !(th.zonas[i.id] && th.zonas[i.id].dentroEdif && !i.atividades.length)).sort((a, b) => SIT[a.sit].ordem - SIT[b.sit].ordem || (a.av || 0) - (b.av || 0));
-    $("#m3Lista").innerHTML = `<div style="font-weight:700;margin:2px 2px 4px">Áreas <small style="font-weight:400;opacity:.75">· clique para ver as atividades</small></div>` +
+    $("#m3Lista").innerHTML = `<div style="font-weight:700;margin:2px 2px 4px">Andamento por área <small style="font-weight:400;opacity:.75">(clique para ver as atividades)</small></div>` +
       itens.map(i => `<div class="m3-item${th.sel === i.id ? " sel" : ""}" data-z="${esc(i.id)}"><div class="t"><span>${SIT[i.sit].icone} ${esc(i.nome.split(" (")[0])}</span><span>${pct(i.av)}</span></div>` +
         `<div class="b"><i style="width:${(100 * (i.av || 0)).toFixed(1)}%;background:${SIT[i.sit].css}"></i>${i.plan != null && i.sit !== "pronta" ? `<em style="left:calc(${(100 * i.plan).toFixed(1)}% - 1px)"></em>` : ""}</div>` +
         `<small>${esc(i.sit === "pronta" ? "Pronta" : i.sit === "naoComecou" ? "Ainda não começou" : `deveria estar em ${pct(i.plan)} · ${SIT[i.sit].curto}`)}</small></div>`).join("");
@@ -256,9 +256,9 @@
 
   function reproduzir(ctx) {
     const b = $("#play3"), s = $("#sl3");
-    if (play) { clearInterval(play); play = null; b.innerHTML = '<i data-lucide="play"></i>Ver a obra crescer'; return; }
-    if (+s.value >= +s.max) s.value = 0; b.innerHTML = '<i data-lucide="pause"></i>Pausar';
-    play = setInterval(() => { if (+s.value >= +s.max) { clearInterval(play); play = null; b.innerHTML = '<i data-lucide="play"></i>Ver a obra crescer'; return; } s.value = +s.value + 1; atualizar(ctx()); }, 380);
+    if (play) { clearInterval(play); play = null; b.textContent = "▶ Ver a obra crescer"; return; }
+    if (+s.value >= +s.max) s.value = 0; b.textContent = "⏸ Pausar";
+    play = setInterval(() => { if (+s.value >= +s.max) { clearInterval(play); play = null; b.textContent = "▶ Ver a obra crescer"; return; } s.value = +s.value + 1; atualizar(ctx()); }, 380);
   }
 
   root.MODELO3D = { atualizar, reproduzir, selecionar, SIT };

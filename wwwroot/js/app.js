@@ -21,23 +21,15 @@
   const tab = (cab, linhas, vazio = "Nada a mostrar.") => linhas.length
     ? `<table class="data-table"><thead><tr>${cab.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${linhas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
     : `<p class="section-sub" style="padding:8px 0">${vazio}</p>`;
-  const kpi = (l, v, cls = "neutral", d = "", dica = "") => `<div class="kpi-card"><div class="kpi-body"><span class="kpi-label">${l}${dica ? ` <button class="dica" type="button" data-tip="${esc(dica)}" aria-label="Mais informações"><i data-lucide="info"></i></button>` : ""}</span><span class="kpi-value">${v}</span><span class="kpi-delta ${cls}">${d}</span></div></div>`;
+  const kpi = (l, v, cls = "neutral", d = "") => `<div class="kpi-card"><div class="kpi-body"><span class="kpi-label">${l}</span><span class="kpi-value">${v}</span><span class="kpi-delta ${cls}">${d}</span></div></div>`;
   const barra = (v, cor) => `<div class="progress-bar-wrap" style="min-width:90px"><div class="progress-bar-fill" style="width:${Math.min(100, 100 * v).toFixed(0)}%;background:${cor}"></div></div>`;
 
   function graf(id, cfg) {
     if (!window.Chart) return; const el = $("#" + id); if (!el) return; charts[id]?.destroy();
-    const txt = cssv("--text-secondary") || "#4B5563", grid = cssv("--grid") || "#EEF0F3";
-    temaGraficos();
-    cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: "top", align: "end", labels: { color: txt, boxWidth: 8, boxHeight: 8, usePointStyle: true, padding: 14 } } } }, cfg.options || {});
+    const txt = cssv("--text-secondary") || "#8599b5", grid = "rgba(133,153,181,.15)";
+    cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { labels: { color: txt, boxWidth: 12 } } } }, cfg.options || {});
     const sc = cfg.options.scales || {}; Object.keys(sc).forEach(k => { sc[k].ticks = Object.assign({ color: txt }, sc[k].ticks || {}); sc[k].grid = Object.assign({ color: grid }, sc[k].grid || {}); });
     cfg.options.scales = sc; charts[id] = new Chart(el, cfg);
-  }
-  const SERIE = () => ({ real: cssv("--serie-real") || "#EA580C", plan: cssv("--serie-plan") || "#64748B", custo: cssv("--serie-custo") || "#2563EB", extra: cssv("--serie-extra") || "#0D9488", meta: cssv("--serie-meta") || "#B91C1C", ok: cssv("--ok") || "#15803D" });
-  const alfa = (hex, a) => { const n = parseInt(String(hex).replace("#", ""), 16); return isFinite(n) ? `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})` : hex; };
-  function temaGraficos() { // padrão visual único para todos os gráficos (fonte, grade leve, legenda, tooltip)
-    const G = Chart.defaults; G.font.family = "Inter, system-ui, sans-serif"; G.font.size = 12; G.color = cssv("--text-secondary"); G.borderColor = cssv("--border");
-    G.elements.line.borderWidth = 2; G.elements.point.radius = 0; G.elements.point.hoverRadius = 4; G.elements.bar.borderRadius = 4; G.datasets.bar.maxBarThickness = 28;
-    Object.assign(G.plugins.tooltip, { backgroundColor: cssv("--tip-bg") || "#111827", titleColor: cssv("--tip-text") || "#F9FAFB", bodyColor: cssv("--tip-text") || "#F9FAFB", padding: 10, cornerRadius: 6, boxPadding: 4, titleFont: { weight: "600" } });
   }
 
   /* ---------- cálculo ---------- */
@@ -57,32 +49,27 @@
   function telaDashboard() {
     const E = R.E, PV = R.PV, Q = R.PPC, ix = v => (isFinite(v) ? (v >= 1 ? "up" : "down") : "neutral");
     const multaTxt = PV.atrasoContrato > 0 ? `multa projetada ${rs(PV.multa)}` : "dentro do contrato";
-    const CO = R.CO;
     $("#kpis").innerHTML =
-      kpi("Término previsto", dbr(PV.dataFim), PV.atrasoContrato > 0 ? "down" : "up", `${PV.atrasoContrato > 0 ? "+" : ""}${PV.atrasoContrato} du · contrato ${dbr(P.ymd(M.P.data_contratual_entrega))}`, `Previsão de entrega pela rede atualizada. ${multaTxt}. du = dias úteis.`) +
-      kpi("Avanço físico", pct(E.avancoReal, 1), E.avancoReal >= E.avancoPlan ? "up" : "down", `previsto ${pct(E.avancoPlan, 1)}`, "Percentual da obra pronto, pesado pelo orçamento.") +
-      kpi("IDP · prazo", br(E.idp), ix(E.idp), E.idp >= 1 ? "no prazo" : "atrasado", "Índice de desempenho de prazo = valor agregado ÷ valor planejado. Abaixo de 1,00 = atrasado.") +
-      kpi("IDC · custo", br(E.idc), ix(E.idc), E.idc >= 1 ? "dentro do custo" : `${mi(E.eac - E.bac)} no término`, "Índice de desempenho de custo = valor agregado ÷ custo real. Abaixo de 1,00 = gastando mais que o previsto.") +
-      kpi("PPC · 4 semanas", pct(Q.ppcUlt4), Q.ppcUlt4 >= Q.meta ? "up" : "down", `meta ${pct(Q.meta)} · acumulado ${pct(Q.ppcAcum)}`, "Percentual das tarefas prometidas nas últimas 4 semanas que foram cumpridas.") +
-      kpi("Pedidos atrasados", CO.atrasados.length, CO.atrasados.length ? "down" : "up", `de ${CO.abertos.length} em aberto · no prazo ${pct(CO.otdGeral)}`, "Pedidos em aberto cuja data prometida já passou.");
-    $("#kpis2").innerHTML =
-      kpi("VP · valor planejado", mi(E.vp), "neutral", `orçamento total ${mi(E.bac)}`, "Quanto deveria ter sido feito até a data, a preço do orçamento (BAC = orçamento total).") + kpi("VA · valor agregado", mi(E.va), "neutral", "feito, a preço do orçamento", "Avanço físico × orçamento.") +
-      kpi("CR · custo real", mi(E.cr), "neutral", `indireto ${mi(E.crIndireto)}`, "Custo direto apropriado até a data; o indireto aparece à parte.") +
-      kpi("Custo final estimado", mi(E.eac), E.eac <= E.bac ? "up" : "down", `${E.eac > E.bac ? "+" : ""}${mi(E.eac - E.bac)} sobre o orçamento`, "EAC: estimativa do custo no término, no ritmo de custo atual.") +
-      kpi("Multa projetada", PV.atrasoContrato > 0 ? rs(PV.multa) : "—", PV.atrasoContrato > 0 ? "down" : "up", multaTxt) +
-      kpi("PPC acumulado", pct(Q.ppcAcum), Q.ppcAcum >= Q.meta ? "up" : "down", `${Q.concluidos} de ${Q.total} pacotes · meta ${pct(Q.meta)}`);
+      kpi("Avanço físico", pct(E.avancoReal, 1), E.avancoReal >= E.avancoPlan ? "up" : "down", `previsto ${pct(E.avancoPlan, 1)}`) +
+      kpi("VP · valor planejado", mi(E.vp), "neutral", `BAC ${mi(E.bac)}`) + kpi("VA · valor agregado", mi(E.va), "neutral", "avanço físico × orçamento") +
+      kpi("CR · custo real", mi(E.cr), "neutral", `direto; indireto ${mi(E.crIndireto)}`) +
+      kpi("IDP (VA ÷ VP)", br(E.idp), ix(E.idp), E.idp >= 1 ? "no prazo" : "atrasado") + kpi("IDC (VA ÷ CR)", br(E.idc), ix(E.idc), E.idc >= 1 ? "dentro do custo" : "acima do custo") +
+      kpi("EAC · estimativa no término", mi(E.eac), E.eac <= E.bac ? "up" : "down", `${E.eac > E.bac ? "+" : ""}${mi(E.eac - E.bac)} sobre o orçamento`) +
+      kpi("Término previsto", dbr(PV.dataFim), PV.atrasoContrato > 0 ? "down" : "up", `${PV.atrasoContrato > 0 ? "+" : ""}${PV.atrasoContrato} du sobre o contrato (${dbr(P.ymd(M.P.data_contratual_entrega))}); ${multaTxt}`) +
+      kpi("PPC acumulado", pct(Q.ppcAcum), Q.ppcAcum >= Q.meta ? "up" : "down", `${Q.concluidos} de ${Q.total} pacotes · meta ${pct(Q.meta)}`) +
+      kpi("PPC últimas 4 semanas", pct(Q.ppcUlt4), Q.ppcUlt4 >= Q.meta ? "up" : "down", Q.ppcUlt4 >= Q.meta ? "na meta" : "abaixo da meta");
     const s = P.curvaS(M, D);
-    graf("cS", { type: "line", data: { labels: s.lab.map(dbr), datasets: [["Planejado (VP)", s.vp, SERIE().plan, [6, 4]], ["Agregado (VA)", s.va, SERIE().real, []], ["Custo real (CR)", s.cr, SERIE().custo, []]].map(([label, data, borderColor, borderDash]) => ({ label, data, borderColor, backgroundColor: borderColor, borderDash, pointRadius: 0, tension: .25, spanGaps: false })) },
+    graf("cS", { type: "line", data: { labels: s.lab.map(dbr), datasets: [["VP", s.vp, "#3b82f6"], ["VA", s.va, "#10b981"], ["CR", s.cr, "#ef4444"]].map(([label, data, borderColor]) => ({ label, data, borderColor, pointRadius: 0, tension: .25, spanGaps: false })) },
       options: { scales: { y: { ticks: { callback: v => (v / 1e6).toFixed(0) + " mi" } }, x: { ticks: { maxTicksLimit: 10 } } } } });
     graficoPPC("cP");
     const nivel = { red: 0, amber: 1 }, al = R.AL.slice().sort((a, b) => nivel[a.nivel] - nivel[b.nivel]);
     $("#tAlertas").innerHTML = (al.length ? `<p class="section-sub">${al.filter(a => a.nivel === "red").length} críticos · ${al.filter(a => a.nivel === "amber").length} atenção</p>` : "") +
       tab(["", "Área", "Alerta"], al.slice(0, 14).map(a => [chip(a.nivel === "red" ? "crítico" : "atenção", a.nivel), esc(a.area), esc(a.texto)]), "Sem alertas na data.") +
-      (al.length > 14 ? `<p class="section-sub" style="padding-top:8px">+ ${al.length - 14} alertas nas telas Suprimentos, Planejamento semanal e Equipamentos.</p>` : "");
+      (al.length > 14 ? `<p class="section-sub" style="padding-top:8px">+ ${al.length - 14} alertas: veja cada tela (Suprimentos, PPC e restrições, Equipamentos).</p>` : "");
     const c = P.conferir(M, D, CFG.CONTROLE), nm = { linhasMdo: "Linhas de mão de obra", hh: "Homens-hora", custo: "Custo direto (R$)", pedidos: "Pedidos emitidos" };
     $("#tConf").innerHTML = c ? tab(["Item", "Sistema", "Esperado", "Situação"], c.map(r => [nm[r.k], br(r.sistema, r.k === "custo" || r.k === "hh" ? 2 : 0), br(r.esperado, r.k === "custo" || r.k === "hh" ? 2 : 0), r.ok ? chip("confere", "green") : chip("difere", "red")]))
-      + (D === "2026-11-13" ? '<p class="section-sub" style="padding-top:8px">Em 13/11 só fecha depois de lançar os boletins de 09 a 13/11 (tela Apontamentos).</p>' : "")
-      : '<div class="vazio"><i data-lucide="calendar"></i>Há números de controle para 06/11 e 13/11/2026. Escolha uma dessas datas.</div>';
+      + (D === "2026-11-13" ? '<p class="section-sub" style="padding-top:8px">Em 13/11 só fecha depois de lançar os boletins B1 a B10 da semana de campo (tela Lançamentos).</p>' : "")
+      : '<p class="section-sub">Há números de controle do dossiê para 06/11/2026 e 13/11/2026. Escolha uma dessas datas.</p>';
     desenharCaderno();
   }
   function desenharCaderno() { // enunciado, seção 5: M1, M3 e M4 têm de bater com o caderno
@@ -98,9 +85,9 @@
   function graficoPPC(id) {
     const Q = R.PPC, lab = Q.semanas.map(w => w.semana.slice(5));
     graf(id, { data: { labels: lab, datasets: [
-      { type: "bar", label: "PPC da semana", data: Q.semanas.map(w => 100 * w.ppc), backgroundColor: Q.semanas.map(w => w.ppc >= Q.meta ? alfa(SERIE().ok, .8) : alfa(SERIE().plan, .55)), borderRadius: 4 },
-      { type: "line", label: "PPC acumulado", data: Q.semanas.map(w => 100 * w.acum), borderColor: SERIE().real, backgroundColor: SERIE().real, pointRadius: 0, tension: .3 },
-      { type: "line", label: "Meta", data: Q.semanas.map(() => 100 * Q.meta), borderColor: SERIE().meta, backgroundColor: SERIE().meta, borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }] }, options: { scales: { y: { min: 0, max: 100 } } } });
+      { type: "bar", label: "PPC da semana", data: Q.semanas.map(w => 100 * w.ppc), backgroundColor: Q.semanas.map(w => w.ppc >= Q.meta ? "rgba(16,185,129,.75)" : "rgba(59,130,246,.75)"), borderRadius: 4 },
+      { type: "line", label: "PPC acumulado", data: Q.semanas.map(w => 100 * w.acum), borderColor: "#f59e0b", pointRadius: 0, tension: .3 },
+      { type: "line", label: "Meta", data: Q.semanas.map(() => 100 * Q.meta), borderColor: "#ef4444", borderDash: [6, 4], pointRadius: 0 }] }, options: { scales: { y: { min: 0, max: 100 } } } });
   }
 
   function telaAvanco() {
@@ -120,8 +107,8 @@
 
   function telaPPC() {
     graficoPPC("cP2"); const Q = R.PPC;
-    graf("cPa", { data: { labels: Q.pareto.map(x => x.causa), datasets: [{ type: "bar", label: "Pacotes não cumpridos", data: Q.pareto.map(x => x.q), backgroundColor: alfa(SERIE().real, .85), borderRadius: 4 },
-      { type: "line", label: "% acumulado", yAxisID: "y1", data: Q.pareto.map(x => 100 * x.acum), borderColor: SERIE().plan, backgroundColor: SERIE().plan, pointRadius: 3 }] },
+    graf("cPa", { data: { labels: Q.pareto.map(x => x.causa), datasets: [{ type: "bar", label: "Pacotes não cumpridos", data: Q.pareto.map(x => x.q), backgroundColor: "rgba(245,158,11,.75)", borderRadius: 4 },
+      { type: "line", label: "% acumulado", yAxisID: "y1", data: Q.pareto.map(x => 100 * x.acum), borderColor: "#ef4444", pointRadius: 3 }] },
       options: { scales: { y1: { position: "right", min: 0, max: 100, grid: { display: false } } } } });
     $("#tPpcEnc").innerHTML = tab(["Encarregado", "Pacotes", "Cumpridos", "PPC"], Q.porEnc.map(e => [esc(e.enc), e.n, e.ok, `<b style="color:${e.ppc >= Q.meta ? "var(--green)" : "var(--red)"}">${pct(e.ppc)}</b>`]));
     $("#tPpcAtv").innerHTML = tab(["Atv", "Atividade", "Pacotes", "PPC"], Q.porAtv.filter(a => a.n >= 3).slice(0, 8).map(a => [esc(a.id), esc(a.nome), a.n, pct(a.ppc)]));
@@ -135,8 +122,8 @@
     $("#kpiEf").innerHTML = kpi("Pico de efetivo", e.pico, e.pico > e.limite ? "down" : "up", `limite do canteiro ${e.limite}`) + kpi("Dias acima do limite", e.acima.length, e.acima.length ? "down" : "up", "NR-18 · vivência") +
       kpi("Absenteísmo", pct(e.absenteismo, 1), "neutral", "1 − presente ÷ previsto") + kpi("Hora extra", pct(e.pctHE, 1), "neutral", "HE ÷ (normais + extras)");
     const cfgEf = () => ({ type: "bar", data: { labels: e.dias.map(x => dbr(x.d).slice(0, 5)), datasets: [
-      { label: "Previsto", data: e.dias.map(x => x.prev), backgroundColor: alfa(SERIE().plan, .35) }, { label: "Presente", data: e.dias.map(x => x.pres), backgroundColor: alfa(SERIE().real, .85) },
-      { type: "line", label: `Limite ${e.limite}`, data: e.dias.map(() => e.limite), borderColor: SERIE().meta, backgroundColor: SERIE().meta, borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }] }, options: { scales: { x: { ticks: { maxTicksLimit: 14 } } } } }); // R8: o mesmo histograma vai para a tela Efetivo e para o dashboard
+      { label: "Previsto", data: e.dias.map(x => x.prev), backgroundColor: "rgba(148,163,184,.5)" }, { label: "Presente", data: e.dias.map(x => x.pres), backgroundColor: "rgba(6,182,212,.8)" },
+      { type: "line", label: `Limite ${e.limite}`, data: e.dias.map(() => e.limite), borderColor: "#ef4444", borderDash: [6, 4], pointRadius: 0 }] }, options: { scales: { x: { ticks: { maxTicksLimit: 14 } } } } }); // R8: o mesmo histograma vai para a tela Efetivo e para o dashboard
     graf("cE", cfgEf()); graf("cEd", cfgEf()); if ($("#hEd")) $("#hEd").textContent = `Efetivo real × previsto · absenteísmo ${pct(e.absenteismo, 1)} · pico ${e.pico} (limite ${e.limite})`;
     const nome = {}; (T["05_funcoes_mao_de_obra"] || []).forEach(f => { nome[f.funcao] = f.nome_funcao; });
     $("#tFunc").innerHTML = tab(["Função", "Nome", "Previsto (pessoa-dia)", "Presente", "Absenteísmo"], e.porFuncao.map(f => [esc(f.f), esc(nome[f.f] || ""), br(f.prev, 0), br(f.pres, 0), pct(f.abs, 1)]));
@@ -183,17 +170,6 @@
   function play3() { if (window.MODELO3D) MODELO3D.reproduzir(ctx3D); }
 
   /* ---------- lançamentos ---------- */
-  const ROTULOS = { data: "Data", id_atividade: "Atividade", nome_atividade: "Atividade", funcao: "Função", efetivo_previsto: "Equipe prevista (pessoas)", efetivo_presente: "Equipe presente (pessoas)",
-    horas_normais: "Horas normais", horas_extras: "Horas extras", quantidade_executada: "Quantidade executada", ocorrencia: "Ocorrência", horas_perdidas_chuva: "Horas paradas por chuva",
-    horas_perdidas_equipamento: "Horas paradas por equipamento", id_equipamento: "Equipamento", id_pedido: "Nº do pedido", id_material: "Material", tipo_movimento: "Entrada ou saída",
-    codigo_eap: "Item do orçamento (EAP)", categoria: "Tipo de custo", valor_rs: "Valor (R$)", documento: "Documento (nº da nota)", encarregado: "Encarregado", meta_quantidade: "Meta da semana",
-    quantidade_realizada: "Realizado na semana", concluido: "Cumpriu?", causa_nao_cumprimento: "Motivo de não cumprir", id_restricao: "Nº da restrição", id_inspecao: "Nº da inspeção (FVS)",
-    funcao_envolvida: "Função envolvida", id_lancamento: "Nº do lançamento", id_pacote: "Nº do pacote", id_zona: "Área", unidade: "Unidade", quantidade: "Quantidade", tipo: "Tipo", descricao: "Descrição",
-    semana: "Semana", id_fornecedor: "Fornecedor", data_pedido: "Data do pedido", data_prometida: "Data prometida", data_entrega: "Data de entrega", observacao: "Observação" };
-  const rotulo = k => ROTULOS[k] || (k.charAt(0).toUpperCase() + k.slice(1)).replace(/^Id_/, "").replace(/_/g, " ");
-  const VALORES = { "1": "Sim", "0": "Não", CHUVA: "Chuva", FALHA_EQUIPAMENTO: "Falha de equipamento", RETRABALHO: "Retrabalho", ENTRADA: "Entrada", SAIDA: "Saída", MATERIAL: "Material", MAO_DE_OBRA: "Mão de obra",
-    EQUIPAMENTO: "Equipamento", SUBCONTRATO: "Subcontratado", INDIRETO: "Indireto", QUASE_ACIDENTE: "Quase acidente", ACIDENTE_SEM_AFASTAMENTO: "Acidente sem afastamento", ACIDENTE_COM_AFASTAMENTO: "Acidente com afastamento" };
-  const rotuloValor = (k, o) => !o ? "—" : k === "concluido" ? (VALORES[o] || o) : (VALORES[o] || (o.charAt(0) + o.slice(1).toLowerCase()).replace(/_/g, " "));
   let ultimo = {};                                   // valores "grudentos" entre um lançamento e o seguinte
   const opcoesRef = ref => { const [t, k, l] = FM.REF[ref]; return (T[t] || []).map(r => [r[k], r[k] + (l && r[l] && l !== k ? " — " + r[l] : "")]); };
   const sel = (nome, ops, v) => `<select class="select-input" name="${nome}">${ops.map(([a, b]) => `<option value="${esc(a)}"${String(a) === String(v) ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>`;
@@ -203,10 +179,10 @@
       let v = u[c.k] != null ? u[c.k] : (c.def != null ? c.def : ""); if (c.t === "date" && !v) v = D; if (c.auto) v = FM.proximoId(tabela, T);
       let inp;
       if (c.t === "ref") inp = sel(c.k, [["", "—"]].concat(opcoesRef(c.ref)), v);
-      else if (c.t === "sel") inp = sel(c.k, c.opts.map(o => [o, rotuloValor(c.k, o)]), v);
+      else if (c.t === "sel") inp = sel(c.k, c.opts.map(o => [o, o || "—"]), v);
       else inp = `<input class="select-input" style="width:100%" name="${c.k}" type="${c.t === "date" ? "date" : c.t === "num" || c.t === "int" ? "number" : "text"}" ${c.t === "num" ? 'step="any"' : c.t === "int" ? 'step="1"' : ""} value="${esc(v)}" ${c.ph ? `placeholder="${esc(c.ph)}"` : ""}>`;
-      return `<div class="form-group"><label>${esc(rotulo(c.k))}${c.opc || c.de ? " <small>(opcional)</small>" : ""}</label>${inp}</div>`;
-    }).join("") + '</div><div class="modal-footer"><button class="btn btn-primary" type="submit"><i data-lucide="check"></i>Gravar apontamento</button></div>';
+      return `<div class="form-group"><label>${c.k}${c.opc || c.de ? " <small>(opcional)</small>" : ""}</label>${inp}</div>`;
+    }).join("") + '</div><div class="modal-footer"><button class="btn btn-primary" type="submit">Salvar lançamento</button></div>';
     const f = $("#lf"), atv = f.elements.id_atividade;
     if (atv) atv.onchange = () => { const a = M.A[atv.value]; if (!a) return; const set = (k, v) => { if (f.elements[k] && v != null) f.elements[k].value = v; };
       set("codigo_eap", a.eap); set("encarregado", a.enc === "—" ? "" : a.enc); set("unidade", a.un); set("id_zona", a.zona); };
@@ -217,7 +193,7 @@
       if (duros.length) return; if (avisos.length && !confirm("Atenção:\n\n" + avisos.join("\n") + "\n\nSalvar mesmo assim?")) return;
       ocupado = true; try {
         const r = await Store.adicionar(tabela, [d], "manual");
-        if (!r.inseridas) toast("Esse lançamento já existe (linha idêntica). Nada foi gravado.", "warning"); else toast("Apontamento gravado: " + (F.titulo || tabela), "success");
+        if (!r.inseridas) toast("Esse lançamento já existe (linha idêntica). Nada foi gravado.", "warning"); else toast("Lançamento salvo em " + tabela, "success");
         ultimo[tabela] = {}; F.campos.forEach(c => { if (c.sticky) ultimo[tabela][c.k] = d[c.k]; }); await recarregar(true);
       } catch (e) { toast("Erro ao salvar: " + e.message, "error"); } finally { ocupado = false; }
     };
@@ -228,7 +204,7 @@
   }
   function desenharRDO() {
     const box = $("#rdoBox"), ativ = M.acts.filter(a => !a.fixa || true);
-    box.innerHTML = `<p class="section-sub" style="margin-bottom:12px">Escolha o dia e a atividade; a equipe prevista já vem preenchida.</p>
+    box.innerHTML = `<p class="section-sub">Escolha o dia e a atividade: a equipe prevista (tabela 07) já vem preenchida. Ajuste o presente e salve; o sistema grava a mão de obra e a produção juntas.</p>
       <div class="form-row"><div class="form-group"><label>Data</label><input type="date" class="select-input" id="rdoD" style="width:100%" value="${D}"></div>
       <div class="form-group"><label>Atividade</label>${sel("rdoA", [["", "—"]].concat(ativ.map(a => [a.id, a.id + " — " + a.nome])), "")}</div></div><div id="rdoT"></div>`;
     const montar = () => {
@@ -306,7 +282,7 @@
   async function iniciar() {
     $$(".nav-item").forEach(n => n.addEventListener("click", e => { e.preventDefault(); irPara(n.dataset.section); }));
     $("#sidebarToggle").onclick = () => $("#sidebar").classList.toggle("collapsed"); $("#mobileMenuBtn").onclick = () => $("#sidebar").classList.toggle("open");
-    $("#themeToggle").onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("lume-tema", h.dataset.theme); } catch (e) {} if (M) desenharTudo(); };
+    $("#themeToggle").onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; if (M) desenharTudo(); };
     const st = await Store.iniciar();
     if (st.modo === "nuvem" && !st.usuario) return void (location.href = "login.html");
     $("#modoTxt").textContent = st.modo === "nuvem" ? "Banco na nuvem" : "Modo demonstração"; $("#uname").textContent = st.usuario || "Demonstração"; $("#av").textContent = (st.usuario || "D").slice(0, 2).toUpperCase();

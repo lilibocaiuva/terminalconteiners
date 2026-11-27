@@ -44,7 +44,7 @@
       el.title = "Lançamentos guardados neste aparelho. Sobem sozinhos quando a internet voltar (clique para tentar agora).";
       el.onclick = () => enviar(); document.body.appendChild(el);
     }
-    el.textContent = `${navigator.onLine ? "enviando…" : "sem internet"} · pendente de envio (${n})`;
+    el.textContent = `📶 ${navigator.onLine ? "enviando…" : "sem internet"} · pendente de envio (${n})`;
     el.style.display = n ? "" : "none";
   }
   const atualizarAviso = async () => { try { aviso((await filaTodos()).length); } catch (e) { /* sem IndexedDB */ } };

@@ -119,7 +119,7 @@
   function atualizar(novo) {
     ctx = novo;
     const cab = document.querySelector("#section-dashboard .section-header");
-    if (cab && !document.getElementById("btnRelatorio")) { const b = document.createElement("button"); b.id = "btnRelatorio"; b.className = "btn btn-primary"; b.innerHTML = '<i data-lucide="file-text"></i>Gerar relatório'; b.onclick = gerar; cab.appendChild(b); }
+    if (cab && !document.getElementById("btnRelatorio")) { const b = document.createElement("button"); b.id = "btnRelatorio"; b.className = "btn btn-primary"; b.textContent = "📄 Gerar relatório"; b.onclick = gerar; cab.appendChild(b); }
   }
   root.RELATORIO = { atualizar, montar, gerar, pagina, textoIA };
 })(window);

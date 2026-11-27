@@ -57,13 +57,13 @@
       #copResp{white-space:pre-wrap;line-height:1.5} .cop-fonte{margin-top:8px;font-size:.85em;color:var(--text-secondary,#8599b5)}
       .cop-ex{display:flex;flex-wrap:wrap;gap:6px}`;
     document.head.appendChild(css);
-    const btn = document.createElement("button"); btn.id = "copBtn"; btn.className = "btn btn-primary"; btn.innerHTML = '<i data-lucide="sparkles"></i>Copiloto';
+    const btn = document.createElement("button"); btn.id = "copBtn"; btn.className = "btn btn-primary"; btn.textContent = "Copiloto";
     const p = document.createElement("aside"); p.id = "copPainel"; p.setAttribute("aria-label", "Copiloto");
     p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Copiloto</h3><button class="btn btn-ghost btn-xs" id="copFechar">Fechar</button></div>
       <p class="section-sub" id="copData"></p>
       <div class="cop-ex">${EXEMPLOS.concat(FERR() ? EXEMPLOS_FERR : []).map(q => `<button class="btn btn-ghost btn-xs" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
       <textarea class="select-input" id="copQ" maxlength="500" placeholder="Pergunte sobre prazo, custo, PPC, fornecedores, OEE…"></textarea>
-      <div style="display:flex;gap:8px"><button class="btn btn-primary" id="copEnviar" style="flex:1">Perguntar</button><button class="btn btn-ghost" id="copMic" title="Falar a pergunta" aria-label="Falar a pergunta" style="display:none"><i data-lucide="mic"></i></button></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-primary" id="copEnviar" style="flex:1">Perguntar</button><button class="btn btn-ghost" id="copMic" title="Falar a pergunta" style="display:none">🎤</button></div>
       <div class="card glass" id="copSaida" style="display:none"><div id="copResp"></div><div class="cop-fonte" id="copFonte"></div></div>
       <p class="section-sub" style="font-size:.8em">Responde só com o resumo dos cálculos do sistema na data escolhida. Até 10 perguntas por minuto.</p>`;
     document.body.appendChild(btn); document.body.appendChild(p);
@@ -81,10 +81,10 @@
     b.onclick = () => {
       if (rec) { rec.stop(); return; }
       rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1;
-      const q = document.getElementById("copQ"); b.innerHTML = '<i data-lucide="square"></i>'; b.title = "Ouvindo… clique para parar";
+      const q = document.getElementById("copQ"); b.textContent = "⏺️"; b.title = "Ouvindo… clique para parar";
       rec.onresult = e => { q.value = [...e.results].map(r => r[0].transcript).join(" "); if (e.results[e.results.length - 1].isFinal) { rec.stop(); perguntar(); } };
       rec.onerror = e => { const r = document.getElementById("copResp"); document.getElementById("copSaida").style.display = "block"; r.textContent = "Microfone: " + (e.error === "not-allowed" ? "permissão negada no navegador." : e.error); };
-      rec.onend = () => { rec = null; b.innerHTML = '<i data-lucide="mic"></i>'; b.title = "Falar a pergunta"; };
+      rec.onend = () => { rec = null; b.textContent = "🎤"; b.title = "Falar a pergunta"; };
       rec.start();
     };
   }
