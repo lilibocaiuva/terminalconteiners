@@ -612,3 +612,26 @@ Arquivos por integrante nesta pasta:
 
 - **Achado do teste "desligado":** a pergunta ao Copiloto voltou "O Gemini está limitando as chamadas (cota)". Com a chave desligada, o Copiloto usa o modo antigo, que **não** tem o modelo reserva. A cota gratuita do dia foi gasta nos testes desta noite.
 - **Histórico (auditoria):** as linhas de teste desta noite aparecem como "Jorge lançou / removeu" (foto, offline, ensaio). Foram todas apagadas, e a base tem 0 linhas `origem = TELA`. O registro fica, porque a auditoria não se apaga pela tela.
+
+### Entrada J43 — Redesign profissional publicado (PR #43) (28/11/2026, Claude Code)
+- **Pedido do Jorge (27/11):** deixar o sistema com cara de software profissional, e não de trabalho de faculdade (excesso de texto, emojis, rótulos de banco de dados). A IA escreveu um prompt de redesign com a descrição do sistema, a pasta e o que não podia mudar (`prompt-redesign-lume.md`). O Jorge usou esse prompt no Claude Design.
+- **O que o redesign trouxe:**
+  - tema claro corporativo (`lume-ds.css`) e ícones Lucide no lugar dos emojis;
+  - nomes de mercado no menu: Visão geral, Apontamentos, Auditoria, Obra em 3D, Simulações de prazo;
+  - 6 indicadores principais no topo, e os outros em "Mais indicadores";
+  - `js/ui.js` com os componentes de interface.
+  - Não tocou em `calc.js`, `store.js` nem `forms.js`.
+- **Histórico:** o PR #42 foi mesclado em 27/11 e revertido no mesmo dia, porque faltava a aprovação da Luma. O redesign voltou no PR #43 (CI verde). Em 28/11, o Jorge mandou mesclar e publicar ("Sim, publique").
+- **Teste no site publicado** (Chrome, banco na nuvem, data de status 13/11):
+
+| Req. | Recursos ligados | Recursos desligados |
+|---|---|---|
+| R1 | ✅ 4 de 4 "confere" em 06/11 | ✅ |
+| R2 | ✅ 6 nomes; Auditoria com 12 registros | ✅ |
+| R3 | ✅ 10 telas + RDO do dia | ✅ |
+| R4 a R10 | ✅ 8 fases, curva S, PPC e Pareto, RUP (16), efetivo, 39 pedidos, 23 tipos de equipamento | ✅ iguais |
+| R11 | ✅ 29 KPIs e 15 alertas | ✅ |
+| R12 | ✅ 3D: "Em 13/11/2026, a obra está 20% pronta…" | ✅ |
+| Onda 3 | 📷 foto, 🔔 sino, 🎬 roteiro e Copiloto aparecem | somem (só fica o Copiloto) |
+
+- `node tests/calc.test.js`: "Tudo certo.". Nenhum número mudou em relação à J42.
