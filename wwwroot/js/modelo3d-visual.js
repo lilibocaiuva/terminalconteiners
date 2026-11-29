@@ -323,4 +323,28 @@
       voar(enquadrar(p.x - o.w / 2, p.z - o.l / 2, p.x + o.w / 2, p.z + o.l / 2, o.H, th.cs.az, Math.min(Math.max(th.cs.pol, 0.6), 1.05)));
     });
   })();
+
+  // ---- Item 2: sombras suaves, céu em degradê, névoa leve e entorno claro (parece terreno, não gráfico) ----
+  EXT.init.push(() => {
+    const THREE = root.THREE, { ren, scene, sol, hemi, TW, TL } = th, cx = TW / 2, cz = -TL / 2;
+    ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap;
+    sol.intensity = 0.9; sol.position.set(cx - 240, 430, cz + 210); sol.target.position.set(cx, 0, cz); scene.add(sol.target);
+    sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0006;
+    const sc = sol.shadow.camera, r = Math.hypot(TW, TL) / 2 + 25; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 50; sc.far = 1500; sc.updateProjectionMatrix();
+    hemi.color.setHex(0xe0f2fe); hemi.groundColor.setHex(0x7c7466); hemi.intensity = 0.72;
+    // céu: degradê pintado num canvas e usado como fundo
+    const cv = document.createElement("canvas"); cv.width = 2; cv.height = 256;
+    const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#4f86c6"); gr.addColorStop(0.5, "#9fc2e6"); gr.addColorStop(1, "#e4ecf3");
+    g.fillStyle = gr; g.fillRect(0, 0, 2, 256); scene.background = new THREE.CanvasTexture(cv);
+    scene.fog = new THREE.Fog(0xdde6ee, 1000, 3000);
+    // terreno de terra compactada, entorno com vegetação rasteira e uma via de acesso ao sul
+    th.chao.material.color.setHex(0xb8ad97); th.chao.receiveShadow = true; th.borda.material.color.setHex(0x6b6152);
+    const ent = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshLambertMaterial({ color: 0x8f9a78 })); ent.rotation.x = -Math.PI / 2; ent.position.set(cx, -0.3, cz); ent.receiveShadow = true; scene.add(ent);
+    const via = new THREE.Mesh(new THREE.PlaneGeometry(1400, 16), new THREE.MeshLambertMaterial({ color: 0x3a3d42 })); via.rotation.x = -Math.PI / 2; via.position.set(cx, -0.15, 14); via.receiveShadow = true; scene.add(via);
+    const faixa = new THREE.Mesh(new THREE.PlaneGeometry(1400, 0.4), new THREE.MeshBasicMaterial({ color: 0xf5f5f4 })); faixa.rotation.x = -Math.PI / 2; faixa.position.set(cx, -0.1, 14); scene.add(faixa);
+    th.grade.visible = false; // a grade de 20 m deixava a cena com cara de gráfico; a escala agora vem dos contêineres e da via
+    $("#cv3").style.background = "#cfdcea";
+    Object.values(th.zonas).forEach(o => { o.mesh.castShadow = true; o.mesh.receiveShadow = true; });
+  });
+  EXT.update.push(() => th.grupos.forEach(g => g.traverse(m => { if (m.isMesh) m.castShadow = true; })));
 })(window);
