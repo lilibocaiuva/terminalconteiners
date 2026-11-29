@@ -1,6 +1,6 @@
 {
-  "name": "Lume Consultoria · PCP do Terminal Baía Norte",
-  "short_name": "Lume PCP",
+  "name": "Lume Consultoria",
+  "short_name": "Lume",
   "description": "Lançamentos do canteiro e painel de PCP do Terminal Baía Norte (G4, ENG037, UFBA).",
   "lang": "pt-BR",
   "start_url": "./index.html",

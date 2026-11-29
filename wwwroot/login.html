@@ -1,549 +1,97 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entrar · Lume Consultoria</title>
+  <title>Lume Consultoria</title>
   <link rel="icon" type="image/svg+xml" href="marca/lume.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Entrada por nome de usuário (29/11/2026). O sistema não tem senha por pessoa: o nome identifica quem lança (lancado_por).
+       A segurança dos dados fica no banco: sem login do Supabase, só é possível lançar e apagar linhas da tela (origem = TELA). -->
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-    :root {
-      --bg: #080d14;
-      --bg-2: #0d1520;
-      --surface: #141e2b;
-      --surface-2: #1a2535;
-      --surface-3: #1f2d40;
-      --border: rgba(255,255,255,.07);
-      --border-2: rgba(255,255,255,.11);
-      --text: #f0f4ff;
-      --text-secondary: #8599b5;
-      --text-tertiary: #506380;
-      --blue: #3b82f6;
-      --blue-dim: rgba(59,130,246,.15);
-      --green: #10b981;
-      --green-dim: rgba(16,185,129,.15);
-      --red: #ef4444;
-      --red-dim: rgba(239,68,68,.15);
-      --glass: rgba(20,30,45,0.7);
-      --glass-border: rgba(255,255,255,.08);
-      --shadow: 0 4px 24px rgba(0,0,0,.4);
-      --radius: 12px;
-      --radius-sm: 8px;
-      --radius-lg: 16px;
-      --font: 'Inter', system-ui, sans-serif;
-      --transition: .22s cubic-bezier(.4,0,.2,1);
-      --transition-fast: .14s cubic-bezier(.4,0,.2,1);
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f7fb;
-      --bg-2: #edf1f7;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-3: #f0f4f9;
-      --border: rgba(0,0,0,.07);
-      --border-2: rgba(0,0,0,.11);
-      --text: #0f1a29;
-      --text-secondary: #4a6280;
-      --text-tertiary: #8599b5;
-      --glass: rgba(255,255,255,.75);
-      --glass-border: rgba(0,0,0,.08);
-      --shadow: 0 4px 24px rgba(0,0,0,.1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font);
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Background grid decoration */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(59,130,246,.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-    }
-
-    /* Glow blob */
-    body::after {
-      content: '';
-      position: fixed;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(59,130,246,.07) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .login-wrapper {
-      width: 100%;
-      max-width: 420px;
-      padding: 20px;
-      position: relative;
-      z-index: 1;
-      animation: fadeUp .4s cubic-bezier(.4,0,.2,1);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Logo */
-    .login-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .logo-icon {
-      width: 44px; height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #1e40af, #2563eb);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(59,130,246,.35);
-    }
-
-    .logo-text-wrap { display: flex; flex-direction: column; }
-    .logo-title { font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.2; }
-    .logo-sub { font-size: 11px; color: var(--text-secondary); font-weight: 400; }
-
-    /* Card */
-    .login-card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-    }
-
-    .login-card h1 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .login-card .subtitle {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 28px;
-    }
-
-    /* Form */
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 12px;
-      color: var(--text-tertiary);
-      display: flex;
-      pointer-events: none;
-    }
-
-    .form-group input {
-      width: 100%;
-      background: var(--bg-2);
-      border: 1px solid var(--border-2);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 13px;
-      padding: 10px 12px 10px 38px;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-      outline: none;
-    }
-
-    .form-group input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px var(--blue-dim);
-    }
-
-    .form-group input::placeholder { color: var(--text-tertiary); }
-
-    .input-toggle {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: var(--text-tertiary);
-      cursor: pointer;
-      display: flex;
-      padding: 4px;
-      border-radius: 4px;
-      transition: color var(--transition-fast);
-    }
-    .input-toggle:hover { color: var(--text-secondary); }
-
-    /* Remember + forgot */
-    .form-extra {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .remember {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .remember input[type="checkbox"] {
-      width: 15px; height: 15px;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
-
-    .forgot-link {
-      font-size: 12px;
-      color: var(--blue);
-      text-decoration: none;
-      font-weight: 500;
-      transition: opacity var(--transition-fast);
-    }
-    .forgot-link:hover { opacity: .75; }
-
-    /* Button */
-    .btn-login {
-      width: 100%;
-      padding: 11px;
-      background: var(--blue);
-      color: white;
-      border: none;
-      border-radius: var(--radius-sm);
-      font-family: var(--font);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-      box-shadow: 0 2px 10px rgba(59,130,246,.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-login:hover {
-      background: #2563eb;
-      box-shadow: 0 4px 18px rgba(59,130,246,.45);
-      transform: translateY(-1px);
-    }
-    .btn-login:active { transform: scale(.98); }
-    .btn-login:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-
-    /* Spinner inside button */
-    .spinner {
-      width: 16px; height: 16px;
-      border: 2px solid rgba(255,255,255,.3);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      display: none;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Error message */
-    .error-msg {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: var(--red-dim);
-      border: 1px solid rgba(239,68,68,.2);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--red);
-      margin-bottom: 16px;
-      animation: fadeUp .2s ease-out;
-    }
-    .error-msg.show { display: flex; }
-
-    /* Divider */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 22px 0;
-      font-size: 11px;
-      color: var(--text-tertiary);
-    }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* System status */
-    .system-status {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 24px;
-      font-size: 11px;
-      color: var(--text-tertiary);
-    }
-
-    .status-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      animation: blink 2.5s ease-in-out infinite;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,.4); }
-      50% { opacity: .7; box-shadow: 0 0 0 4px rgba(16,185,129,0); }
-    }
-
-    /* Theme toggle */
-    .theme-btn {
-      position: fixed;
-      top: 20px; right: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border-2);
-      border-radius: var(--radius-sm);
-      color: var(--text-secondary);
-      padding: 8px;
-      cursor: pointer;
-      display: flex;
-      transition: all var(--transition-fast);
-    }
-    .theme-btn:hover { background: var(--surface-2); color: var(--text); }
-
-    /* Version badge */
-    .version {
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-tertiary);
-      margin-top: 12px;
-    }
+    :root { --brand: #C2410C; --brand-hover: #9A3412; --brand-fill: #EA580C; --bg: #F6F7F9; --surface: #FFFFFF; --border: #E4E7EB; --border-2: #D0D5DB;
+            --text: #111827; --text-2: #4B5563; --text-3: #6B7280; --crit: #B91C1C; --crit-soft: #FEE2E2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .lado { background: linear-gradient(160deg, #1F2937 0%, #111827 100%); color: #F9FAFB; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+    .marca { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+    .lado h2 { font-size: 34px; line-height: 1.2; font-weight: 700; max-width: 440px; letter-spacing: -.01em; }
+    .lado h2 span { color: #FB923C; }
+    .lado ul { list-style: none; margin-top: 28px; display: grid; gap: 14px; max-width: 440px; }
+    .lado li { display: flex; gap: 10px; align-items: flex-start; color: #D1D5DB; font-size: 15px; line-height: 1.5; }
+    .lado li svg { flex-shrink: 0; margin-top: 2px; color: #FB923C; }
+    .lado small { color: #9CA3AF; font-size: 12px; }
+    .form { display: flex; align-items: center; justify-content: center; padding: 40px; }
+    .caixa { width: 100%; max-width: 380px; }
+    .caixa h1 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+    .caixa p.sub { color: var(--text-2); font-size: 14px; margin: 6px 0 28px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+    .campo { position: relative; }
+    .campo svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-3); }
+    input { width: 100%; height: 44px; border: 1px solid var(--border-2); border-radius: 8px; padding: 0 12px 0 40px; font: inherit; font-size: 15px; color: var(--text); background: var(--surface); outline: none; }
+    input:focus { border-color: var(--brand-fill); box-shadow: 0 0 0 3px rgba(234, 88, 12, .18); }
+    .dica { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+    .erro { display: none; margin-top: 12px; background: var(--crit-soft); color: var(--crit); font-size: 13px; padding: 10px 12px; border-radius: 8px; }
+    button { width: 100%; height: 44px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .principal { background: var(--brand); color: #fff; margin-top: 20px; }
+    .principal:hover { background: var(--brand-hover); }
+    .secundario { background: transparent; color: var(--text-2); border: 1px solid var(--border-2); margin-top: 10px; }
+    .secundario:hover { background: #F3F4F6; }
+    .rodape { margin-top: 28px; font-size: 12px; color: var(--text-3); text-align: center; }
+    @media (max-width: 900px) { body { grid-template-columns: 1fr; } .lado { display: none; } }
   </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="env.js"></script><script src="config.js"></script></head>
+</head>
 <body>
-
-  <button class="theme-btn" id="themeBtn" title="Alternar tema">
-    <svg id="themeIcon" width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <circle cx="8" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l.7.7M12.3 12.3l.7.7M3 13l.7-.7M12.3 3.7l.7-.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    </svg>
-  </button>
-
-  <div class="login-wrapper">
-
-    <!-- Logo -->
-    <div class="login-logo">
-      <div class="logo-icon">
-        <svg width="26" height="26" viewBox="0 0 32 32" role="img" aria-label="Lume Consultoria"><defs><linearGradient id="lumeG" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lumeG)"/><circle cx="23.5" cy="9" r="3.6" fill="#fff"/><rect x="6" y="20" width="4.2" height="6" rx="1.2" fill="#fff" opacity=".7"/><rect x="12" y="16" width="4.2" height="10" rx="1.2" fill="#fff" opacity=".85"/><rect x="18" y="13" width="4.2" height="13" rx="1.2" fill="#fff"/></svg>
-      </div>
-      <div class="logo-text-wrap">
-        <span class="logo-title">Lume Consultoria</span>
-        <span class="logo-sub">PCP do Terminal Baía Norte</span>
-      </div>
+  <aside class="lado">
+    <div class="marca">
+      <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><circle cx="23.5" cy="9" r="3.6" fill="#fff"/><rect x="6" y="20" width="4.2" height="6" rx="1.2" fill="#fff" opacity=".7"/><rect x="12" y="16" width="4.2" height="10" rx="1.2" fill="#fff" opacity=".85"/><rect x="18" y="13" width="4.2" height="13" rx="1.2" fill="#fff"/></svg>
+      Lume Consultoria
     </div>
-
-    <!-- Card -->
-    <div class="login-card">
-      <h1>Bem-vindo</h1>
-      <p class="subtitle">Faça login para acessar o painel de controle</p>
-
-      <!-- Erro -->
-      <div class="error-msg" id="errorMsg">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M7 4v3.5M7 9.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span id="errorText">Usuário ou senha inválidos.</span>
-      </div>
-
-      <form id="loginForm">
-        <!-- Usuario -->
-        <div class="form-group">
-          <label for="email">Usuário</label>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 14c0-3.31 2.91-6 6.5-6s6.5 2.69 6.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            </span>
-            <input type="text" id="email" placeholder="e-mail do grupo" autocomplete="username" required />
-          </div>
-        </div>
-
-        <!-- Senha -->
-        <div class="form-group">
-          <label for="password">Senha</label>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="10.5" r="1" fill="currentColor"/></svg>
-            </span>
-            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
-            <button type="button" class="input-toggle" id="togglePass" title="Mostrar senha">
-              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="8" rx="7" ry="5" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Lembrar + Esqueci -->
-        <div class="form-extra">
-          <label class="remember">
-            <input type="checkbox" id="rememberMe" />
-            Lembrar de mim
-          </label>
-          <a href="#" class="forgot-link">Esqueceu a senha?</a>
-        </div>
-
-        <!-- Botão -->
-        <button type="submit" class="btn-login" id="loginBtn">
-          <div class="spinner" id="spinner"></div>
-          <span id="btnText">Entrar no Sistema</span>
-          <svg id="btnIcon" width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8.5 4l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </form>
-
-      <div class="divider">Sistema Restrito</div>
-
-      <div class="system-status">
-        <div class="status-dot"></div>
-        <span>Grupo 4 · ENG037 · UFBA 2026.2</span>
-      </div>
+    <div>
+      <h2>Planejamento e controle da obra <span>em tempo real</span>.</h2>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Prazo, custo e produtividade calculados a partir dos apontamentos do canteiro.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Alertas de compras, equipamentos e efetivo antes que virem atraso.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Simulação de cenários e relatório para a diretoria em um clique.</li>
+      </ul>
     </div>
+    <small>Terminal Baía Norte · © 2026 Lume Consultoria</small>
+  </aside>
 
-    <div class="version">v2.1.0 · CTB Bahia · © 2026</div>
-  </div>
+  <main class="form">
+    <form class="caixa" id="f" autocomplete="on">
+      <h1>Entrar</h1>
+      <p class="sub">Use o seu nome de usuário.</p>
+      <label for="u">Usuário</label>
+      <div class="campo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <input id="u" name="username" autocomplete="username" placeholder="ex.: jorge" autofocus required />
+      </div>
+      <div class="dica">O seu primeiro nome, sem acento.</div>
+      <div class="erro" id="erro">Usuário não encontrado. Confira o nome e tente de novo.</div>
+      <button class="principal" type="submit">Entrar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="secundario" type="button" id="visitante">Entrar só para consultar</button>
+      <div class="rodape">Lume Consultoria · PCP</div>
+    </form>
+  </main>
 
   <script>
-    const NUVEM = !!(window.CFG.SUPABASE_URL && window.CFG.SUPABASE_KEY);
-
-    // Theme toggle
-    const themeBtn = document.getElementById('themeBtn');
-    const html = document.documentElement;
-    let isDark = true;
-
-    themeBtn.addEventListener('click', () => {
-      isDark = !isDark;
-      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    });
-
-    // Password toggle
-    const togglePass = document.getElementById('togglePass');
-    const passInput = document.getElementById('password');
-    let passVisible = false;
-
-    togglePass.addEventListener('click', () => {
-      passVisible = !passVisible;
-      passInput.type = passVisible ? 'text' : 'password';
-      togglePass.style.color = passVisible ? 'var(--blue)' : '';
-    });
-
-    // Form submit
-    const form = document.getElementById('loginForm');
-    const loginBtn = document.getElementById('loginBtn');
-    const spinner = document.getElementById('spinner');
-    const btnText = document.getElementById('btnText');
-    const btnIcon = document.getElementById('btnIcon');
-    const errorMsg = document.getElementById('errorMsg');
-    const errorText = document.getElementById('errorText');
-
-    function setLoading(loading) {
-      loginBtn.disabled = loading;
-      spinner.style.display = loading ? 'block' : 'none';
-      btnIcon.style.display = loading ? 'none' : '';
-      btnText.textContent = loading ? 'Entrando...' : 'Entrar no Sistema';
-    }
-
-    function showError(msg) {
-      errorText.textContent = msg;
-      errorMsg.classList.add('show');
-    }
-
-    function hideError() {
-      errorMsg.classList.remove('show');
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      hideError();
-      setLoading(true);
-
-      const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      if (!NUVEM) { window.location.href = 'index.html'; return; }   // modo demonstração: sem banco, sem login
-
-      try {
-        const sb = supabase.createClient(window.CFG.SUPABASE_URL, window.CFG.SUPABASE_KEY);
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (!error) {
-          if (document.getElementById('rememberMe').checked) localStorage.setItem('vlt_remember', email);
-          window.location.href = 'index.html';
-        } else {
-          showError('E-mail ou senha inválidos.');
-        }
-      } catch (err) {
-        showError('Não foi possível conectar ao servidor. Tente novamente.');
-      } finally {
-        setLoading(false);
-      }
-    });
-
-    // Modo demonstração: avisa e libera a entrada
-    if (!NUVEM) {
-      const n = document.createElement('div');
-      n.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:13px;background:rgba(245,158,11,.15);color:#f59e0b';
-      n.textContent = 'Modo demonstração: Supabase não configurado. Clique em Entrar (qualquer e-mail e senha) para abrir o sistema com os dados tratados.';
-      form.parentNode.insertBefore(n, form);
-      document.getElementById('email').required = false; document.getElementById('password').required = false;
-    } else {
-      supabase.createClient(window.CFG.SUPABASE_URL, window.CFG.SUPABASE_KEY).auth.getSession().then(r => { if (r.data.session) window.location.href = 'index.html'; });
-    }
-
-    // Lembrar email
-    const savedEmail = localStorage.getItem('vlt_remember');
-    if (savedEmail) {
-      document.getElementById('email').value = savedEmail;
-      document.getElementById('rememberMe').checked = true;
-    }
-
-    // Redirecionar se já logado
-    if (false) {
-      window.location.href = '/index.html';
-    }
+    // Usuários = integrantes que podem lançar (a mesma lista do banco, Store.EQUIPE). O nome escolhido vai em lancado_por.
+    const EQUIPE = ["Caíque", "Daniele", "Jorge", "Lígia", "Lívia", "Luma"].map(n => n.normalize("NFC"));
+    const chave = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+    const LS_NOME = "pcp_tbn_nome_v1", SS_VIS = "lume_visitante";
+    // chegar nesta tela = sair: esquece o usuário anterior
+    try { localStorage.removeItem(LS_NOME); sessionStorage.removeItem(SS_VIS); } catch (e) { /* sem storage */ }
+    document.getElementById("f").onsubmit = ev => {
+      ev.preventDefault();
+      const n = EQUIPE.find(x => chave(x) === chave(document.getElementById("u").value));
+      if (!n) { document.getElementById("erro").style.display = "block"; return; }
+      try { localStorage.setItem(LS_NOME, n); } catch (e) { /* sem storage */ }
+      location.href = "index.html";
+    };
+    document.getElementById("u").oninput = () => { document.getElementById("erro").style.display = "none"; };
+    document.getElementById("visitante").onclick = () => { try { sessionStorage.setItem(SS_VIS, "1"); } catch (e) { /* sem storage */ } location.href = "index.html"; };
   </script>
 </body>
 </html>

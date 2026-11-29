@@ -124,6 +124,9 @@ i[data-lucide] { display: inline-block; width: 18px; height: 18px; }
 /* ── 2. Menu lateral ───────────────────────────────────── */
 .sidebar { width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border); box-shadow: none; backdrop-filter: none; }
 .sidebar.collapsed { width: var(--sidebar-w-collapsed); }
+/* 29/11: recolhido, o logo (28 px) + o botão (32 px) + o espaçamento passavam dos 64 px e o botão de reabrir sumia. Agora só o botão fica, centralizado. */
+.sidebar.collapsed .sidebar-header { padding: 0; justify-content: center; }
+.sidebar.collapsed .logo { display: none; }
 .sidebar-header { height: var(--navbar-h); padding: 0 12px 0 16px; border-bottom: 1px solid var(--border); }
 .logo { gap: 10px; }
 .logo-icon svg { width: 28px; height: 28px; }

@@ -139,3 +139,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 26/11/2026: J41, onda 3 item 5 (modo apresentação).
 - 26/11/2026: J42, fechamento da onda 3 (R1 a R12 ligado e desligado; o que depende do Jorge).
 - 28/11/2026: J43, redesign profissional publicado (PR #43) e R1 a R12 de novo.
+- 29/11/2026: J44, entrada por nome de usuário, botão do menu corrigido e nome Lume Consultoria.
