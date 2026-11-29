@@ -589,4 +589,35 @@
       if (aberto && z.rotX != null) { z.rot.style.display = "block"; z.rot.style.zIndex = 4; } else z.rot.style.zIndex = "";
     }));
   })();
+
+  // ---- Item 10: resumo do topo em três cartões de bater o olho (quanto está pronto, quando entrega, o que atrasa) ----
+  (function () {
+    const CURTO = { "Edificação principal": "Galpão", "Pátio de manobras e acessos": "Pátio", "Quadras de contêineres cheios": "Contêineres cheios", "Quadras de contêineres vazios": "Contêineres vazios" };
+    const curto = n => CURTO[n.split(" (")[0]] || n.split(" (")[0];
+    EXT.init.push(() => {
+      const s = document.createElement("style");
+      s.textContent = `#section-m3d .m3k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+        #section-m3d .m3k-c{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:var(--radius,10px);background:var(--surface);border:1px solid var(--border)}
+        #section-m3d .m3k-ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+        #section-m3d .m3k-n{font-size:26px;line-height:30px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+        #section-m3d .m3k-t{font-size:13px;color:var(--text-secondary)}
+        #section-m3d .m3k-bar{position:relative;height:8px;border-radius:4px;background:var(--surface-2);margin-top:6px;overflow:visible}
+        #section-m3d .m3k-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+        #section-m3d .m3k-bar em{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--text)}
+        #section-m3d .m3k-x{flex:1;min-width:0}
+        @media(max-width:900px){#section-m3d .m3k{grid-template-columns:1fr}}`;
+      document.head.appendChild(s);
+    });
+    EXT.update.push(() => {
+      const E = th.E, PV = th.PV, atraso = PV.atrasoContrato || 0, seg = Object.values(th.info).filter(i => i.sit === "critica").map(i => curto(i.nome));
+      const corAv = E.avancoReal >= E.avancoPlan - FOLGA_RITMO ? SIT.andamento.css : seg.length ? SIT.critica.css : SIT.atrasada.css;
+      const ic = (cor, emoji) => `<span class="m3k-ic" style="background:${cor}22;color:${cor}">${emoji}</span>`;
+      $("#m3Resumo").innerHTML = `<div class="m3k">
+        <div class="m3k-c" title="Barra = o que já está pronto · tracinho = onde deveria estar">${ic(corAv, "🏗️")}<div class="m3k-x"><div class="m3k-n">${pct(E.avancoReal)}</div><div class="m3k-t">da obra pronta · deveria estar em ${pct(E.avancoPlan)}</div>
+          <div class="m3k-bar"><i style="width:${(100 * E.avancoReal).toFixed(1)}%;background:${corAv}"></i><em style="left:calc(${(100 * E.avancoPlan).toFixed(1)}% - 1px)"></em></div></div></div>
+        <div class="m3k-c">${ic(atraso > 0 ? SIT.critica.css : SIT.pronta.css, "📅")}<div class="m3k-x"><div class="m3k-n">${dbr(PV.dataFim)}</div><div class="m3k-t">${atraso > 0 ? `entrega prevista · <b style="color:${SIT.critica.css}">${atraso} dias úteis atrasada</b>` : "entrega prevista · dentro do prazo"}</div></div></div>
+        <div class="m3k-c">${ic(seg.length ? SIT.critica.css : SIT.pronta.css, seg.length ? "⚠️" : "✅")}<div class="m3k-x"><div class="m3k-n" style="font-size:20px">${seg.length ? esc(seg.join(", ")) : "Nada"}</div><div class="m3k-t">está atrasando a entrega</div></div></div>
+      </div>`;
+    });
+  })();
 })(window);
