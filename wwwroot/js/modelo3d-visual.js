@@ -620,4 +620,24 @@
       </div>`;
     });
   })();
+
+  // ---- Item 11: prédios sólidos que crescem + "fantasma" branco do tamanho que deveriam ter; as subáreas de dentro do galpão
+  //      saem da cena (ficavam vermelhas por cima do galpão e confundiam) e as máquinas sobem para o topo do prédio ----
+  EXT.init.push(() => {
+    const THREE = root.THREE;
+    Object.values(th.zonas).forEach(o => {
+      if (o.dentroEdif) { o.mesh.layers.set(1); o.contorno.layers.set(1); o.rotFixo = false; return; } // layer 1: nem desenha nem recebe clique
+      if (o.plana) return;
+      o.H *= 2.5; // prédios com altura exagerada 2,5× (só leitura visual): num terreno de 472 m, 10 m de galpão quase não aparecem
+      if (o.edif) { o.mesh.material.transparent = false; o.mesh.material.opacity = 1; o.mesh.material.depthWrite = true; o.mesh.material.needsUpdate = true; }
+      const fant = new THREE.Mesh(o.mesh.geometry, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false }));
+      fant.position.copy(o.mesh.position); fant.scale.y = 0.001; th.scene.add(fant); o.fantasma = fant;
+      o.contorno.material.color.setHex(0xffffff); o.contorno.material.opacity = 0.95;
+    });
+  });
+  EXT.frame.push(() => Object.values(th.zonas).forEach(o => { if (o.fantasma) { o.fantasma.scale.y = o.contorno.scale.y; o.fantasma.visible = o.contorno.scale.y > o.mesh.scale.y + 0.05; } }));
+  EXT.update.push(() => {
+    Object.values(th.zonas).forEach(o => { if (o.edif) o.mesh.material.opacity = 1; });
+    th.grupos.forEach(g => { const z = th.zonas[g.userData.zona]; if (z && !z.plana) g.position.y = z.mesh.position.y + (z.altAlvo || 0); });
+  });
 })(window);
