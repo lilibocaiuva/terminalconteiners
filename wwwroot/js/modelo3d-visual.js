@@ -401,4 +401,41 @@
       if (leg) leg.insertAdjacentHTML("beforeend", `<span><i style="background:#2c3036"></i>Pátio e quadras: asfalto escuro = já pavimentado</span><span><i style="background:#fff;border:1px solid #94a3b8;height:4px"></i>Linha branca = até onde deveria estar</span>`);
     });
   })();
+
+  // ---- Item 5: pilhas de contêineres de 40 pés (InstancedMesh) nas quadras — quantidade = capacidade da quadra × avanço real;
+  //      ocupam primeiro o lado sul, o mesmo que o asfalto pavimenta primeiro. Tons sóbrios para não confundir com o semáforo ----
+  (function () {
+    const QUADRAS = { PCH: [0x8e4a3c, 0x74392f, 0x2f4d78, 0x3b5f8c, 0x8a6236], PVZ: [0x8b9199, 0x9ca3af, 0x6f767f], REF: [0xf4f6f8, 0xe2e6ea] };
+    const CL = 12.2, CW = 2.44, CH = 2.6, PASSO_L = 12.8, PASSO_W = 2.8, BLOCO_L = 5, RUA_L = 14, BLOCO_W = 6, RUA_W = 9, MARGEM = 3, PISO = 0.4;
+    const rnd = s => { const x = Math.sin(s * 12.9898) * 43758.5453; return x - Math.floor(x); }; // pseudoaleatório fixo: as pilhas não mudam a cada recarga
+    const grupos = {};
+    EXT.init.push(() => {
+      const THREE = root.THREE, m4 = new THREE.Matrix4(), cor = new THREE.Color();
+      Object.keys(QUADRAS).forEach((id, qi) => {
+        const o = th.zonas[id]; if (!o || !o.sul) return;
+        const x0 = o.mesh.position.x - o.w / 2 + 1.5 + MARGEM, larg = o.w - 3 - 2 * MARGEM, comp = o.comp - 2 * MARGEM;
+        const fil = []; for (let x = 0, n = 0; x + CW <= larg; n++) { fil.push(x0 + x + CW / 2); x += PASSO_W; if ((n + 1) % BLOCO_W === 0) x += RUA_W; }
+        const bai = []; for (let z = 0, n = 0; z + CL <= comp; n++) { bai.push(o.sul - MARGEM - z - CL / 2); z += PASSO_L; if ((n + 1) % BLOCO_L === 0) z += RUA_L; }
+        const pos = []; let k = qi * 1000;
+        bai.forEach(zc => fil.forEach(xc => { k++; const alt = 1 + Math.floor(rnd(k) * 4); for (let a = 0; a < alt; a++) pos.push([xc, PISO + CH / 2 + a * CH, zc, QUADRAS[id][Math.floor(rnd(k * 7.3 + a) * QUADRAS[id].length)]]); }));
+        if (!pos.length) return;
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(CW, CH * 0.97, CL), new THREE.MeshLambertMaterial({ color: 0xffffff }), pos.length);
+        pos.forEach((s, i) => { m4.makeTranslation(s[0], s[1], s[2]); im.setMatrixAt(i, m4); im.setColorAt(i, cor.setHex(s[3])); });
+        im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+        im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = true; th.scene.add(im);
+        grupos[id] = { im, max: pos.length, alvo: 0, atual: 0 };
+      });
+      th.conteineres = grupos;
+    });
+    EXT.update.push(() => {
+      Object.keys(grupos).forEach(id => { const i = th.info[id]; grupos[id].alvo = Math.round(grupos[id].max * ((i && i.av) || 0)); });
+      const leg = $("#m3Legenda");
+      if (leg) leg.insertAdjacentHTML("beforeend", `<span><i style="background:linear-gradient(90deg,#8e4a3c 0 33%,#2f4d78 33% 66%,#9ca3af 66%)"></i>Contêineres = espaço já pronto para operar</span>`);
+    });
+    EXT.frame.push(dt => Object.values(grupos).forEach(g => {
+      if (g.atual === g.alvo) return;
+      g.atual += (g.alvo - g.atual) * (1 - Math.pow(1 - 0.12, dt * 60)); if (Math.abs(g.alvo - g.atual) < 1) g.atual = g.alvo;
+      g.im.count = Math.round(g.atual);
+    }));
+  })();
 })(window);
