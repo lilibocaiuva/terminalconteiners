@@ -652,3 +652,27 @@ Arquivos por integrante nesta pasta:
   - com `?recursos=0`, abre direto;
   - `node tests/calc.test.js`: "Tudo certo.".
 - **Pergunta do Jorge sobre tirar ".vercel.app" do endereço:** só com domínio próprio (ex.: `lumeconsultoria.com.br`, comprado no registro.br, cerca de R$ 40 por ano). Depois é só ligar o domínio no painel da Vercel. Sem domínio comprado, não dá. A decisão de gasto é do Jorge.
+
+### Entrada J45 — 3D rodada 1: terminal reconhecível, vistas, contêineres e tour (29/11/2026, Claude Code)
+- **Pedido do Jorge:** o 3D "parece gráfico de barras"; um leigo deve entender em 5 segundos que é um terminal de contêineres em obra. Manter o significado (cor = situação, altura ou preenchimento = avanço real, contorno = previsto, clique = atividades). Sem trocar a r128, sem .glb, tudo atrás de `RECURSOS.visual3D`, um commit por item na branch `3d-rodada-1`.
+- **O que a IA fez:**
+  - Criou `js/modelo3d-visual.js`, que só entra com a chave ligada e substitui o `MODELO3D` com a mesma interface. O `modelo3d.js` e o `app.js` não mudaram. Primeiro commit = o 3D de antes, com "ganchos"; cada item é um bloco no fim do arquivo.
+  - Itens 1 a 7, um commit cada: enquadramento e vistas com voo; sombras, céu e névoa; transição suave; pátio e quadras por asfalto crescendo + linha do previsto; contêineres (InstancedMesh); rótulos sem sobreposição e coluna lateral; Tour de ~40 s.
+  - Extra, pensando na apresentação: atalho `?3d=0` / `?3d=1`, que desliga só o 3D novo, sem publicar de novo.
+- **O que a IA errou e como foi corrigido:**
+  - **Rótulos:** a prioridade por tamanho de área escondia o "Galpão" atrás do "Pátio". Correção: ordem fixa (Galpão, Cheios, Pátio, Vazios, Gates…).
+  - **Tour:** a primeira versão dizia "140 dos 1.365 contêineres previstos". Esse total vinha do desenho das pilhas, não de dado do projeto: seria um número inventado na apresentação. Correção: a frase usa o avanço real e o previsto de cada quadra, lidos do sistema. Os contêineres na cena estão documentados como ilustrativos.
+  - **Vista Gates:** o primeiro ângulo mostrava as quadras de lado e cortadas. Correção: ângulo pelo sudeste.
+  - **Barra de controles:** com o botão Tour, a barra quebrava em duas linhas em 1366 px. Correção: largura mínima menor para o controle de data.
+  - **Grade de 20 m:** sobre o terreno claro, ela voltava a dar cara de gráfico. A IA tirou a grade; a escala agora vem dos contêineres e da via.
+  - **Parar o tour:** a cena ficava na semana em que parou. Correção: parar volta para Hoje.
+- **Teste (local, 1366 × 768):**
+  - as 4 vistas voam e enquadram;
+  - clique no Galpão abre as 14 atividades e destaca o rótulo;
+  - o tour roda até o fim (~42 s), com frases de 01/06 a 13/11 e o final "20% pronta, plano 36%, término 10/05/2027, 14 dias úteis depois do contrato";
+  - o botão para e volta a Hoje;
+  - sem erros no console;
+  - com `?recursos=0` e com `?3d=0` volta o 3D anterior (sem vistas, tour nem coluna);
+  - `node tests/calc.test.js`: "Tudo certo.".
+  - O FPS não dá para medir no navegador interno (fica oculto e é limitado); foi medido no site publicado (abaixo).
+- **Domínio antigo:** `pcp-vlt.vercel.app` foi removido pelo painel da Vercel (projeto → menu lateral → Domains → ⋯ → Disconnect Domain) e responde 404. A M8 está feita.

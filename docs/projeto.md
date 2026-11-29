@@ -78,6 +78,18 @@
 
 Atalho: `?recursos=0` desliga todos os recursos da onda 3 neste navegador; `?recursos=1` religa.
 R1 a R12 conferem no site publicado com os recursos ligados e desligados (J42), e de novo depois do redesign profissional, PR #43 (J43).
+### 3D rodada 1 (29/11/2026): chave `RECURSOS.visual3D`
+Arquivo novo `js/modelo3d-visual.js` (o `modelo3d.js` e o `app.js` não mudaram). Itens, um commit cada (J45):
+1. Câmera mostra o terreno inteiro; vistas Geral, Galpão, Pátio e Gates com voo suave; voo até a área clicada.
+2. Sombras, céu em degradê, névoa leve, terreno de terra e via de acesso.
+3. Alturas mudam com transição suave (controle de data, Ver a obra crescer, Hoje).
+4. Pátio, gates e quadras: avanço = asfalto escuro crescendo da borda sul; previsto = linha branca; moldura na cor da situação.
+5. Contêineres de 40 pés nas quadras (quantidade = capacidade desenhada × avanço real; ilustrativo).
+6. Rótulos nas zonas principais, sem sobreposição; legenda e lista numa coluna fora da cena.
+7. Botão Tour (~40 s) com frases de números lidos do sistema, terminando em Hoje.
+
+Desligar: `RECURSOS.visual3D = false` em config.js (precisa publicar) ou, na hora, abrir o site com `?3d=0` (só o 3D; `?3d=1` religa). `?recursos=0` também desliga, junto com os outros recursos.
+
 ### O que depende do Jorge depois da onda 3 (26/11/2026)
 1. **Cota do Gemini (decisão de gasto):** a foto, o Copiloto e o relatório usam a mesma chave gratuita. Nos testes a cota acabou várias vezes (429). Escolher entre: (a) não testar IA no dia 29 e confiar no reserva `flash-lite`; (b) ativar o faturamento do Google AI Studio (alguns centavos por dia de uso).
 2. Criar o secret `GEMINI_API_KEY` e apagar `ANTHROPIC_API_KEY` e "PCP IA" (pendência antiga).
@@ -85,7 +97,7 @@ R1 a R12 conferem no site publicado com os recursos ligados e desligados (J42), 
 4. Testar o microfone 🎤 no Copiloto (Chrome ou Edge, permitir o microfone).
 5. Opcional: e-mail do boletim diário, com os secrets `RESEND_API_KEY` e `RESEND_TO` (conta grátis no resend.com).
 6. Ensaiar o 🎬 uma vez antes do dia 30 (o ensaio não suja a base).
-7. Pendências que continuam: digitar a semana de campo B1–B10 (≥ 3 pessoas), remover `pcp-vlt.vercel.app` em Vercel → Settings → Domains, decidir como apresentar o S2, diários da Luma e da Daniele, e atualizar o diário no Drive (está na J11).
+7. Pendências que continuam: digitar a semana de campo B1–B10 (≥ 3 pessoas), decidir como apresentar o S2, diários da Luma e da Daniele, e atualizar o diário no Drive (está na J11).
 8. Se algo falhar ao vivo: abrir `lumeconsultoria.vercel.app/?recursos=0`. Para parar o boletim automático: `select cron.unschedule('pcp-boletim-diario');`.
 
 
@@ -100,7 +112,7 @@ R1 a R12 conferem no site publicado com os recursos ligados e desligados (J42), 
 | M5 ✅ | Identidade Lume Consultoria: nome, logo SVG e títulos (J33) | — | — | Só HTML |
 | M6 📄 | Deploy automático: dois caminhos e mensagem para a Lígia em docs/deploy-automatico.md (J34) | Baixo para a nota | Depende da Lígia | Não |
 | M7 ✅ | README e CONTEXTO em dia com o que mudou (sem login, banco já criado) | Médio: o professor lê o README | Pequeno | Não |
-| M8 ⏳ | Domínio antigo: a linha de comando só remove o alias, e cada publicação o recria. Falta tirar pcp-vlt.vercel.app em Vercel → Settings → Domains (J36) | — | 2 cliques (Jorge) | Não |
+| M8 ✅ | Domínio antigo pcp-vlt.vercel.app removido pelo painel da Vercel (projeto lumeconsultoria → menu lateral → Domains → ⋯ → Disconnect Domain) em 29/11; responde 404 (J45) | — | — | Não |
 
 **Ordem sugerida:** M1 → M7 → M2 → (conferir o enunciado) M4 → M3 → M5. M1 precisa estar no ar **antes** da equipe começar a digitar.
 
@@ -140,3 +152,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 26/11/2026: J42, fechamento da onda 3 (R1 a R12 ligado e desligado; o que depende do Jorge).
 - 28/11/2026: J43, redesign profissional publicado (PR #43) e R1 a R12 de novo.
 - 29/11/2026: J44, entrada por nome de usuário, botão do menu corrigido e nome Lume Consultoria.
+- 29/11/2026: J45, 3D rodada 1 (chave visual3D) e domínio antigo removido (M8 feita).
