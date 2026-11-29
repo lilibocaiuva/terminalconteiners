@@ -556,4 +556,37 @@
     if (dica) { let t = setTimeout(() => dica.classList.add("some"), 6000); cv.addEventListener("pointerenter", () => { dica.classList.remove("some"); clearTimeout(t); t = setTimeout(() => dica.classList.add("some"), 4000); }); }
   });
 
+  // ---- Item 9: rótulos viram anéis de progresso (pizza na cor da situação + tracinho branco onde deveria estar);
+  //      o nome só aparece ao passar o mouse ou na área clicada ----
+  (function () {
+    const NOME = { GALPAO: "Galpão", PATIO: "Pátio", DOCAS: "Docas", APOIO: "Apoio", UTIL: "Utilidades", CANTEIRO: "Canteiro", GAT: "Gates", PCH: "Contêineres cheios", PVZ: "Contêineres vazios", REF: "Reefer", OFI: "Oficina" };
+    let sobId = null;
+    EXT.init.push(() => {
+      const s = document.createElement("style");
+      s.textContent = `#section-m3d .m3-rot.anel{background:none;border:0;padding:0;box-shadow:none}
+        #section-m3d .m3-rot.anel .cx{display:flex;flex-direction:column;align-items:center;gap:3px}
+        #section-m3d .m3-rot.anel .pz{width:38px;height:38px;border-radius:50%;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.35);
+          background:conic-gradient(from calc(var(--q) * 3.6deg - 3deg), #111318 0 6deg, transparent 6deg), conic-gradient(#fff calc(var(--p) * 1%), rgba(17,19,24,.45) 0)}
+        #section-m3d .m3-rot.anel .pz::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c)}
+        #section-m3d .m3-rot.anel .pz b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+        #section-m3d .m3-rot.anel .nm{display:none;background:#111318;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+        #section-m3d .m3-rot.anel.aberto .nm{display:block}
+        #section-m3d .m3-rot.anel.aberto .pz{width:46px;height:46px}`;
+      document.head.appendChild(s);
+    });
+    EXT.update.push(() => Object.keys(NOME).forEach(id => {
+      const o = th.zonas[id], i = th.info[id]; if (!o || !i) return;
+      const p = i.av == null ? 0 : Math.round(100 * i.av), q = i.plan == null || i.sit === "pronta" ? -10 : Math.round(100 * i.plan);
+      o.rot.className = "m3-rot anel"; o.rotFixo = i.av != null; if (!o.rotFixo) { o.rotVisivel = false; return; }
+      o.rot.innerHTML = `<div class="cx"><span class="pz" style="--p:${p};--q:${q};--c:${SIT[i.sit].css}"><b>${i.av == null ? "–" : p + "%"}</b></span><span class="nm">${NOME[id]}</span></div>`;
+      o.rotLarg = 46;
+    }));
+    // quem está sob o mouse (uma consulta por quadro) abre o nome; o anel fica por cima dos outros
+    EXT.frame.push(() => { const s = th.mouse ? th.zonaSob() : null; sobId = s && s.zona ? (s.zona.herdaDe || s.zona.id) : null; });
+    EXT.depois.push(() => Object.values(th.zonas).forEach(z => {
+      if (!z.rot.classList.contains("anel")) return;
+      const aberto = z.selecionada || z.id === sobId; z.rot.classList.toggle("aberto", aberto);
+      if (aberto && z.rotX != null) { z.rot.style.display = "block"; z.rot.style.zIndex = 4; } else z.rot.style.zIndex = "";
+    }));
+  })();
 })(window);
