@@ -347,4 +347,18 @@
     Object.values(th.zonas).forEach(o => { o.mesh.castShadow = true; o.mesh.receiveShadow = true; });
   });
   EXT.update.push(() => th.grupos.forEach(g => g.traverse(m => { if (m.isMesh) m.castShadow = true; })));
+
+  // ---- Item 3: animação suave — cada valor guarda o alvo e se aproxima um pouco a cada quadro (fator 0,12 a 60 quadros/s) ----
+  (function () {
+    const vivos = new Set();
+    H.anima = (obj, eixo, v, prop) => { const p = prop || "scale", a = obj.userData.alvos || (obj.userData.alvos = {}); a[p + "." + eixo] = v; vivos.add(obj); };
+    EXT.frame.push(dt => {
+      const k = 1 - Math.pow(1 - 0.12, dt * 60);
+      vivos.forEach(obj => {
+        let fim = true; const a = obj.userData.alvos;
+        Object.keys(a).forEach(ch => { const [p, e] = ch.split("."), d = a[ch] - obj[p][e]; if (Math.abs(d) > 0.002) { obj[p][e] += d * k; fim = false; } else obj[p][e] = a[ch]; });
+        if (fim) vivos.delete(obj);
+      });
+    });
+  })();
 })(window);
