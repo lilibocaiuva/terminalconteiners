@@ -474,4 +474,57 @@
       });
     });
   })();
+
+  // ---- Item 7: Tour de ~40 s para a apresentação — voa pelas vistas, avança as semanas e mostra frases com os números
+  //      lidos do sistema em cada data (nada fixo no código); termina em "Hoje" com a previsão de término ----
+  (function () {
+    let id = 0;
+    const br = n => Math.round(n).toLocaleString("pt-BR");
+    function frase(txt) {
+      let el = $("#m3Tour");
+      if (!el) { el = document.createElement("div"); el.id = "m3Tour"; el.setAttribute("aria-live", "polite"); $("#cv3").appendChild(el); }
+      el.style.display = txt ? "block" : "none"; if (txt) el.innerHTML = txt;
+      const dica = $("#cv3 .m3-dica"); if (dica) dica.style.visibility = txt ? "hidden" : "";
+    }
+    function botao(rodando) { const b = $("#tour3"); if (b) b.innerHTML = rodando ? '<i data-lucide="square"></i>Parar tour' : '<i data-lucide="clapperboard"></i>Tour'; }
+    const semana = () => `Semana ${$("#sl3").value} · ${dbr(th.data)}: obra <b>${pct(th.E.avancoReal)} pronta</b> · o plano pedia ${pct(th.E.avancoPlan)}`;
+    async function tour() {
+      const meu = ++id, vivo = () => meu === id, espera = ms => new Promise(r => setTimeout(r, ms));
+      const s = $("#sl3"), ctx = th.ctx, ir = n => { s.value = n; atualizar(ctx); }, max = +s.max;
+      const andar = async (de, ate, ms) => { const passos = Math.max(1, ate - de); for (let n = de; n <= ate; n++) { if (!vivo()) return false; ir(n); frase(semana()); await espera(ms / passos); } return vivo(); };
+      botao(true); selecionar(null);
+      const areas = Object.values(th.zonas).filter(z => !z.dentroEdif).length;
+      ir(0); th.voarVista("geral");
+      frase(`Este é o <b>Terminal Baía Norte</b>: terreno de ${br(th.TW)} × ${br(th.TL)} m e ${areas} áreas de obra. Cada cor mostra a situação da área.`);
+      await espera(5000); if (!vivo()) return;
+      th.voarVista("patio"); if (!(await andar(0, Math.floor(max / 2), 8000))) return;
+      th.voarVista("galpao"); if (!(await andar(Math.floor(max / 2) + 1, max, 8000))) return;
+      const g = th.info.GALPAO;
+      if (g) frase(`<b>Galpão</b>: ${pct(g.av)} pronto, deveria estar em ${pct(g.plan)} — ${SIT[g.sit].nome.toLowerCase()}.`);
+      await espera(5500); if (!vivo()) return;
+      th.voarVista("gates");
+      // a quantidade de contêineres na cena é ilustrativa (desenho), então a frase usa o avanço real das quadras, que vem do sistema
+      const q = [["PCH", "cheios"], ["PVZ", "vazios"], ["REF", "reefer"]].filter(([k]) => th.info[k]).map(([k, n]) => `${n} ${pct(th.info[k].av)} (plano ${pct(th.info[k].plan)})`);
+      frase(`<b>Quadras de contêineres</b> prontas para operar: ${q.join(" · ")}. Asfalto escuro e contêineres = pronto; linha branca = onde deveria estar.`);
+      await espera(6500); if (!vivo()) return;
+      ir(max); th.voarVista("geral");
+      const E = th.E, PV = th.PV, seg = Object.values(th.info).filter(i => i.sit === "critica").map(i => i.nome.split(" (")[0]);
+      frase(`<b>Hoje, ${dbr(th.data)}</b>: obra ${pct(E.avancoReal)} pronta (o plano pedia ${pct(E.avancoPlan)}).` +
+        (PV.dataFim ? ` Previsão de término: <b>${dbr(PV.dataFim)}</b>` + (PV.atrasoContrato > 0 ? ` — ${PV.atrasoContrato} dias úteis depois do contrato.` : " — dentro do prazo do contrato.") : "") +
+        (seg.length ? `<br>O que segura a entrega: ${esc(seg.join(", "))}.` : ""));
+      await espera(8000); if (!vivo()) return;
+      parar();
+    }
+    function parar(voltarHoje) { id++; frase(""); botao(false); if (voltarHoje && th.ctx) { const s = $("#sl3"); s.value = s.max; atualizar(th.ctx); } }
+    EXT.init.push(() => {
+      const b = document.createElement("button"); b.className = "btn btn-ghost btn-xs"; b.id = "tour3"; b.type = "button"; b.title = "Passeio automático de 40 segundos pela obra, para apresentar";
+      $("#play3").insertAdjacentElement("afterend", b); botao(false);
+      b.onclick = () => { if ($("#m3Tour") && $("#m3Tour").style.display === "block") parar(true); else tour(); };
+      const s = document.createElement("style");
+      s.textContent = `#m3Tour{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(92%,640px);z-index:5;padding:12px 18px;border-radius:10px;background:rgba(17,19,24,.9);color:#fff;font-size:15px;line-height:22px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none}
+        #m3Tour b{color:#fdba74}
+        #section-m3d .m3-controles input{min-width:110px}`;
+      document.head.appendChild(s);
+    });
+  })();
 })(window);
