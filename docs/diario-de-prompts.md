@@ -635,3 +635,20 @@ Arquivos por integrante nesta pasta:
 | Onda 3 | 📷 foto, 🔔 sino, 🎬 roteiro e Copiloto aparecem | somem (só fica o Copiloto) |
 
 - `node tests/calc.test.js`: "Tudo certo.". Nenhum número mudou em relação à J42.
+
+### Entrada J44 — Entrada por nome de usuário, botão do menu e nome "Lume Consultoria" (29/11/2026, Claude Code)
+- **Pedido do Jorge:** "E-mail do grupo? Coloque pra entrar com o nome de usuário. [...] o botão de abrir e fechar as abas laterais está bugado. Ele some quando fecha as abas. [...] O nome do site eu quero que seja Lume Consultoria."
+- **O que a IA fez:**
+  - **`login.html` refeito** no visual do redesign: à esquerda, a marca e três frases de valor; à direita, "Usuário" (o primeiro nome, aceita com ou sem acento e maiúscula). Ao entrar, o nome vira o "Seu nome" dos lançamentos (`lancado_por`). Também tem "Entrar só para consultar" (visitante, que não grava). Saiu o e-mail, a senha e o "Esqueceu a senha?".
+  - **Decisão honesta:** o sistema não tem senha por pessoa (desde a J8 o acesso é livre e a proteção fica no banco: sem login do Supabase, só se lança ou apaga linha da tela). Uma senha conferida só no navegador seria enfeite, então a IA não pôs.
+  - `js/entrada.js` + chave `RECURSOS.telaLogin`: sem usuário escolhido, o site abre a tela de entrada. Com a chave desligada (ou `?recursos=0`), abre direto, como antes. Ao voltar para a tela de entrada (botão Sair), o usuário anterior é esquecido.
+  - **Botão do menu lateral:** com o menu recolhido (64 px), o logo (28 px), o botão (32 px) e os espaçamentos passavam da largura e o botão de reabrir sumia. Correção: recolhido, o logo some e o botão fica centralizado (`lume-ds.css`).
+  - **Nome:** a aba do navegador, o menu e o app instalado agora mostram "Lume Consultoria" (o menu mostra "Terminal Baía Norte" embaixo).
+- **Teste (local):**
+  - sem usuário → tela de entrada;
+  - "xyz" → "Usuário não encontrado";
+  - "Ligia" → entra como **Lígia**, e o "Seu nome" vem preenchido;
+  - o menu recolhe e reabre pelo botão, que continua visível;
+  - com `?recursos=0`, abre direto;
+  - `node tests/calc.test.js`: "Tudo certo.".
+- **Pergunta do Jorge sobre tirar ".vercel.app" do endereço:** só com domínio próprio (ex.: `lumeconsultoria.com.br`, comprado no registro.br, cerca de R$ 40 por ano). Depois é só ligar o domínio no painel da Vercel. Sem domínio comprado, não dá. A decisão de gasto é do Jorge.

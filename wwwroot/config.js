@@ -22,7 +22,8 @@ window.RECURSOS = {
   sino: true,               // sino com o boletim diário automático (Edge Function boletim-diario)
   copilotoFerramentas: true, // Copiloto consulta o banco por ferramentas somente leitura
   voz: true,                // microfone no Copiloto (só aparece se o navegador suportar)
-  modoApresentacao: true    // roteiro guiado dos 4 minutos ao vivo + ensaio
+  modoApresentacao: true,   // roteiro guiado dos 4 minutos ao vivo + ensaio
+  telaLogin: true           // abre a tela de entrada por nome de usuário (login.html) antes do sistema
 };
 (function () {
   let modo = null;
