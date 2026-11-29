@@ -1,0 +1,271 @@
+/* Obra em 3D — versão visual (rodada 1, 29/11/2026). Só entra com RECURSOS.visual3D = true em config.js.
+ * Parte do js/modelo3d.js, que continua intacto e volta a valer com a chave desligada (ou com ?recursos=0).
+ * Mesmo significado do original: cor = situação, altura ou preenchimento = avanço real, contorno = previsto, clique = atividades.
+ * A base abaixo reproduz o original e abre "ganchos" (EXT); cada item da rodada é um bloco no fim do arquivo:
+ * 1 câmera e vistas · 2 sombras, céu e névoa · 3 animação suave · 4 zonas planas por preenchimento · 5 contêineres · 6 rótulos e barra lateral · 7 tour.
+ * Lê os mesmos cálculos do calc.js (P.zonas, P.evm, P.previsao); não grava nada.
+ */
+(function (root) {
+  "use strict";
+  if (!(root.RECURSOS && root.RECURSOS.visual3D) || !root.MODELO3D) return;
+  const SIT = root.MODELO3D.SIT;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = v => (v == null || !isFinite(v) ? "–" : Math.round(100 * v) + "%");
+  const dbr = s => (s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "–");
+  const FOLGA_RITMO = 0.05;
+
+  // Ganchos: init (uma vez, antes do 1º quadro), frame (antes de desenhar), depois (após posicionar etiquetas),
+  // update (fim de cada atualização), sel (seleção de área), interacao (usuário mexeu na câmera), resize.
+  const EXT = { init: [], frame: [], depois: [], update: [], sel: [], interacao: [], resize: [] };
+  // H.anima: troca de valor de escala/posição. Na base é imediata; o item 3 troca por uma transição suave.
+  const H = { anima: (obj, eixo, v, prop) => { obj[prop || "scale"][eixo] = v; } };
+  let th = null, play = null;
+
+  function estilos() {
+    if ($("#m3css")) return;
+    const s = document.createElement("style"); s.id = "m3css";
+    s.textContent = `
+      .m3-resumo{font-size:1.05rem;line-height:1.55;margin-bottom:12px}
+      .m3-resumo b{font-size:1.15rem}
+      .m3-geral{position:relative;height:22px;border-radius:11px;background:rgba(148,163,184,.25);overflow:hidden;margin:8px 0 4px}
+      .m3-geral i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;transition:width .4s}
+      .m3-geral em{position:absolute;top:-3px;bottom:-3px;width:3px;background:#fff;box-shadow:0 0 0 1px #0006}
+      .m3-legenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 12px;font-size:.92rem}
+      .m3-legenda span{display:inline-flex;align-items:center;gap:6px}
+      .m3-legenda i{width:16px;height:16px;border-radius:4px;display:inline-block}
+      .m3-wrap{display:flex;gap:12px;align-items:stretch}
+      #cv3{flex:1;min-width:0;height:560px;position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0b1726 0%,#16283f 55%,#1d3550 100%)}
+      #m3Lista{width:320px;max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+      .m3-item{padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.08);transition:background .2s}
+      .m3-item:hover,.m3-item.sel{background:rgba(59,130,246,.18);border-color:#3b82f6}
+      .m3-item .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.92rem}
+      .m3-item .b{position:relative;height:12px;border-radius:6px;background:rgba(148,163,184,.25);margin:6px 0 4px;overflow:hidden}
+      .m3-item .b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .4s}
+      .m3-item .b em{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+      .m3-item small{opacity:.8}
+      .m3-rot{position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font-size:12px;font-weight:600;color:#fff;
+        background:rgba(8,13,20,.72);border-left:4px solid #888;padding:3px 7px;border-radius:6px;z-index:2}
+      .m3-controles{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+      .m3-controles input{flex:1;min-width:200px}
+      .m3-dica{font-size:.85rem;opacity:.75;margin-top:6px}
+      @media(max-width:900px){.m3-wrap{flex-direction:column}#m3Lista{width:auto;max-height:none}#cv3{height:420px}}`;
+    document.head.appendChild(s);
+  }
+
+  function situacao(z, criticas, porId) {
+    if (z.av == null) return "semObra";
+    const atrasadasCriticas = (z.atividades || []).filter(id => criticas.has(id) && porId[id] && porId[id].av < porId[id].plan - 0.005);
+    z.criticasAtrasadas = atrasadasCriticas;
+    if (z.av >= 0.995) return "pronta";
+    if (atrasadasCriticas.length) return "critica";
+    if (z.av < z.plan - FOLGA_RITMO) return "atrasada";
+    if (z.av <= 0.005 && z.plan <= 0.005) return "naoComecou";
+    return "andamento";
+  }
+
+  function iniciar(ctx) {
+    const box = $("#cv3");
+    if (!root.THREE) { $("#msg3").textContent = "Biblioteca 3D não carregou (sem internet?). Recarregue a página."; return false; }
+    if (th) return true;
+    estilos();
+    const THREE = root.THREE, { M, P } = ctx, Z = M.g("13_layout_zonas"), ter = Z.find(z => z.id_zona === "TERRENO") || { largura_x_m: 190.9, comprimento_y_m: 472 };
+    const TW = P.num(ter.largura_x_m), TL = P.num(ter.comprimento_y_m), w = box.clientWidth || 900, h = box.clientHeight || 560;
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, w / h, 1, 6000), ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    ren.setPixelRatio(Math.min(2, root.devicePixelRatio || 1)); ren.setSize(w, h); box.appendChild(ren.domElement);
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x334155, 0.85); scene.add(hemi);
+    const sol = new THREE.DirectionalLight(0xffffff, 0.75); sol.position.set(-220, 520, 260); scene.add(sol);
+    const chao = new THREE.Mesh(new THREE.PlaneGeometry(TW, TL), new THREE.MeshLambertMaterial({ color: 0x3f5266 })); chao.rotation.x = -Math.PI / 2; chao.position.set(TW / 2, -0.06, -TL / 2); scene.add(chao);
+    const borda = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(TW, TL)), new THREE.LineBasicMaterial({ color: 0x94a3b8 })); borda.rotation.x = -Math.PI / 2; borda.position.copy(chao.position); scene.add(borda);
+    const grade = new THREE.GridHelper(Math.max(TW, TL) * 1.6, Math.round(Math.max(TW, TL) * 1.6 / 20), 0x2a3b52, 0x22324a); grade.position.set(TW / 2, -0.1, -TL / 2); scene.add(grade);
+
+    const zonas = {}, lab = document.createElement("div"); lab.id = "lab3"; box.appendChild(lab);
+    Z.filter(z => z.id_zona !== "TERRENO").forEach(z => {
+      const x = P.num(z.x_m), y = P.num(z.y_m), ww = P.num(z.largura_x_m), ll = P.num(z.comprimento_y_m), edif = z.tipo_zona === "EDIFICACAO", dentroEdif = !!(z.id_zona_pai && Z.find(q => q.id_zona === z.id_zona_pai && q.tipo_zona === "EDIFICACAO"));
+      const g = new THREE.BoxGeometry(ww, 1, ll); g.translate(0, 0.5, 0);
+      const mat = new THREE.MeshLambertMaterial({ color: SIT.semObra.cor, transparent: true, opacity: edif ? 0.25 : 0.95, depthWrite: !edif, emissive: 0x000000 });
+      const mesh = new THREE.Mesh(g, mat); mesh.position.set(x + ww / 2, dentroEdif ? 0.02 : 0, -(y + ll / 2));
+      mesh.userData = { id: z.id_zona };
+      const contorno = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })); contorno.position.copy(mesh.position);
+      scene.add(mesh); scene.add(contorno);
+      const rot = document.createElement("div"); rot.className = "m3-rot"; lab.appendChild(rot);
+      zonas[z.id_zona] = { rotOff: 0, id: z.id_zona, nome: z.nome_zona, tipo: z.tipo_zona, pai: z.id_zona_pai || null, edif, dentroEdif, H: Math.max(P.num(z.altura_m), 0.8), mesh, contorno, rot, w: ww, l: ll };
+    });
+    Object.values(zonas).filter(o => o.l > 150 && !o.edif).sort((a, b) => a.mesh.position.x - b.mesh.position.x).forEach((o, i, arr) => { o.rotOff = (-0.38 + 0.76 * (arr.length > 1 ? i / (arr.length - 1) : 0.5)) * o.l; });
+
+    // câmera orbital: arrastar gira, botão direito/Shift move, rolagem aproxima
+    const cs = { alvo: new THREE.Vector3(TW / 2, 0, -TL / 2), az: 0.55, pol: 0.85, dist: Math.max(TL * 0.95, 400) };
+    let arr = false, mover = false, px = 0, py = 0, clique = null;
+    const c = ren.domElement, ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); c.style.touchAction = "none";
+    const mexeu = () => EXT.interacao.forEach(f => f());
+    c.addEventListener("contextmenu", e => e.preventDefault());
+    c.addEventListener("pointerdown", e => { arr = true; mover = e.button === 2 || e.shiftKey; px = e.clientX; py = e.clientY; clique = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointerup", e => { arr = false; if (clique && Math.abs(e.clientX - clique[0]) + Math.abs(e.clientY - clique[1]) < 5) { atualizarMouse(e); const z = zonaSob(); selecionar(z ? z.alvoInfo : null); } });
+    const atualizarMouse = e => { const r = c.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); th.mouse = [e.clientX - r.left, e.clientY - r.top]; };
+    c.addEventListener("pointermove", e => {
+      if (arr && mover) { mexeu(); const k = cs.dist * 0.0012, dx = (e.clientX - px) * k, dy = (e.clientY - py) * k; cs.alvo.x -= dx * Math.cos(cs.az) + dy * Math.sin(cs.az); cs.alvo.z -= -dx * Math.sin(cs.az) + dy * Math.cos(cs.az); }
+      else if (arr) { mexeu(); cs.az -= (e.clientX - px) * 0.006; cs.pol = Math.max(0.15, Math.min(1.45, cs.pol + (e.clientY - py) * 0.005)); }
+      px = e.clientX; py = e.clientY; atualizarMouse(e);
+    });
+    c.addEventListener("pointerleave", () => { th.mouse = null; $("#tip3").style.display = "none"; });
+    c.addEventListener("wheel", e => { e.preventDefault(); mexeu(); cs.dist = Math.max(80, Math.min(1900, cs.dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+
+    const zonaSob = () => {
+      ray.setFromCamera(mouse, cam);
+      const hit = ray.intersectObjects(Object.values(zonas).map(z => z.mesh).concat(th.pick, th.equip || []), false)[0];
+      if (!hit) return null;
+      if (hit.object.userData.equip) return { equip: hit.object.userData.equip };
+      const z = zonas[hit.object.userData.id]; return z ? { zona: z, alvoInfo: z.herdaDe || z.id } : null;
+    };
+    th = { scene, cam, ren, zonas, cs, hemi, sol, chao, borda, grade, TW, TL, box, mouse: null, equip: [], pick: [], grupos: [], info: {}, sel: null, zonaSob };
+    new (root.ResizeObserver || function () { return { observe() {} }; })(() => { const w2 = box.clientWidth, h2 = box.clientHeight; if (w2 && h2) { ren.setSize(w2, h2); cam.aspect = w2 / h2; cam.updateProjectionMatrix(); EXT.resize.forEach(f => f()); } }).observe(box);
+    EXT.init.forEach(f => f(ctx));
+
+    const v = new THREE.Vector3(); let t0 = performance.now();
+    (function laco(t) {
+      const dt = Math.min(0.1, Math.max(0, ((t || performance.now()) - t0) / 1000)); t0 = t || performance.now();
+      EXT.frame.forEach(f => f(dt));
+      cam.position.set(cs.alvo.x + cs.dist * Math.sin(cs.pol) * Math.sin(cs.az), cs.dist * Math.cos(cs.pol), cs.alvo.z + cs.dist * Math.sin(cs.pol) * Math.cos(cs.az)); cam.lookAt(cs.alvo);
+      const W = c.clientWidth, Hh = c.clientHeight;
+      Object.values(zonas).forEach(z => {
+        z.rotX = null;
+        if (!z.rotVisivel) { z.rot.style.display = "none"; return; }
+        v.set(z.mesh.position.x, z.mesh.position.y + z.mesh.scale.y + 2, z.mesh.position.z + z.rotOff).project(cam);
+        if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) { z.rot.style.display = "none"; return; }
+        z.rotX = (v.x + 1) / 2 * W; z.rotY = (1 - v.y) / 2 * Hh;
+        z.rot.style.display = "block"; z.rot.style.left = z.rotX + "px"; z.rot.style.top = z.rotY + "px";
+      });
+      EXT.depois.forEach(f => f(W, Hh));
+      const tip = $("#tip3");
+      if (th.mouse && !arr) {
+        const s = zonaSob();
+        if (s && s.equip) { const q = s.equip; tip.style.display = "block"; tip.innerHTML = `<b>${esc(q.id)}</b> · ${esc(q.descricao)}<br>${esc(q.frase)}`; }
+        else if (s && s.zona && th.info[s.alvoInfo]) { const i = th.info[s.alvoInfo]; tip.style.display = "block"; tip.innerHTML = `${SIT[i.sit].icone} <b>${esc(i.nome)}</b><br>${esc(i.frase)}<br><small>clique para ver as atividades</small>`; }
+        else tip.style.display = "none";
+        if (tip.style.display === "block") { tip.style.left = Math.min(th.mouse[0] + 14, W - 260) + "px"; tip.style.top = Math.min(th.mouse[1] + 14, Hh - 90) + "px"; }
+      }
+      ren.render(scene, cam); requestAnimationFrame(laco);
+    })();
+    return true;
+  }
+
+  function fraseZona(z, sit) {
+    if (sit === "semObra") return "Nenhuma atividade da obra nesta área.";
+    if (sit === "pronta") return "100% pronta.";
+    const base = `${pct(z.av)} pronta · deveria estar em ${pct(z.plan)}`;
+    if (sit === "critica") return base + ` · está segurando a data de entrega (${z.criticasAtrasadas.join(", ")}).`;
+    if (sit === "atrasada") return base + " · atrasada.";
+    if (sit === "naoComecou") return "Ainda não começou — e pelo plano nem deveria.";
+    return base + " · no ritmo.";
+  }
+
+  function atualizar(ctx) {
+    if (!iniciar(ctx)) return;
+    const THREE = root.THREE, { M, P, D } = ctx, slider = $("#sl3"), ini = M.dataDeDu(1);
+    th.ctx = ctx;
+    const total = Math.max(1, Math.ceil(P.diasEntre(ini, D) / 7)); slider.max = total;
+    if (th.ultimoD !== D || +slider.value > total) slider.value = total; th.ultimoD = D;
+    $("#hoje3").onclick = () => { slider.value = slider.max; atualizar(ctx); };
+    const n = +slider.value, data = n >= total ? D : P.addDias(ini, n * 7);
+    $("#dt3").textContent = dbr(data) + (data === D ? " · hoje (data de status)" : "");
+    const E = P.evm(M, data), Z = P.zonas(M, data, E), PV = P.previsao(M, data), criticas = new Set(PV.critica || []);
+    const porId = {}; E.lista.forEach(a => { porId[a.id] = a; });
+    th.info = {}; th.E = E; th.PV = PV; th.data = data;
+
+    // 1) situação de cada área + cor e altura na cena
+    Z.forEach(z => { const o = th.zonas[z.id]; if (!o) return; o.herdaDe = null;
+      const sit = situacao(z, criticas, porId); o.sit = sit; o.dados = z;
+      th.info[z.id] = { id: z.id, nome: z.nome, sit, av: z.av, plan: z.plan, atividades: z.atividades || [], frase: fraseZona(z, sit), criticas: z.criticasAtrasadas || [] };
+      const tem = z.av != null, vis = o.H;
+      o.mesh.material.color.setHex(SIT[sit].cor); o.mesh.material.emissive.setHex(0x000000);
+      if (o.edif) o.mesh.material.opacity = sit === "critica" ? 0.55 : 0.25;
+      o.altAlvo = tem ? Math.max(0.15, vis * (0.06 + 0.94 * z.av)) : vis;
+      H.anima(o.mesh, "y", o.altAlvo);
+      H.anima(o.contorno, "y", tem ? Math.max(0.15, vis * (0.06 + 0.94 * z.plan)) : vis);
+      o.rotVisivel = !!o.rotFixo;
+      o.rot.style.borderLeftColor = SIT[sit].css; o.rot.textContent = `${o.nome.split(" (")[0]} · ${pct(z.av)}`;
+    });
+    // áreas dentro de uma edificação, sem obra própria, mostram a situação da edificação
+    Object.values(th.zonas).forEach(o => { if (o.pai && th.zonas[o.pai] && th.zonas[o.pai].edif && o.sit === "semObra" && th.zonas[o.pai].sit) {
+      o.herdaDe = o.pai; o.mesh.material.color.setHex(SIT[th.zonas[o.pai].sit].cor); o.altAlvo = Math.max(0.15, th.zonas[o.pai].altAlvo * 0.95); H.anima(o.mesh, "y", o.altAlvo); } });
+    if (th.sel && th.zonas[th.sel]) th.zonas[th.sel].mesh.material.emissive.setHex(0x1e3a8a);
+
+    // 2) equipamentos do dia (tabela 17): último dia apontado até a data, até 7 dias antes
+    th.grupos.forEach(g => th.scene.remove(g)); th.grupos = []; th.equip = [];
+    const ap = M.g("17_equipamentos_apontamento"), dias = [...new Set(ap.map(r => P.ymd(r.data)).filter(d => d && d <= data))].sort();
+    const dia = dias.length && P.diasEntre(dias[dias.length - 1], data) <= 7 ? dias[dias.length - 1] : null;
+    const cad = {}; M.g("06_equipamentos").forEach(r => { cad[r.id_equipamento] = r; });
+    const lista = dia ? ap.filter(r => P.ymd(r.data) === dia) : [], ocup = {};
+    lista.forEach(r => {
+      const a = M.A[r.id_atividade], zid = a && a.zona && th.zonas[a.zona] ? a.zona : "CANTEIRO", z = th.zonas[zid]; if (!z) return;
+      const i = (ocup[zid] = (ocup[zid] || 0) + 1) - 1, por = Math.max(1, Math.floor(z.w / 11));
+      const op = P.num(r.horas_operando), man = P.num(r.horas_manutencao_corretiva) + P.num(r.horas_manutencao_preventiva);
+      const estado = man > 0 ? "em manutenção" : op > 0 ? "trabalhando" : "parado";
+      const g = new THREE.Group(), corpo = new THREE.Mesh(new THREE.BoxGeometry(5, 2.6, 7.5), new THREE.MeshLambertMaterial({ color: 0xf1f5f9 }));
+      corpo.position.y = 1.6; const cabine = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.2, 2.6), new THREE.MeshLambertMaterial({ color: 0x1f2937 })); cabine.position.set(0, 4, -1.8);
+      const luz = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: estado === "trabalhando" ? 0x22c55e : estado === "parado" ? 0x9ca3af : 0xef4444 })); luz.position.set(0, 5.8, -1.8);
+      g.add(corpo); g.add(cabine); g.add(luz);
+      g.position.set(z.mesh.position.x - z.w / 2 + 7 + (i % por) * 11, z.mesh.position.y + 0.2, z.mesh.position.z - z.l / 2 + 7 + Math.floor(i / por) * 12);
+      const dados = { id: r.id_equipamento, descricao: (cad[r.id_equipamento] || {}).descricao || "", frase: `${estado} em ${dbr(dia)} · ${r.horas_operando} h operando · área ${zid}` };
+      [corpo, cabine, luz].forEach(m => { m.userData.equip = dados; });
+      th.scene.add(g); th.grupos.push(g); th.equip.push(corpo, cabine, luz);
+    });
+
+    // 3) frase-resumo, barra geral, legenda e painel lateral
+    const contagem = {}; Object.values(th.info).forEach(i => { contagem[i.sit] = (contagem[i.sit] || 0) + 1; });
+    const seguram = Object.values(th.info).filter(i => i.sit === "critica");
+    const corGeral = E.avancoReal >= E.avancoPlan - FOLGA_RITMO ? SIT.andamento.css : seguram.length ? SIT.critica.css : SIT.atrasada.css;
+    $("#m3Resumo").innerHTML = `Em <b>${dbr(data)}</b>, a obra está <b>${pct(E.avancoReal)} pronta</b>. Pelo plano, deveria estar em <b>${pct(E.avancoPlan)}</b>.` +
+      `<div class="m3-geral" title="Barra = quanto está pronto; traço branco = quanto deveria estar"><i style="width:${(100 * E.avancoReal).toFixed(1)}%;background:${corGeral}"></i><em style="left:calc(${(100 * E.avancoPlan).toFixed(1)}% - 1px)"></em></div>` +
+      `<small>Barra colorida = o que já está pronto · traço branco = onde deveria estar.</small><br>` +
+      (seguram.length ? `${SIT.critica.icone} <b>O que está segurando a entrega:</b> ${seguram.map(i => esc(i.nome.split(" (")[0])).join(", ")}. ` : "") +
+      (PV.dataFim ? `<b>Previsão de entrega:</b> ${dbr(PV.dataFim)}` + (PV.atrasoContrato > 0 ? ` — <b>${PV.atrasoContrato} dias úteis depois do prazo do contrato</b>.` : " — dentro do prazo do contrato.") : "");
+    $("#m3Legenda").innerHTML = ["critica", "atrasada", "andamento", "naoComecou", "pronta"].map(k => `<span><i style="background:${SIT[k].css}"></i>${SIT[k].nome}${contagem[k] ? ` <b>(${contagem[k]})</b>` : ""}</span>`).join("") +
+      `<span><i style="background:transparent;border:1px dashed #fff"></i>Contorno = altura prevista</span><span title="Luz verde = trabalhando · cinza = parada · vermelha = em manutenção"><i style="background:#22c55e;border-radius:50%"></i>Máquina trabalhando no dia</span>`;
+    const itens = Object.values(th.info).filter(i => i.sit !== "semObra" && !(th.zonas[i.id] && th.zonas[i.id].dentroEdif && !i.atividades.length)).sort((a, b) => SIT[a.sit].ordem - SIT[b.sit].ordem || (a.av || 0) - (b.av || 0));
+    $("#m3Lista").innerHTML = `<div style="font-weight:700;margin:2px 2px 4px">Áreas <small style="font-weight:400;opacity:.75">· clique para ver as atividades</small></div>` +
+      itens.map(i => `<div class="m3-item${th.sel === i.id ? " sel" : ""}" data-z="${esc(i.id)}"><div class="t"><span>${SIT[i.sit].icone} ${esc(i.nome.split(" (")[0])}</span><span>${pct(i.av)}</span></div>` +
+        `<div class="b"><i style="width:${(100 * (i.av || 0)).toFixed(1)}%;background:${SIT[i.sit].css}"></i>${i.plan != null && i.sit !== "pronta" ? `<em style="left:calc(${(100 * i.plan).toFixed(1)}% - 1px)"></em>` : ""}</div>` +
+        `<small>${esc(i.sit === "pronta" ? "Pronta" : i.sit === "naoComecou" ? "Ainda não começou" : `deveria estar em ${pct(i.plan)} · ${SIT[i.sit].curto}`)}</small></div>`).join("");
+    document.querySelectorAll("#m3Lista .m3-item").forEach(el => (el.onclick = () => selecionar(el.dataset.z)));
+
+    // 4) detalhes técnicos (para o professor), recolhidos
+    $("#leg3").innerHTML = `<details><summary style="cursor:pointer">Detalhes técnicos (regras usadas)</summary><ul style="margin:8px 0 0 18px;line-height:1.6">
+      <li>Avanço da área = média do avanço das suas atividades, ponderada pelo custo orçado (Anexo B). Altura do bloco = avanço; contorno branco = previsto na linha de base.</li>
+      <li><b>Segurando a entrega</b> = atividade crítica (folga ≤ 0 na previsão da rede nesta data) com real abaixo do previsto. <b>Atrasada</b> = mais de ${Math.round(FOLGA_RITMO * 100)} pontos abaixo do previsto.</li>
+      <li>Máquinas: último dia apontado na tabela 17 até a data (${dia ? dbr(dia) : "nenhum nesta semana"}); equipamento sem atividade vai para o canteiro. ${lista.length} máquina(s) na cena.</li>
+      <li>Navegação: arraste para girar, role para aproximar, botão direito (ou Shift) + arraste para mover a vista.</li></ul></details>`;
+    $("#msg3").textContent = "";
+    EXT.update.forEach(f => f({ data, E, PV, dia, lista }));
+    if (th.sel) selecionar(th.sel, true);
+  }
+
+  function selecionar(id, manterAberto) {
+    const box = $("#info3"); if (!th) return;
+    Object.values(th.zonas).forEach(o => { o.mesh.material.emissive.setHex(0x000000); o.rotVisivel = !!o.rotFixo; o.selecionada = false; });
+    if (!id || !th.info[id]) { th.sel = null; box.style.display = "none"; document.querySelectorAll("#m3Lista .m3-item").forEach(el => el.classList.remove("sel")); EXT.sel.forEach(f => f(null, false)); return; }
+    th.sel = id; const i = th.info[id], E = th.E; th.zonas[id].mesh.material.emissive.setHex(0x1e3a8a); th.zonas[id].rotVisivel = true; th.zonas[id].selecionada = true;
+    document.querySelectorAll("#m3Lista .m3-item").forEach(el => el.classList.toggle("sel", el.dataset.z === id));
+    const linhas = i.atividades.map(a => E.lista.find(x => x.id === a)).filter(Boolean).map(a => {
+      const sit = a.av >= 0.995 ? "pronta" : i.criticas.includes(a.id) ? "critica" : a.av < a.plan - 0.005 ? "atrasada" : a.av <= 0.005 && a.plan <= 0.005 ? "naoComecou" : "andamento";
+      return `<tr><td>${SIT[sit].icone}</td><td><b>${esc(a.nome)}</b> <small>(${esc(a.id)})</small><div class="m3-item" style="padding:0;border:0;background:none;cursor:default"><div class="b"><i style="width:${(100 * a.av).toFixed(1)}%;background:${SIT[sit].css}"></i>${sit !== "pronta" ? `<em style="left:calc(${(100 * a.plan).toFixed(1)}% - 1px)"></em>` : ""}</div></div></td><td style="white-space:nowrap">${pct(a.av)} pronta<br><small>deveria ${pct(a.plan)}</small></td></tr>`;
+    });
+    box.style.display = "block";
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${SIT[i.sit].icone} ${esc(i.nome)}</h3><button class="btn btn-ghost btn-xs" id="m3Fechar">Fechar</button></div>
+      <p style="margin:6px 0 10px">${esc(i.frase)}</p>` + (linhas.length ? `<table class="data-table"><tbody>${linhas.join("")}</tbody></table>` : `<p class="section-sub">Nenhuma atividade ligada a esta área.</p>`);
+    $("#m3Fechar").onclick = () => selecionar(null);
+    if (!manterAberto) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    EXT.sel.forEach(f => f(id, !manterAberto));
+  }
+
+  function reproduzir(ctx) {
+    const b = $("#play3"), s = $("#sl3");
+    if (play) { clearInterval(play); play = null; b.innerHTML = '<i data-lucide="play"></i>Ver a obra crescer'; return; }
+    if (+s.value >= +s.max) s.value = 0; b.innerHTML = '<i data-lucide="pause"></i>Pausar';
+    play = setInterval(() => { if (+s.value >= +s.max) { clearInterval(play); play = null; b.innerHTML = '<i data-lucide="play"></i>Ver a obra crescer'; return; } s.value = +s.value + 1; atualizar(ctx()); }, 380);
+  }
+
+  root.MODELO3D = { atualizar, reproduzir, selecionar, SIT, visual: true };
+
+  // ===================== itens da rodada 1 =====================
+})(window);
