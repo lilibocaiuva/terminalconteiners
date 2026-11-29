@@ -7,6 +7,8 @@
  */
 (function (root) {
   "use strict";
+  // atalho só do 3D, sem editar arquivo: ?3d=0 volta ao 3D anterior, ?3d=1 traz este de volta (fica guardado neste navegador)
+  try { const q = new URLSearchParams(location.search).get("3d"); if (q === "0" || q === "1") localStorage.setItem("pcp_3d", q); if (localStorage.getItem("pcp_3d") === "0" && root.RECURSOS) root.RECURSOS.visual3D = false; } catch (e) { /* sem storage: vale config.js */ }
   if (!(root.RECURSOS && root.RECURSOS.visual3D) || !root.MODELO3D) return;
   const SIT = root.MODELO3D.SIT;
   const $ = s => document.querySelector(s);
