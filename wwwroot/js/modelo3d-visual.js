@@ -293,7 +293,7 @@
       geral: ["Geral", "Terreno inteiro", () => enquadrar(0, -th.TL, th.TW, 0, 12, Math.PI / 2, 0.92)],
       galpao: ["Galpão", "Galpão, docas e prédios de apoio", () => caixa(["GALPAO", "DOCAS", "APOIO", "UTIL"], 0.75, 0.95)],
       patio: ["Pátio", "Pátio de manobras, docas e canteiro", () => caixa(["PATIO", "DOCAS", "CANTEIRO"], 1.25, 0.85)],
-      gates: ["Gates", "Gates e quadras de contêineres", () => caixa(["GAT", "PCH", "PVZ", "REF"], -1.15, 0.95)]
+      gates: ["Gates", "Gates e quadras de contêineres", () => caixa(["GAT", "PCH", "PVZ", "REF"], 2.35, 0.95)]
     };
     const voar = d => { voo = d; };
     EXT.init.push(() => {
@@ -359,6 +359,46 @@
         Object.keys(a).forEach(ch => { const [p, e] = ch.split("."), d = a[ch] - obj[p][e]; if (Math.abs(d) > 0.002) { obj[p][e] += d * k; fim = false; } else obj[p][e] = a[ch]; });
         if (fim) vivos.delete(obj);
       });
+    });
+  })();
+
+  // ---- Item 4: zonas planas (pátio, gates e quadras) — o avanço vira asfalto escuro crescendo da borda sul;
+  //      o previsto vira uma linha branca transversal; a moldura mantém a cor da situação ----
+  (function () {
+    const PLANAS = ["PATIO", "GAT", "PCH", "PVZ", "REF"], TERRA = 0x9c8b6e, ASFALTO = 0x2c3036, B = 1.5;
+    EXT.init.push(() => {
+      const THREE = root.THREE;
+      PLANAS.forEach(id => {
+        const o = th.zonas[id]; if (!o) return;
+        const p = o.mesh.position, sul = p.z + o.l / 2, comp = o.l - 2 * B, larg = o.w - 2 * B;
+        o.plana = true; o.contorno.visible = false; o.comp = comp; o.sul = sul - B;
+        // asfalto: caixa de 1 m de comprimento que cresce para o norte (escala z = metros pavimentados)
+        const gF = new THREE.BoxGeometry(larg, 0.4, 1); gF.translate(0, 0.2, -0.5);
+        const fill = new THREE.Mesh(gF, new THREE.MeshLambertMaterial({ color: ASFALTO })); fill.position.set(p.x, 0, o.sul); fill.scale.z = 0.001;
+        fill.receiveShadow = true; fill.userData = { id }; th.scene.add(fill); th.pick.push(fill);
+        // moldura na cor da situação (o semáforo continua valendo para a área inteira)
+        const mm = new THREE.MeshLambertMaterial({ color: SIT.semObra.cor }), mold = new THREE.Group();
+        [[o.w, B, 0, o.l / 2 - B / 2], [o.w, B, 0, -o.l / 2 + B / 2], [B, o.l, o.w / 2 - B / 2, 0], [B, o.l, -o.w / 2 + B / 2, 0]].forEach(([w, l, dx, dz]) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.7, l), mm); m.position.set(dx, 0.35, dz); m.userData = { id }; m.receiveShadow = true; mold.add(m); th.pick.push(m);
+        });
+        mold.position.set(p.x, 0, p.z); th.scene.add(mold);
+        // previsto: linha branca atravessando a área na posição "comprimento × previsto"
+        const lin = new THREE.Mesh(new THREE.BoxGeometry(larg + 2, 1.1, 1.4), new THREE.MeshBasicMaterial({ color: 0xffffff })); lin.position.set(p.x, 0.55, o.sul); th.scene.add(lin);
+        Object.assign(o, { fill, moldMat: mm, lin });
+      });
+    });
+    EXT.update.push(() => {
+      PLANAS.forEach(id => {
+        const o = th.zonas[id], i = th.info[id]; if (!o || !o.fill) return;
+        const av = (i && i.av) || 0, plan = i ? i.plan : null, sit = (i && i.sit) || "semObra";
+        o.mesh.material.color.setHex(TERRA); o.altAlvo = 0.2; H.anima(o.mesh, "y", 0.2);
+        o.moldMat.color.setHex(SIT[sit].cor);
+        H.anima(o.fill, "z", Math.max(0.001, o.comp * av));
+        o.lin.visible = plan != null && sit !== "pronta";
+        if (plan != null) H.anima(o.lin, "z", o.sul - o.comp * plan, "position");
+      });
+      const leg = $("#m3Legenda");
+      if (leg) leg.insertAdjacentHTML("beforeend", `<span><i style="background:#2c3036"></i>Pátio e quadras: asfalto escuro = já pavimentado</span><span><i style="background:#fff;border:1px solid #94a3b8;height:4px"></i>Linha branca = até onde deveria estar</span>`);
     });
   })();
 })(window);
