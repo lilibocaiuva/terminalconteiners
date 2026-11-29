@@ -206,7 +206,7 @@
       const g = new THREE.Group(), corpo = new THREE.Mesh(new THREE.BoxGeometry(5, 2.6, 7.5), new THREE.MeshLambertMaterial({ color: 0xf1f5f9 }));
       corpo.position.y = 1.6; const cabine = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.2, 2.6), new THREE.MeshLambertMaterial({ color: 0x1f2937 })); cabine.position.set(0, 4, -1.8);
       const luz = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: estado === "trabalhando" ? 0x22c55e : estado === "parado" ? 0x9ca3af : 0xef4444 })); luz.position.set(0, 5.8, -1.8);
-      g.add(corpo); g.add(cabine); g.add(luz);
+      g.add(corpo); g.add(cabine); g.add(luz); g.userData.zona = zid;
       g.position.set(z.mesh.position.x - z.w / 2 + 7 + (i % por) * 11, z.mesh.position.y + 0.2, z.mesh.position.z - z.l / 2 + 7 + Math.floor(i / por) * 12);
       const dados = { id: r.id_equipamento, descricao: (cad[r.id_equipamento] || {}).descricao || "", frase: `${estado} em ${dbr(dia)} · ${r.horas_operando} h operando · área ${zid}` };
       [corpo, cabine, luz].forEach(m => { m.userData.equip = dados; });
@@ -529,4 +529,31 @@
       document.head.appendChild(s);
     });
   })();
+
+  // ===================== rodada 2 (29/11/2026): menos texto, mais imagem =====================
+
+  // ---- Item 8: legenda visual pequena sobre a cena (só cores e uma palavra), lista de áreas fechada por padrão, dica que some ----
+  EXT.init.push(() => {
+    const leg = document.createElement("div"); leg.className = "m3-leg2"; leg.setAttribute("aria-label", "Legenda das cores");
+    leg.innerHTML = [["pronta", "Pronto"], ["andamento", "No ritmo"], ["atrasada", "Atrasado"], ["critica", "Atrasa a entrega"], ["naoComecou", "Não começou"]]
+      .map(([k, n]) => `<span><i style="background:${SIT[k].css}"></i>${n}</span>`).join("") + `<span><i class="fantasma"></i>Onde deveria estar</span>`;
+    $("#cv3").appendChild(leg);
+    const s = document.createElement("style");
+    s.textContent = `#section-m3d .m3-leg2{position:absolute;left:12px;top:12px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px);pointer-events:none}
+      #section-m3d .m3-leg2 span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(255,255,255,.88);color:#1f2937;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+      #section-m3d .m3-leg2 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+      #section-m3d .m3-leg2 i.fantasma{border-radius:3px;background:rgba(255,255,255,.6);border:1.5px dashed #64748b}
+      #section-m3d .m3-coluna .m3-legenda{display:none}
+      #section-m3d .m3-wrap.lista-fechada .m3-coluna{display:none}
+      #section-m3d .m3-dica{transition:opacity .6s}
+      #section-m3d .m3-dica.some{opacity:0;pointer-events:none}`;
+    document.head.appendChild(s);
+    // a lista de áreas começa fechada (a cena fica maior); quem abrir uma vez, o navegador lembra
+    let pref = null; try { pref = localStorage.getItem("lume-m3-lista"); } catch (e) { /* sem storage */ }
+    const b = $("#m3Painel"); if (pref === null && b && b.getAttribute("aria-pressed") === "true") b.click();
+    // a dica de navegação aparece 6 s e some; volta ao passar o mouse na cena
+    const dica = $("#cv3 .m3-dica"), cv = $("#cv3");
+    if (dica) { let t = setTimeout(() => dica.classList.add("some"), 6000); cv.addEventListener("pointerenter", () => { dica.classList.remove("some"); clearTimeout(t); t = setTimeout(() => dica.classList.add("some"), 4000); }); }
+  });
+
 })(window);
