@@ -438,4 +438,40 @@
       g.im.count = Math.round(g.atual);
     }));
   })();
+
+  // ---- Item 6: rótulos flutuantes nas zonas principais (sem sobreposição) e legenda + lista numa coluna ao lado, fora da cena ----
+  (function () {
+    const CURTO = { GALPAO: "Galpão", PATIO: "Pátio", DOCAS: "Docas", APOIO: "Apoio", UTIL: "Utilidades", CANTEIRO: "Canteiro", GAT: "Gates", PCH: "Cheios", PVZ: "Vazios", REF: "Reefer", OFI: "Oficina" };
+    const PRIORIDADE = ["GALPAO", "PCH", "PATIO", "PVZ", "GAT", "REF", "CANTEIRO", "APOIO", "UTIL", "OFI", "DOCAS"];
+    EXT.init.push(() => {
+      Object.keys(CURTO).forEach(id => { if (th.zonas[id]) th.zonas[id].rotFixo = true; });
+      const wrap = $("#section-m3d .m3-wrap"), lista = $("#m3Lista"), leg = $("#m3Legenda"), col = document.createElement("div");
+      col.className = "m3-coluna"; wrap.insertBefore(col, lista); col.appendChild(leg); col.appendChild(lista);
+      const s = document.createElement("style");
+      s.textContent = `#section-m3d .m3-coluna{width:300px;flex:none;display:flex;flex-direction:column;border-left:1px solid var(--border);background:var(--surface);max-height:max(420px,calc(100vh - 290px));overflow:hidden}
+        #section-m3d .m3-coluna #m3Lista{width:auto;border-left:0;flex:1;min-height:0;max-height:none}
+        #section-m3d .m3-coluna .m3-legenda{position:static;max-width:none;flex:none;background:var(--surface);color:var(--text-secondary);border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 16px;gap:5px;font-size:12px;line-height:16px}
+        #section-m3d .m3-coluna .m3-legenda b{color:var(--text)}
+        #section-m3d .m3-rot{font-size:12px;font-weight:600;padding:3px 8px;background:rgba(17,19,24,.82);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:opacity .15s}
+        #section-m3d .m3-rot.sel{background:#111318;font-size:13px;z-index:3}
+        @media(max-width:900px){#section-m3d .m3-coluna{width:auto;border-left:0;border-top:1px solid var(--border);max-height:none}}`;
+      document.head.appendChild(s);
+    });
+    EXT.update.push(() => Object.entries(CURTO).forEach(([id, nome]) => {
+      const o = th.zonas[id], i = th.info[id]; if (!o || !i) return;
+      o.rot.textContent = i.sit === "semObra" ? nome : `${nome} · ${pct(i.av)}`; o.rot.style.borderLeftColor = SIT[i.sit].css; o.rotLarg = o.rot.textContent.length * 7 + 22;
+    }));
+    // a cada quadro: esconde o rótulo que cairia em cima de outro (o selecionado e as áreas maiores têm prioridade)
+    EXT.depois.push(() => {
+      const ordem = id => { const i = PRIORIDADE.indexOf(id); return i < 0 ? 99 : i; };
+      const vis = Object.values(th.zonas).filter(z => z.rotX != null).sort((a, b) => (b.selecionada - a.selecionada) || (ordem(a.id) - ordem(b.id))), ocup = [];
+      vis.forEach(z => {
+        const w = z.rotLarg || z.rot.textContent.length * 7 + 22, r = [z.rotX - w / 2, z.rotY - 24, z.rotX + w / 2, z.rotY];
+        const bate = ocup.some(q => r[0] < q[2] + 4 && r[2] > q[0] - 4 && r[1] < q[3] + 2 && r[3] > q[1] - 2);
+        z.rot.classList.toggle("sel", !!z.selecionada);
+        if (bate && !z.selecionada) { z.rot.style.display = "none"; return; }
+        ocup.push(r);
+      });
+    });
+  })();
 })(window);
