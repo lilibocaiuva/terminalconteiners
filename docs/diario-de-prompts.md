@@ -676,3 +676,19 @@ Arquivos por integrante nesta pasta:
   - `node tests/calc.test.js`: "Tudo certo.".
   - O FPS não dá para medir no navegador interno (fica oculto e é limitado), então foi medido no site publicado, no Chrome do notebook do Jorge (1536 × 674): **61 quadros/s parado e 60 durante o tour**. Os prints das vistas Geral e Pátio e do fim do tour foram conferidos no site publicado.
 - **Domínio antigo:** `pcp-vlt.vercel.app` foi removido pelo painel da Vercel (projeto → menu lateral → Domains → ⋯ → Disconnect Domain) e responde 404. A M8 está feita.
+
+### Entrada J46 — 3D rodada 2: menos texto, mais imagem (29/11/2026, Claude Code)
+- **Pedido do Jorge:** "tem muito texto, muita coisa [...] quero informação visual [...] dar isso aqui para uma criança na rua e ela entender".
+- **O que a IA fez** (mesma chave `visual3D`, um commit por item):
+  - **Item 8:** a legenda de 11 linhas virou uma fileira de bolinhas de cor com uma palavra cada, sobre a cena. A lista de áreas começa fechada (o navegador lembra se a pessoa abrir). A dica de navegação some depois de 6 s.
+  - **Item 9:** cada rótulo de texto virou um anel de progresso. O miolo tem a cor da situação, o arco branco é o que está pronto e um tracinho escuro marca onde deveria estar. O nome só aparece ao passar o mouse ou clicar. Áreas sem obra ficam sem anel.
+  - **Item 10:** a frase do topo virou três cartões: "% pronta" com barra, "data de entrega" com os dias de atraso e "o que está atrasando a entrega".
+  - **Item 11:**
+    - o galpão deixou de ser uma placa transparente com as subáreas vermelhas por cima: agora é um prédio sólido;
+    - os prédios têm a altura exagerada 2,5×, só para a leitura visual (10 m num terreno de 472 m quase não apareciam);
+    - um "fantasma" branco mostra o tamanho que deveriam ter;
+    - as máquinas ficam no topo do prédio.
+- **O que a IA errou e como foi corrigido:**
+  - **Anéis:** na primeira versão, o miolo era escuro, e todo anel com 0% parecia igual. Correção: o miolo leva a cor da situação.
+  - **Layout dos anéis:** o `display:block` posto pelo laço de etiquetas desmontava o anel. Correção: o conteúdo foi para um bloco interno.
+- **Teste (local, 1536 × 860):** as vistas Geral e Galpão estão limpas, sem erros no console; `node tests/calc.test.js`: "Tudo certo.".

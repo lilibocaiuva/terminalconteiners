@@ -88,6 +88,8 @@ Arquivo novo `js/modelo3d-visual.js` (o `modelo3d.js` e o `app.js` não mudaram)
 6. Rótulos nas zonas principais, sem sobreposição; legenda e lista numa coluna fora da cena.
 7. Botão Tour (~40 s) com frases de números lidos do sistema, terminando em Hoje.
 
+Rodada 2 (J46), para leigos: legenda só de cores, anéis de progresso no lugar dos rótulos, três cartões no topo, prédios sólidos (altura 2,5×) com fantasma do previsto.
+
 Desligar: `RECURSOS.visual3D = false` em config.js (precisa publicar) ou, na hora, abrir o site com `?3d=0` (só o 3D; `?3d=1` religa). `?recursos=0` também desliga, junto com os outros recursos.
 
 ### O que depende do Jorge depois da onda 3 (26/11/2026)
@@ -153,3 +155,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 28/11/2026: J43, redesign profissional publicado (PR #43) e R1 a R12 de novo.
 - 29/11/2026: J44, entrada por nome de usuário, botão do menu corrigido e nome Lume Consultoria.
 - 29/11/2026: J45, 3D rodada 1 (chave visual3D) e domínio antigo removido (M8 feita).
+- 29/11/2026: J46, 3D rodada 2 (menos texto, mais imagem).

@@ -206,7 +206,7 @@
       const g = new THREE.Group(), corpo = new THREE.Mesh(new THREE.BoxGeometry(5, 2.6, 7.5), new THREE.MeshLambertMaterial({ color: 0xf1f5f9 }));
       corpo.position.y = 1.6; const cabine = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.2, 2.6), new THREE.MeshLambertMaterial({ color: 0x1f2937 })); cabine.position.set(0, 4, -1.8);
       const luz = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: estado === "trabalhando" ? 0x22c55e : estado === "parado" ? 0x9ca3af : 0xef4444 })); luz.position.set(0, 5.8, -1.8);
-      g.add(corpo); g.add(cabine); g.add(luz);
+      g.add(corpo); g.add(cabine); g.add(luz); g.userData.zona = zid;
       g.position.set(z.mesh.position.x - z.w / 2 + 7 + (i % por) * 11, z.mesh.position.y + 0.2, z.mesh.position.z - z.l / 2 + 7 + Math.floor(i / por) * 12);
       const dados = { id: r.id_equipamento, descricao: (cad[r.id_equipamento] || {}).descricao || "", frase: `${estado} em ${dbr(dia)} · ${r.horas_operando} h operando · área ${zid}` };
       [corpo, cabine, luz].forEach(m => { m.userData.equip = dados; });
@@ -529,4 +529,115 @@
       document.head.appendChild(s);
     });
   })();
+
+  // ===================== rodada 2 (29/11/2026): menos texto, mais imagem =====================
+
+  // ---- Item 8: legenda visual pequena sobre a cena (só cores e uma palavra), lista de áreas fechada por padrão, dica que some ----
+  EXT.init.push(() => {
+    const leg = document.createElement("div"); leg.className = "m3-leg2"; leg.setAttribute("aria-label", "Legenda das cores");
+    leg.innerHTML = [["pronta", "Pronto"], ["andamento", "No ritmo"], ["atrasada", "Atrasado"], ["critica", "Atrasa a entrega"], ["naoComecou", "Não começou"]]
+      .map(([k, n]) => `<span><i style="background:${SIT[k].css}"></i>${n}</span>`).join("") + `<span><i class="fantasma"></i>Onde deveria estar</span>`;
+    $("#cv3").appendChild(leg);
+    const s = document.createElement("style");
+    s.textContent = `#section-m3d .m3-leg2{position:absolute;left:12px;top:12px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px);pointer-events:none}
+      #section-m3d .m3-leg2 span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(255,255,255,.88);color:#1f2937;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+      #section-m3d .m3-leg2 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+      #section-m3d .m3-leg2 i.fantasma{border-radius:3px;background:rgba(255,255,255,.6);border:1.5px dashed #64748b}
+      #section-m3d .m3-coluna .m3-legenda{display:none}
+      #section-m3d .m3-wrap.lista-fechada .m3-coluna{display:none}
+      #section-m3d .m3-dica{transition:opacity .6s}
+      #section-m3d .m3-dica.some{opacity:0;pointer-events:none}`;
+    document.head.appendChild(s);
+    // a lista de áreas começa fechada (a cena fica maior); quem abrir uma vez, o navegador lembra
+    let pref = null; try { pref = localStorage.getItem("lume-m3-lista"); } catch (e) { /* sem storage */ }
+    const b = $("#m3Painel"); if (pref === null && b && b.getAttribute("aria-pressed") === "true") b.click();
+    // a dica de navegação aparece 6 s e some; volta ao passar o mouse na cena
+    const dica = $("#cv3 .m3-dica"), cv = $("#cv3");
+    if (dica) { let t = setTimeout(() => dica.classList.add("some"), 6000); cv.addEventListener("pointerenter", () => { dica.classList.remove("some"); clearTimeout(t); t = setTimeout(() => dica.classList.add("some"), 4000); }); }
+  });
+
+  // ---- Item 9: rótulos viram anéis de progresso (pizza na cor da situação + tracinho branco onde deveria estar);
+  //      o nome só aparece ao passar o mouse ou na área clicada ----
+  (function () {
+    const NOME = { GALPAO: "Galpão", PATIO: "Pátio", DOCAS: "Docas", APOIO: "Apoio", UTIL: "Utilidades", CANTEIRO: "Canteiro", GAT: "Gates", PCH: "Contêineres cheios", PVZ: "Contêineres vazios", REF: "Reefer", OFI: "Oficina" };
+    let sobId = null;
+    EXT.init.push(() => {
+      const s = document.createElement("style");
+      s.textContent = `#section-m3d .m3-rot.anel{background:none;border:0;padding:0;box-shadow:none}
+        #section-m3d .m3-rot.anel .cx{display:flex;flex-direction:column;align-items:center;gap:3px}
+        #section-m3d .m3-rot.anel .pz{width:38px;height:38px;border-radius:50%;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.35);
+          background:conic-gradient(from calc(var(--q) * 3.6deg - 3deg), #111318 0 6deg, transparent 6deg), conic-gradient(#fff calc(var(--p) * 1%), rgba(17,19,24,.45) 0)}
+        #section-m3d .m3-rot.anel .pz::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c)}
+        #section-m3d .m3-rot.anel .pz b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+        #section-m3d .m3-rot.anel .nm{display:none;background:#111318;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+        #section-m3d .m3-rot.anel.aberto .nm{display:block}
+        #section-m3d .m3-rot.anel.aberto .pz{width:46px;height:46px}`;
+      document.head.appendChild(s);
+    });
+    EXT.update.push(() => Object.keys(NOME).forEach(id => {
+      const o = th.zonas[id], i = th.info[id]; if (!o || !i) return;
+      const p = i.av == null ? 0 : Math.round(100 * i.av), q = i.plan == null || i.sit === "pronta" ? -10 : Math.round(100 * i.plan);
+      o.rot.className = "m3-rot anel"; o.rotFixo = i.av != null; if (!o.rotFixo) { o.rotVisivel = false; return; }
+      o.rot.innerHTML = `<div class="cx"><span class="pz" style="--p:${p};--q:${q};--c:${SIT[i.sit].css}"><b>${i.av == null ? "–" : p + "%"}</b></span><span class="nm">${NOME[id]}</span></div>`;
+      o.rotLarg = 46;
+    }));
+    // quem está sob o mouse (uma consulta por quadro) abre o nome; o anel fica por cima dos outros
+    EXT.frame.push(() => { const s = th.mouse ? th.zonaSob() : null; sobId = s && s.zona ? (s.zona.herdaDe || s.zona.id) : null; });
+    EXT.depois.push(() => Object.values(th.zonas).forEach(z => {
+      if (!z.rot.classList.contains("anel")) return;
+      const aberto = z.selecionada || z.id === sobId; z.rot.classList.toggle("aberto", aberto);
+      if (aberto && z.rotX != null) { z.rot.style.display = "block"; z.rot.style.zIndex = 4; } else z.rot.style.zIndex = "";
+    }));
+  })();
+
+  // ---- Item 10: resumo do topo em três cartões de bater o olho (quanto está pronto, quando entrega, o que atrasa) ----
+  (function () {
+    const CURTO = { "Edificação principal": "Galpão", "Pátio de manobras e acessos": "Pátio", "Quadras de contêineres cheios": "Contêineres cheios", "Quadras de contêineres vazios": "Contêineres vazios" };
+    const curto = n => CURTO[n.split(" (")[0]] || n.split(" (")[0];
+    EXT.init.push(() => {
+      const s = document.createElement("style");
+      s.textContent = `#section-m3d .m3k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+        #section-m3d .m3k-c{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:var(--radius,10px);background:var(--surface);border:1px solid var(--border)}
+        #section-m3d .m3k-ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+        #section-m3d .m3k-n{font-size:26px;line-height:30px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+        #section-m3d .m3k-t{font-size:13px;color:var(--text-secondary)}
+        #section-m3d .m3k-bar{position:relative;height:8px;border-radius:4px;background:var(--surface-2);margin-top:6px;overflow:visible}
+        #section-m3d .m3k-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+        #section-m3d .m3k-bar em{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--text)}
+        #section-m3d .m3k-x{flex:1;min-width:0}
+        @media(max-width:900px){#section-m3d .m3k{grid-template-columns:1fr}}`;
+      document.head.appendChild(s);
+    });
+    EXT.update.push(() => {
+      const E = th.E, PV = th.PV, atraso = PV.atrasoContrato || 0, seg = Object.values(th.info).filter(i => i.sit === "critica").map(i => curto(i.nome));
+      const corAv = E.avancoReal >= E.avancoPlan - FOLGA_RITMO ? SIT.andamento.css : seg.length ? SIT.critica.css : SIT.atrasada.css;
+      const ic = (cor, emoji) => `<span class="m3k-ic" style="background:${cor}22;color:${cor}">${emoji}</span>`;
+      $("#m3Resumo").innerHTML = `<div class="m3k">
+        <div class="m3k-c" title="Barra = o que já está pronto · tracinho = onde deveria estar">${ic(corAv, "🏗️")}<div class="m3k-x"><div class="m3k-n">${pct(E.avancoReal)}</div><div class="m3k-t">da obra pronta · deveria estar em ${pct(E.avancoPlan)}</div>
+          <div class="m3k-bar"><i style="width:${(100 * E.avancoReal).toFixed(1)}%;background:${corAv}"></i><em style="left:calc(${(100 * E.avancoPlan).toFixed(1)}% - 1px)"></em></div></div></div>
+        <div class="m3k-c">${ic(atraso > 0 ? SIT.critica.css : SIT.pronta.css, "📅")}<div class="m3k-x"><div class="m3k-n">${dbr(PV.dataFim)}</div><div class="m3k-t">${atraso > 0 ? `entrega prevista · <b style="color:${SIT.critica.css}">${atraso} dias úteis atrasada</b>` : "entrega prevista · dentro do prazo"}</div></div></div>
+        <div class="m3k-c">${ic(seg.length ? SIT.critica.css : SIT.pronta.css, seg.length ? "⚠️" : "✅")}<div class="m3k-x"><div class="m3k-n" style="font-size:20px">${seg.length ? esc(seg.join(", ")) : "Nada"}</div><div class="m3k-t">está atrasando a entrega</div></div></div>
+      </div>`;
+    });
+  })();
+
+  // ---- Item 11: prédios sólidos que crescem + "fantasma" branco do tamanho que deveriam ter; as subáreas de dentro do galpão
+  //      saem da cena (ficavam vermelhas por cima do galpão e confundiam) e as máquinas sobem para o topo do prédio ----
+  EXT.init.push(() => {
+    const THREE = root.THREE;
+    Object.values(th.zonas).forEach(o => {
+      if (o.dentroEdif) { o.mesh.layers.set(1); o.contorno.layers.set(1); o.rotFixo = false; return; } // layer 1: nem desenha nem recebe clique
+      if (o.plana) return;
+      o.H *= 2.5; // prédios com altura exagerada 2,5× (só leitura visual): num terreno de 472 m, 10 m de galpão quase não aparecem
+      if (o.edif) { o.mesh.material.transparent = false; o.mesh.material.opacity = 1; o.mesh.material.depthWrite = true; o.mesh.material.needsUpdate = true; }
+      const fant = new THREE.Mesh(o.mesh.geometry, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false }));
+      fant.position.copy(o.mesh.position); fant.scale.y = 0.001; th.scene.add(fant); o.fantasma = fant;
+      o.contorno.material.color.setHex(0xffffff); o.contorno.material.opacity = 0.95;
+    });
+  });
+  EXT.frame.push(() => Object.values(th.zonas).forEach(o => { if (o.fantasma) { o.fantasma.scale.y = o.contorno.scale.y; o.fantasma.visible = o.contorno.scale.y > o.mesh.scale.y + 0.05; } }));
+  EXT.update.push(() => {
+    Object.values(th.zonas).forEach(o => { if (o.edif) o.mesh.material.opacity = 1; });
+    th.grupos.forEach(g => { const z = th.zonas[g.userData.zona]; if (z && !z.plana) g.position.y = z.mesh.position.y + (z.altAlvo || 0); });
+  });
 })(window);
