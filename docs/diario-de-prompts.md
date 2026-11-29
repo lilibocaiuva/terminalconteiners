@@ -674,5 +674,5 @@ Arquivos por integrante nesta pasta:
   - sem erros no console;
   - com `?recursos=0` e com `?3d=0` volta o 3D anterior (sem vistas, tour nem coluna);
   - `node tests/calc.test.js`: "Tudo certo.".
-  - O FPS não dá para medir no navegador interno (fica oculto e é limitado); foi medido no site publicado (abaixo).
+  - O FPS não dá para medir no navegador interno (fica oculto e é limitado), então foi medido no site publicado, no Chrome do notebook do Jorge (1536 × 674): **61 quadros/s parado e 60 durante o tour**. Os prints das vistas Geral e Pátio e do fim do tour foram conferidos no site publicado.
 - **Domínio antigo:** `pcp-vlt.vercel.app` foi removido pelo painel da Vercel (projeto → menu lateral → Domains → ⋯ → Disconnect Domain) e responde 404. A M8 está feita.
