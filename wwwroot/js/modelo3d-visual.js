@@ -268,4 +268,59 @@
   root.MODELO3D = { atualizar, reproduzir, selecionar, SIT, visual: true };
 
   // ===================== itens da rodada 1 =====================
+
+  // ---- Item 1: enquadramento do terreno inteiro, vistas prontas e voo suave (inclusive até a área clicada) ----
+  (function () {
+    let voo = null, mexeu = false;
+    const giro = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+    // menor distância em que os cantos da caixa (x0..x1, z0..z1, altura hMax) cabem na tela, olhando de az/pol
+    function enquadrar(x0, z0, x1, z1, hMax, az, pol) {
+      const THREE = root.THREE, cam = th.cam.clone(), alvo = new THREE.Vector3((x0 + x1) / 2, 0, (z0 + z1) / 2), v = new THREE.Vector3(), cantos = [];
+      [x0, x1].forEach(x => [z0, z1].forEach(z => [0, hMax].forEach(y => cantos.push([x, y, z]))));
+      let dist = 40;
+      for (; dist < 1900; dist *= 1.03) {
+        cam.position.set(alvo.x + dist * Math.sin(pol) * Math.sin(az), dist * Math.cos(pol), alvo.z + dist * Math.sin(pol) * Math.cos(az)); cam.lookAt(alvo); cam.updateMatrixWorld();
+        if (cantos.every(c => { v.set(c[0], c[1], c[2]).project(cam); return v.z < 1 && Math.abs(v.x) < 0.92 && Math.abs(v.y) < 0.85; })) break;
+      }
+      return { alvo, dist, az, pol };
+    }
+    function caixa(ids, az, pol) {
+      let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, h = 0;
+      ids.forEach(id => { const o = th.zonas[id]; if (!o) return; const p = o.mesh.position; x0 = Math.min(x0, p.x - o.w / 2); x1 = Math.max(x1, p.x + o.w / 2); z0 = Math.min(z0, p.z - o.l / 2); z1 = Math.max(z1, p.z + o.l / 2); h = Math.max(h, o.H); });
+      return enquadrar(x0, z0, x1, z1, h, az, pol);
+    }
+    const VISTAS = {
+      geral: ["Geral", "Terreno inteiro", () => enquadrar(0, -th.TL, th.TW, 0, 12, Math.PI / 2, 0.92)],
+      galpao: ["Galpão", "Galpão, docas e prédios de apoio", () => caixa(["GALPAO", "DOCAS", "APOIO", "UTIL"], 0.75, 0.95)],
+      patio: ["Pátio", "Pátio de manobras, docas e canteiro", () => caixa(["PATIO", "DOCAS", "CANTEIRO"], 1.25, 0.85)],
+      gates: ["Gates", "Gates e quadras de contêineres", () => caixa(["GAT", "PCH", "PVZ", "REF"], -1.15, 0.95)]
+    };
+    const voar = d => { voo = d; };
+    EXT.init.push(() => {
+      Object.assign(th.cs, VISTAS.geral[2]());
+      th.voarVista = k => { if (VISTAS[k]) voar(VISTAS[k][2]()); };
+      const bar = $("#section-m3d .m3-controles"), g = document.createElement("span");
+      g.className = "m3-vistas"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "Vistas prontas");
+      g.innerHTML = '<span class="m3-sep"></span><span class="m3-vistas-rot">Vista</span>' + Object.entries(VISTAS).map(([k, v]) => `<button class="btn btn-ghost btn-xs" type="button" data-vista="${k}" title="${v[1]}">${v[0]}</button>`).join("");
+      bar.insertBefore(g, bar.querySelector(".m3-sep"));
+      g.querySelectorAll("[data-vista]").forEach(b => (b.onclick = () => { mexeu = true; th.voarVista(b.dataset.vista); }));
+      const s = document.createElement("style"); s.textContent = "#section-m3d .m3-vistas{display:inline-flex;align-items:center;gap:4px}#section-m3d .m3-vistas-rot{font-size:12px;color:var(--text-tertiary);margin:0 2px 0 6px}";
+      document.head.appendChild(s);
+    });
+    // enquanto ninguém mexeu, o enquadramento acompanha o tamanho da tela (a seção pode abrir oculta)
+    EXT.resize.push(() => { if (!mexeu && !voo) Object.assign(th.cs, VISTAS.geral[2]()); });
+    EXT.interacao.push(() => { mexeu = true; voo = null; });
+    EXT.frame.push(dt => {
+      if (!voo) return;
+      const cs = th.cs, k = 1 - Math.pow(1 - 0.07, dt * 60);
+      cs.alvo.lerp(voo.alvo, k); cs.dist += (voo.dist - cs.dist) * k; cs.az += giro(cs.az, voo.az) * k; cs.pol += (voo.pol - cs.pol) * k;
+      if (cs.alvo.distanceTo(voo.alvo) < 0.3 && Math.abs(voo.dist - cs.dist) < 0.3 && Math.abs(giro(cs.az, voo.az)) < 0.002 && Math.abs(voo.pol - cs.pol) < 0.002) voo = null;
+    });
+    // clique numa área (na cena ou na lista): a câmera voa até ela, sem mudar o ângulo de quem está olhando
+    EXT.sel.push((id, deClique) => {
+      if (!id || !deClique || !th.zonas[id]) return;
+      mexeu = true; const o = th.zonas[id], p = o.mesh.position;
+      voar(enquadrar(p.x - o.w / 2, p.z - o.l / 2, p.x + o.w / 2, p.z + o.l / 2, o.H, th.cs.az, Math.min(Math.max(th.cs.pol, 0.6), 1.05)));
+    });
+  })();
 })(window);
