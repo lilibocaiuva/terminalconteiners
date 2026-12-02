@@ -19,6 +19,73 @@ Arquivos por integrante nesta pasta:
 
 ## Jorge L. S. Santos Jr. — 24/11/2026
 
+### Como eu usei a IA (leitura rápida antes das entradas)
+
+Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defini os limites, revisei cada resultado na tela e no banco e mandei refazer quando não estava bom. As entradas J1 a J48 mostram, uma a uma, o que pedi, o que a IA fez, onde errou e como corrigimos. Este resumo junta o raciocínio.
+
+**1. O que eu pensei antes de pedir código**
+- **Estudar antes de programar (J1, J2):** pedi para ler o enunciado, o dossiê e o sistema da Lígia e para conferir a base bruta contra a tratada e contra os números de controle. Só depois veio o código.
+- **Não reescrever o que funcionava (decisão de 23/11):** a stack da Lígia já atendia R1 a R12. Reescrever arriscaria o prazo, então a regra foi acrescentar funções novas, nunca alterar as dela.
+- **Banco limpo e seguro (J5, J8):**
+  - schema próprio (`pcp`) no Supabase, por causa do limite do plano gratuito;
+  - uma tabela por CSV;
+  - sem login, mas com a proteção no banco: só se apaga o que foi lançado pela tela, nunca a base.
+
+**2. As regras que eu impus à IA (valem para todas as entradas)**
+- **Banco:** nunca rodar `schema.sql`, que começa com `drop`. Mudança no banco vai num `.sql` novo, idempotente e sem drop de tabela.
+- **Chaves:** a `service_role` nunca vai a lugar nenhum; as chaves de API ficam só nos secrets do Supabase, nunca no repositório nem no chat.
+- **Fluxo de trabalho:** uma branch e um PR por item, merge commit, `node tests/calc.test.js` e o CI passando antes de cada merge.
+- **Segurança na apresentação:** todo recurso novo fica atrás de uma chave liga/desliga em `config.js`, para eu voltar à versão anterior na hora (`?recursos=0`, `?3d=0`).
+- **Registro:** cada erro da IA vai para este diário, com a correção.
+
+**3. O que eu idealizei (as ideias de produto foram minhas)**
+- **Quem lança:** cada linha com o nome de quem lançou (J13) e o tempo real entre os integrantes (J14).
+- **Copiloto:** responde só com os números do sistema e cita a fonte (J16, J25, J40). Escolhi o Gemini por custo.
+- **3D:** 3D da obra para leigos (J26) e, depois, as rodadas 1 e 2 (J45, J46).
+- **Visual:** cara de produto de consultoria, com o nome Lume e o redesign pelo Claude Design (J33, J43).
+- **Apresentação ao vivo:** modo apresentação, ensaio sem sujar a base e boletim por foto (onda 3).
+- **Interatividade:** gráficos e cards no padrão do projeto de gestão da cerâmica (J48).
+
+**4. O que eu corrigi na IA (achei olhando o resultado)**
+
+| O que eu vi | O que eu mandei fazer | Entrada |
+|---|---|---|
+| Tela de entrada pedia "e-mail do grupo" | Entrar pelo nome de usuário | J44 |
+| O botão do menu lateral sumia ao recolher | Corrigir e testar abrir e fechar | J44 |
+| Nome "PCP…" sem identidade | Trocar para "Lume Consultoria" | J44 |
+| O 3D "parecia gráfico de barras" | Pesquisar referências (4D/BIM) e refazer em itens | J45 |
+| Ainda tinha texto demais no 3D | "Uma criança na rua tem de entender": anéis, cores e cartões | J46 |
+| Diário em Google Docs, fora do padrão do grupo | Gerar em `.md` | J47 |
+| Endereço antigo `pcp-vlt` ainda no ar | Remover pelo painel da Vercel | J45 |
+| Curva S sem reação ao mouse | Dica com VP, VA, CR, IDP e IDC, como na cerâmica | J48 |
+
+**5. Onde a conferência pegou erro da própria IA**
+- O teste automático pegou uma folga errada na M1 (J4).
+- A primeira versão do Tour falava em "1.365 contêineres previstos", um número que vinha do desenho, não dos dados. Ele foi trocado pelo avanço real de cada quadra (J45).
+- Nos testes do Copiloto, apareceram erros de chave e de cota: veio o modelo reserva (J25, J40, J47).
+- Os números de controle do dossiê (06/11: 459 linhas, 38.667,4 HH, R$ 9.107.934,43, 112 pedidos) são conferidos na tela e nos testes. Nenhum número vale só porque a IA calculou.
+
+**6. Ferramentas e habilidades usadas**
+- **Claude Code** (agente que programa no meu computador), com:
+  - **conectores:** Supabase (SQL, migrations e Edge Functions), Google Drive (dossiê, enunciado e diários) e GitHub (PRs e testes automáticos no CI);
+  - **publicação:** Vercel, pela linha de comando;
+  - **teste:** navegador para conferir cada tela, e pesquisa na web para as referências de mercado.
+- **Skills do Claude:**
+  - deck de slides para a apresentação de venda (13 slides com notas);
+  - páginas e artefatos;
+  - referência da API do Claude para o Copiloto.
+- **Claude chat:** prompt de estudo dos temas do semestre, com simulado.
+- **Claude Design:** redesign visual.
+- **Gemini (Google AI Studio):** o modelo de IA dentro do produto (Copiloto, leitura de boletim por foto e relatório), com a chave nos secrets.
+
+**7. O que eu aprendi sobre usar IA em engenharia**
+- Dar contexto e regras antes de pedir, e pedir em itens pequenos, testáveis e reversíveis.
+- Conferir todo número com uma fonte independente (dossiê, tabela, folha manuscrita).
+- Exigir que a IA cite a fonte e diga o que não sabe.
+- Olhar o resultado como o cliente leigo vai olhar, e mandar refazer quando não comunica.
+
+---
+
 ### Entrada J1 — Estudar antes de programar
 - **Pedido:** ler o enunciado, o dossiê, as pastas do professor e da equipe e o zip do sistema da Lígia, e montar um estudo antes de escrever código.
 - **O que a IA fez:** leu os documentos e conferiu o sistema requisito a requisito.
@@ -703,3 +770,28 @@ Arquivos por integrante nesta pasta:
   - O retrato do sistema no projeto.md estava desatualizado: ainda dizia "pcp-vlt também funciona", "0 linhas lançadas" e o 3D antigo. Foi corrigido.
 - **Teste:** uma pergunta à função publicada voltou "Avanço físico real: 20%; previsto: 36%", com fonte, pelo `gemini-2.5-flash`. Não deu para forçar um 429 para ver o reserva entrar; a regra é a mesma do modo ferramentas, que já foi testada na J40.
 - **Banco em 01/12:** só 5 linhas lançadas pela tela (Lígia). A semana de campo B1 a B10 continua por digitar, e o controle de 13/11 ainda não confere.
+
+### Entrada J48 — Gráficos e cards interativos (01/12/2026, Claude Code)
+- **Pedido do Jorge:**
+  - Curva S com interatividade ao passar o mouse, "igual tem no que fizemos no projeto de gestão de projetos cerâmica";
+  - interatividade nos cards e nas telas;
+  - pesquisa de mercado (apps de PCP, bibliotecas, IA) para dar um "up" no app.
+  - Também: o diário precisa mostrar o uso racional da IA.
+- **O que a IA fez:**
+  - Abriu o projeto da cerâmica (`CurvaS.tsx`, Recharts). Lá, a dica aparece em qualquer ponto da semana, com todas as séries em R$, e há uma linha na data de referência. O nosso gráfico (Chart.js) estava no modo "nearest + intersect": com as linhas sem pontos, quase nunca acertava.
+  - Criou `js/interativo.js` atrás da chave `RECURSOS.interativo`, sem mexer no `app.js` nem no `calc.js`:
+    - **todos os gráficos:** dica no modo "index" (todas as séries da semana) e linha vertical guia;
+    - **Curva S:** título "Semana até …", valores em R$ mi, IDP e IDC da semana com a leitura (atrasado ou no prazo, acima ou dentro do custo) e a linha tracejada da data de status;
+    - **cards:** ao clicar (ou com Enter no teclado), abre um painel lateral com o valor, a explicação, "como é calculado", a evolução semana a semana (também com dica) e o botão que leva à tela do assunto. "Pedidos atrasados" mostra a lista dos casos.
+  - Pesquisa de mercado (ALICE, nPlan, Prevision/Sienge, Doxel, bibliotecas de Gantt): as opções foram apresentadas ao Jorge para escolher a próxima rodada.
+  - Acrescentou a seção "Como eu usei a IA" no início das entradas do Jorge e regerou o `.md` do Drive.
+- **O que a IA errou e como foi corrigido:**
+  - **Datas do painel:** a expressão que converte as datas perdeu as barras invertidas ao ser escrita pelo terminal, e o gráfico mostrava "2026-04-27". Correção: edição direta do arquivo.
+  - **Painel atrás do topo do site:** o painel abria atrás da barra superior (z-index 60 contra 90), e o valor ficava longe do texto por uma margem herdada do card. Correção: z-index 200 e margem zerada.
+  - **Teste com versão antiga:** o primeiro teste rodou a versão antiga do arquivo, guardada pelo service worker (cache do PWA). Correção: limpar o cache antes de testar e subir a versão do cache para `lume-pcp-v7`.
+- **Teste (local, 1536 × 860):**
+  - dica da Curva S em 21/09: VP R$ 7,08 mi · VA R$ 3,22 mi · CR R$ 3,56 mi · IDP 0,46 · IDC 0,91;
+  - os 12 cards da Visão geral abrem o painel certo;
+  - sem erros no console;
+  - com `?recursos=0`, os gráficos voltam ao comportamento anterior e os cards não abrem painel;
+  - `node tests/calc.test.js`: "Tudo certo.".

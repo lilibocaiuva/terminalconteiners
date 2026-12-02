@@ -24,7 +24,8 @@ window.RECURSOS = {
   voz: true,                // microfone no Copiloto (só aparece se o navegador suportar)
   modoApresentacao: true,   // roteiro guiado dos 4 minutos ao vivo + ensaio
   telaLogin: true,          // abre a tela de entrada por nome de usuário (login.html) antes do sistema
-  visual3D: true            // Obra em 3D mais elaborada (js/modelo3d-visual.js); false = volta ao 3D anterior (js/modelo3d.js)
+  visual3D: true,            // Obra em 3D mais elaborada (js/modelo3d-visual.js); false = volta ao 3D anterior (js/modelo3d.js)
+  interativo: true          // gráficos com dica ao passar o mouse (Curva S com IDP/IDC) e cards que abrem explicação + evolução (js/interativo.js)
 };
 (function () {
   let modo = null;
