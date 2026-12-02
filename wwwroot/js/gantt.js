@@ -11,7 +11,8 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const dbr = s => (s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "–");
   const mesAno = s => (s ? ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"][+s.slice(5, 7) - 1] + "/" + s.slice(2, 4) : "");
-  const COR = { concluida: "#16a34a", critica: "#dc2626", andamento: "#2563eb", folga: "#f59e0b" };
+  const cssv = (n, p) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || p;
+  const COR = { get concluida() { return cssv("--ok", "#16a34a"); }, get critica() { return cssv("--crit", "#dc2626"); }, get andamento() { return cssv("--serie-real", "#2563eb"); }, get folga() { return cssv("--serie-plan", "#f59e0b"); } };
   let ctx = null, filtro = "todas", graf = null;
   if (root.COPILOTO && root.COPILOTO.atualizar) { const o = root.COPILOTO.atualizar; root.COPILOTO.atualizar = n => { ctx = n; const r = o(n); if ($("#section-cronograma.active")) desenhar(); return r; }; }
 
@@ -38,7 +39,7 @@
       const x = ch.scales.x, ca = ch.chartArea, g = ch.ctx;
       [[duHoje + 0.5, "hoje", "#64748b"], [PV.duContrato + 1, "prazo do contrato", COR.critica]].forEach(([du, txt, cor]) => { const px = x.getPixelForValue(du); if (px < ca.left || px > ca.right) return;
         g.save(); g.strokeStyle = cor; g.setLineDash([4, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(px, ca.top); g.lineTo(px, ca.bottom); g.stroke();
-        g.setLineDash([]); g.fillStyle = cor; g.font = "600 11px Inter, system-ui, sans-serif"; g.textAlign = "center"; g.fillText(txt, px, ca.top - 6); g.restore(); }); } };
+        g.setLineDash([]); g.fillStyle = cor; g.font = "600 11px Inter, system-ui, sans-serif"; g.textAlign = "right"; g.fillText(txt, px - 5, ca.bottom - 8); g.restore(); }); } };
     graf = new root.Chart($("#ganttCv"), {
       type: "bar", plugins: [linhas],
       data: { labels: acts.map(a => `${a.id} · ${a.nome.length > 34 ? a.nome.slice(0, 33) + "…" : a.nome}`), datasets: [

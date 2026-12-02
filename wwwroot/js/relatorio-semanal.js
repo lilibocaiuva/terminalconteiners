@@ -41,26 +41,26 @@
     const seta = (agora, antes, melhorSeSobe, fmt) => { const dif = agora - antes; if (!isFinite(dif) || Math.abs(dif) < 1e-9) return `<span class="igual">= igual à semana passada</span>`;
       const bom = melhorSeSobe ? dif > 0 : dif < 0; return `<span class="${bom ? "bom" : "ruim"}">${dif > 0 ? "▲" : "▼"} ${fmt(Math.abs(dif))} na semana</span>`; };
     const atrasoAgora = d.PV.atrasoContrato, atrasoAntes = d.PV7.atrasoContrato;
-    const cs = imagem({ type: "line", data: { labels: d.s.lab.map(dbr), datasets: [["Planejado", d.s.vp, "#64748B", [6, 4]], ["Feito (valor agregado)", d.s.va, "#EA580C", []], ["Gasto (custo real)", d.s.cr, "#2563EB", []]].map(([label, data, c, dash]) => ({ label, data, borderColor: c, backgroundColor: c, borderDash: dash, pointRadius: 0, borderWidth: 2.5, tension: .25 })) },
+    const cs = imagem({ type: "line", data: { labels: d.s.lab.map(dbr), datasets: [["Planejado", d.s.vp, "#64748B", [6, 4]], ["Feito (valor agregado)", d.s.va, "#1f2a37", []], ["Gasto (custo real)", d.s.cr, "#b42318", []]].map(([label, data, c, dash]) => ({ label, data, borderColor: c, backgroundColor: c, borderDash: dash, pointRadius: 0, borderWidth: 2.5, tension: .25 })) },
       options: { scales: { y: { ticks: { callback: v => (v / 1e6).toFixed(0) + " mi" } }, x: { ticks: { maxTicksLimit: 9 } } } } });
     const pp = imagem({ data: { labels: d.Q.semanas.map(w => w.semana.slice(5)), datasets: [
       { type: "bar", label: "Tarefas cumpridas na semana (%)", data: d.Q.semanas.map(w => 100 * w.ppc), backgroundColor: d.Q.semanas.map(w => w.ppc >= d.Q.meta ? "rgba(22,163,74,.8)" : "rgba(148,163,184,.7)") },
       { type: "line", label: "Meta", data: d.Q.semanas.map(() => 100 * d.Q.meta), borderColor: "#B91C1C", borderDash: [6, 4], pointRadius: 0 }] }, options: { scales: { y: { min: 0, max: 100 } } } }, 900, 240);
-    const card = (ic, tit, valor, mud, nota) => `<div class="card"><div class="ic">${ic}</div><small>${tit}</small><b>${valor}</b>${mud}${nota ? `<i>${nota}</i>` : ""}</div>`;
+    const card = (ic, tit, valor, mud, nota) => `<div class="card"><small>${tit}</small><b>${valor}</b>${mud}${nota ? `<i>${nota}</i>` : ""}</div>`;
     const chance = d.risco ? Math.round(100 * d.risco.chance) : null;
     return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório da semana · ${dbr(d.D)}</title><style>
       @page{size:A4 portrait;margin:10mm}*{box-sizing:border-box}body{font:12px/1.45 Arial,Helvetica,sans-serif;color:#111827;margin:0;background:#f3f4f6}
       .pag{background:#fff;width:190mm;margin:8mm auto;padding:9mm 10mm;box-shadow:0 2px 10px #0002}
-      header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #EA580C;padding-bottom:6px;margin-bottom:10px}
-      h1{font-size:20px;margin:0}header small{color:#6b7280}.marca{font-weight:700;color:#EA580C}
-      .frase{font-size:14px;background:#fff7ed;border-left:5px solid #EA580C;padding:8px 12px;border-radius:6px;margin:0 0 10px}
+      header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #b4532a;padding-bottom:6px;margin-bottom:10px}
+      h1{font-size:20px;margin:0}header small{color:#6b7280}.marca{font-weight:700;color:#b4532a}
+      .frase{font-size:14px;background:#f7ede8;border-left:5px solid #b4532a;padding:8px 12px;border-radius:6px;margin:0 0 10px}
       .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
       .card{border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}.card .ic{font-size:18px}.card small{color:#6b7280}.card b{font-size:18px}.card i{color:#6b7280;font-style:normal;font-size:11px}
       .bom{color:#16a34a;font-weight:700}.ruim{color:#dc2626;font-weight:700}.igual{color:#6b7280}
       h2{font-size:14px;margin:10px 0 4px;color:#1f2937}img{width:100%;border:1px solid #f1f5f9;border-radius:6px}
       ul{margin:4px 0;padding-left:18px}li{margin:2px 0}.fonte{font-size:10px;color:#6b7280;margin-top:8px}
       .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-      .barra{position:sticky;top:0;background:#111827;color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center}.barra button{padding:6px 12px;border-radius:6px;border:0;cursor:pointer;background:#EA580C;color:#fff;font-weight:700}
+      .barra{position:sticky;top:0;background:#111827;color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center}.barra button{padding:6px 12px;border-radius:6px;border:0;cursor:pointer;background:#b4532a;color:#fff;font-weight:700}
       @media print{body{background:#fff}.pag{box-shadow:none;margin:0;width:auto}.barra{display:none}}</style></head><body>
       <div class="barra"><b>Relatório da semana</b><span>Para salvar em PDF, escolha "Salvar como PDF" na janela de impressão.</span><button onclick="print()">Salvar PDF</button></div>
       <div class="pag"><header><div><div class="marca">Lume Consultoria</div><h1>Terminal Baía Norte · Relatório da semana</h1></div><small>semana de ${dbr(d.D7)} a ${dbr(d.D)}</small></header>
@@ -76,9 +76,9 @@
       <h2>Feito × planejado × gasto (Curva S)</h2><img src="${cs}" alt="Curva S">
       <div class="duas"><div><h2>Tarefas cumpridas por semana (PPC)</h2><img src="${pp}" alt="PPC por semana"></div>
         <div><h2>O que precisa de atenção</h2><ul>
-          ${d.crit.slice(0, 4).map(a => `<li>🔴 <b>${esc(a.id)}</b> ${esc(a.nome)}: ${pct(a.av)} pronta (plano ${pct(a.plan)}) — se atrasar, a entrega atrasa.</li>`).join("")}
-          ${d.RE.slice(0, 3).map(r => `<li>🧱 Falta <b>${esc(String(r.tipo).toLowerCase())}</b> para ${esc(r.ida)} há ${r.diasAtraso} dias (${esc(r.resp || "")}).</li>`).join("")}
-          ${d.CO.atrasados.slice(0, 2).map(p => `<li>📦 Pedido ${esc(p.id)} (${esc(p.mat)}) atrasado ${p.atraso} dias.</li>`).join("")}
+          ${d.crit.slice(0, 4).map(a => `<li><b>${esc(a.id)}</b> ${esc(a.nome)}: ${pct(a.av)} pronta (plano ${pct(a.plan)}) — se atrasar, a entrega atrasa.</li>`).join("")}
+          ${d.RE.slice(0, 3).map(r => `<li>Falta <b>${esc(String(r.tipo).toLowerCase())}</b> para ${esc(r.ida)} há ${r.diasAtraso} dias (${esc(r.resp || "")}).</li>`).join("")}
+          ${d.CO.atrasados.slice(0, 2).map(p => `<li>Pedido ${esc(p.id)} (${esc(p.mat)}) atrasado ${p.atraso} dias.</li>`).join("")}
         </ul></div></div>
       <p class="fonte">Fonte: sistema Lume (calc.js) sobre as tabelas 03, 04, 12, 15 a 22 · comparação da data de status ${dbr(d.D)} com ${dbr(d.D7)} · gerado em ${new Date().toLocaleString("pt-BR")}.</p></div>
       <script>setTimeout(function(){ try{ print(); }catch(e){} }, 600);<\/script></body></html>`;
@@ -99,7 +99,7 @@
     if (visto() || $("#relSemAviso")) return;
     const sec = $("#section-dashboard .section-header"); if (!sec) return;
     const a = document.createElement("div"); a.id = "relSemAviso";
-    a.innerHTML = `<span>📄 <b>O relatório da semana está pronto</b> · semana até ${dbr(ctx.D)}, com gráficos, o que mudou e o que precisa de atenção.</span><button class="btn btn-primary btn-xs" type="button">Abrir e salvar PDF</button><button class="btn btn-ghost btn-xs" type="button" aria-label="Dispensar">Agora não</button>`;
+    a.innerHTML = `<span><b>O relatório da semana está pronto</b> · semana até ${dbr(ctx.D)}, com gráficos, o que mudou e o que precisa de atenção.</span><button class="btn btn-primary btn-xs" type="button">Abrir e salvar PDF</button><button class="btn btn-ghost btn-xs" type="button" aria-label="Dispensar">Agora não</button>`;
     sec.insertAdjacentElement("afterend", a);
     const [abre, fecha] = a.querySelectorAll("button"); abre.onclick = abrir; fecha.onclick = () => { marcar(); a.remove(); };
     if (!$("#relSemCss")) { const s = document.createElement("style"); s.id = "relSemCss";

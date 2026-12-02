@@ -10,7 +10,10 @@
   // atalho só do 3D, sem editar arquivo: ?3d=0 volta ao 3D anterior, ?3d=1 traz este de volta (fica guardado neste navegador)
   try { const q = new URLSearchParams(location.search).get("3d"); if (q === "0" || q === "1") localStorage.setItem("pcp_3d", q); if (localStorage.getItem("pcp_3d") === "0" && root.RECURSOS) root.RECURSOS.visual3D = false; } catch (e) { /* sem storage: vale config.js */ }
   if (!(root.RECURSOS && root.RECURSOS.visual3D) || !root.MODELO3D) return;
-  const SIT = root.MODELO3D.SIT;
+  const SIT = root.MODELO3D.SIT, CER = document.documentElement.classList.contains("cer");
+  // visual Cerâmica: o mesmo semáforo, em tons sóbrios (mesmos tokens do resto do sistema)
+  if (CER) Object.entries({ critica: "#b42318", atrasada: "#c9872b", andamento: "#4a6a8a", naoComecou: "#a7adb5", pronta: "#2f7d4f", semObra: "#c3c7cc" }).forEach(([k, c]) => {
+    SIT[k].css = c; SIT[k].cor = parseInt(c.slice(1), 16); SIT[k].icone = `<span class="sit-dot" style="background:${c}"></span>`; });
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = v => (v == null || !isFinite(v) ? "–" : Math.round(100 * v) + "%");
@@ -340,8 +343,8 @@
     g.fillStyle = gr; g.fillRect(0, 0, 2, 256); scene.background = new THREE.CanvasTexture(cv);
     scene.fog = new THREE.Fog(0xdde6ee, 1000, 3000);
     // terreno de terra compactada, entorno com vegetação rasteira e uma via de acesso ao sul
-    th.chao.material.color.setHex(0xb8ad97); th.chao.receiveShadow = true; th.borda.material.color.setHex(0x6b6152);
-    const ent = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshLambertMaterial({ color: 0x8f9a78 })); ent.rotation.x = -Math.PI / 2; ent.position.set(cx, -0.3, cz); ent.receiveShadow = true; scene.add(ent);
+    th.chao.material.color.setHex(CER ? 0xa09e95 : 0xb8ad97); th.chao.receiveShadow = true; th.borda.material.color.setHex(0x6b6152);
+    const ent = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshLambertMaterial({ color: CER ? 0x8b8b84 : 0x8f9a78 })); ent.rotation.x = -Math.PI / 2; ent.position.set(cx, -0.3, cz); ent.receiveShadow = true; scene.add(ent);
     const via = new THREE.Mesh(new THREE.PlaneGeometry(1400, 16), new THREE.MeshLambertMaterial({ color: 0x3a3d42 })); via.rotation.x = -Math.PI / 2; via.position.set(cx, -0.15, 14); via.receiveShadow = true; scene.add(via);
     const faixa = new THREE.Mesh(new THREE.PlaneGeometry(1400, 0.4), new THREE.MeshBasicMaterial({ color: 0xf5f5f4 })); faixa.rotation.x = -Math.PI / 2; faixa.position.set(cx, -0.1, 14); scene.add(faixa);
     th.grade.visible = false; // a grade de 20 m deixava a cena com cara de gráfico; a escala agora vem dos contêineres e da via
@@ -367,7 +370,7 @@
   // ---- Item 4: zonas planas (pátio, gates e quadras) — o avanço vira asfalto escuro crescendo da borda sul;
   //      o previsto vira uma linha branca transversal; a moldura mantém a cor da situação ----
   (function () {
-    const PLANAS = ["PATIO", "GAT", "PCH", "PVZ", "REF"], TERRA = 0x9c8b6e, ASFALTO = 0x2c3036, B = 1.5;
+    const PLANAS = ["PATIO", "GAT", "PCH", "PVZ", "REF"], TERRA = CER ? 0x8a867c : 0x9c8b6e, ASFALTO = 0x2c3036, B = 1.5;
     EXT.init.push(() => {
       const THREE = root.THREE;
       PLANAS.forEach(id => {
