@@ -44,8 +44,8 @@
     fins.sort((a, b) => a - b);
     const q = p => fins[Math.min(n - 1, Math.floor(p * n))], duContrato = base.duContrato;
     const dentro = fins.filter(f => f <= duContrato).length;
-    // histograma por semana (5 dias úteis)
-    const hist = {}; fins.forEach(f => { const s = Math.floor(f / 5) * 5; hist[s] = (hist[s] || 0) + 1; });
+    // histograma por semana (5 dias úteis); as semanas começam a contar do dia seguinte ao contrato, para o prazo cair exatamente entre duas barras
+    const ref = duContrato + 1, hist = {}; fins.forEach(f => { const s = ref + Math.floor((f - ref) / 5) * 5; hist[s] = (hist[s] || 0) + 1; });
     const semanas = Object.keys(hist).map(Number).sort((a, b) => a - b).map(s => ({ du: s, data: M.dataDeDu(s), n: hist[s], noPrazo: s + 4 <= duContrato }));
     const seguram = ids.filter(id => conta[id] > 0).map(id => ({ id, nome: M.A[id].nome, pct: conta[id] / n })).sort((a, b) => b.pct - a.pct).slice(0, 5);
     return { n, chance: dentro / n, duContrato, dataContrato: M.dataDeDu(duContrato), p50: q(0.5), p80: q(0.8), p90: q(0.9),
