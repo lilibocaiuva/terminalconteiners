@@ -44,7 +44,7 @@
         if (x != null) { g.save(); g.strokeStyle = cssv("--text-tertiary") || "#94a3b8"; g.setLineDash([2, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(x, ca.top); g.lineTo(x, ca.bottom); g.stroke();
           g.setLineDash([]); g.fillStyle = cssv("--text-tertiary") || "#94a3b8"; g.font = "11px Inter, system-ui, sans-serif"; g.textAlign = "right"; g.fillText("data de status", x - 4, ca.top + 12); g.restore(); }
       }
-      if (!a.length || !["line", "bar"].includes(chart.config.type) && !chart.data.datasets.some(ds => ds.type === "line")) return;
+      if (!a.length || chart.options.indexAxis === "y" || !["line", "bar"].includes(chart.config.type) && !chart.data.datasets.some(ds => ds.type === "line")) return;
       const x = a[0].element.x; g.save(); g.strokeStyle = cssv("--border-2") || "rgba(100,116,139,.5)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, ca.top); g.lineTo(x, ca.bottom); g.stroke(); g.restore();
     }
   });
