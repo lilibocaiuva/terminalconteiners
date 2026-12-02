@@ -32,6 +32,37 @@
     const idp = v[0] ? v[1] / v[0] : NaN, idc = v[2] ? v[1] / v[2] : NaN;
     return [`IDP = VA ÷ VP = ${br(idp)} ${idp >= 1 ? "(no prazo)" : "(atrasado)"}`, `IDC = VA ÷ CR = ${br(idc)} ${idc >= 1 ? "(dentro do custo)" : "(acima do custo)"}`];
   };
+  // rodapé da dica na cor do texto da dica (o padrão do Chart.js é branco e sumia no tema escuro, inclusive no Cronograma)
+  C.defaults.plugins.tooltip.footerColor = () => cssv("--tip-text") || "#F9FAFB";
+
+  // a fonte chega depois do primeiro desenho; sem refazer a medida, a legenda podia cortar o último item
+  if (document.fonts && document.fonts.load) Promise.all(["12px 'IBM Plex Sans'", "12px Inter"].map(x => document.fonts.load(x).catch(() => null))).then(() => document.fonts.ready).then(() => setTimeout(() => Object.values(C.instances).forEach(g => g.update("none")), 300));
+  // Curva S (02/12): os valores saem de cima das linhas e vão para uma faixa fixa acima do gráfico; a escala abre até a data de status + 2 semanas
+  let inteira = false;
+  const ultimoVA = ch => { const d = ch.data.datasets[1].data; let i = d.length - 1; while (i >= 0 && d[i] == null) i--; return i; };
+  function faixaCurva(ch, i) {
+    const wrap = ch.canvas.closest(".chart-wrap"); if (!wrap) return;
+    let el = document.getElementById("ivFaixa");
+    if (!el) {
+      el = document.createElement("div"); el.id = "ivFaixa"; el.innerHTML = '<div class="ivf-v"></div><div class="seg" role="group" aria-label="Período da Curva S"><button class="btn btn-xs" type="button" data-p="0">Até hoje</button><button class="btn btn-xs" type="button" data-p="1">Obra inteira</button></div>';
+      wrap.parentNode.insertBefore(el, wrap);
+      el.querySelectorAll("[data-p]").forEach(b => (b.onclick = () => { inteira = b.dataset.p === "1"; const g = C.getChart("cS"); if (!g) return; const x = g.config.options.scales.x; if (inteira) delete x.max; else x.max = Math.min(g.data.labels.length - 1, ultimoVA(g) + 2); g.update(); faixaCurva(g, null); }));
+    }
+    el.querySelectorAll("[data-p]").forEach(b => { const on = (b.dataset.p === "1") === inteira; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    const v = el.querySelector(".ivf-v");
+    if (i == null) { v.innerHTML = '<span class="ivf-d">Passe o mouse na curva para ver os valores de cada semana</span>'; return; }
+    const [vp, va, cr] = ch.data.datasets.map(d => d.data[i]), item = (n, x, r) => `<span><small>${n}</small><b class="${r || ""}">${x}</b></span>`;
+    v.innerHTML = item("Semana até", esc(ch.data.labels[i])) + item("Planejado", mi(vp)) + (va == null ? '<span class="ivf-d">semana futura: só o planejado</span>'
+      : item("Agregado", mi(va)) + item("Custo real", mi(cr)) + item("IDP", br(va / vp), va / vp >= 1 ? "ok" : "ruim") + item("IDC", br(va / cr), va / cr >= 1 ? "ok" : "ruim"));
+  }
+  C.register({ id: "ivCurva",
+    beforeInit(ch) {
+      if (!ch.canvas || ch.canvas.id !== "cS" || !ch.config.data.datasets[1]) return;
+      const o = ch.config.options; o.plugins = o.plugins || {}; o.scales = o.scales || {}; o.scales.x = o.scales.x || {};
+      if (!inteira) o.scales.x.max = Math.min(ch.config.data.labels.length - 1, ultimoVA(ch.config) + 2);
+      o.plugins.tooltip = { enabled: false, external: ({ chart, tooltip }) => faixaCurva(chart, tooltip.opacity && tooltip.dataPoints && tooltip.dataPoints.length ? tooltip.dataPoints[0].dataIndex : null) };
+    },
+    afterInit(ch) { if (ch.canvas && ch.canvas.id === "cS") faixaCurva(ch, null); } });
   // Pareto do Planejamento semanal (cPa): sem yAxisID, o Chart.js jogava as barras no eixo de 0 a 100% e elas quase sumiam
   C.register({ id: "ivPareto", beforeInit(ch) { const d = ch.canvas && ch.canvas.id === "cPa" && ch.config.data.datasets[0]; if (d && !d.yAxisID) d.yAxisID = "y"; } });
   C.register({
@@ -116,7 +147,13 @@
 
   function estilos() {
     const s = document.createElement("style");
-    s.textContent = `.kpi-card{cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+    s.textContent = `.chart-wrap canvas{max-height:none!important}
+      #ivFaixa{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}
+      #ivFaixa .ivf-v{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;min-width:0}#ivFaixa .ivf-v span{display:flex;flex-direction:column;white-space:nowrap}
+      #ivFaixa small{font-size:11px;line-height:14px;color:var(--text-tertiary)}#ivFaixa b{font-size:14px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
+      #ivFaixa b.ok{color:var(--ok)}#ivFaixa b.ruim{color:var(--crit)}#ivFaixa .ivf-d{font-size:13px;color:var(--text-tertiary)}#ivFaixa .seg{flex:none}
+      .charts-row .card:has(#ivFaixa) ~ .card .chart-wrap{height:332px!important}
+      .kpi-card{cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
       .kpi-card:hover{transform:translateY(-2px)!important;border-color:var(--brand,#EA580C)!important;box-shadow:0 6px 18px rgba(0,0,0,.08)!important}
       .kpi-card:focus-visible{outline:2px solid var(--brand,#EA580C);outline-offset:2px}
       #ivPainel{position:fixed;inset:0;z-index:200;pointer-events:none}
