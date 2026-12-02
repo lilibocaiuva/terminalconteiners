@@ -826,4 +826,5 @@ Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defi
   - **Busca presa:** partindo só do zero, a busca parava em R$ 1,55 mi, pior que o S3. Agora parte também dos cenários prontos.
   - **Pareto:** as barras de "Motivos de não cumprir" usavam o eixo de 0 a 100% e quase sumiam. Era um erro antigo, corrigido por plugin, sem mexer no `app.js`.
   - **3D:** a primeira cor clara do terreno estourava para branco; foi escurecida.
+  - **Histograma da chance de prazo:** a linha do contrato caía no meio de uma semana, e parte das simulações dentro do prazo aparecia depois dela (visto no site, já com a semana de campo digitada). As semanas agora são contadas a partir do contrato.
 - **Teste:** Visão geral, Avanço, Planejamento, Cronograma, Suprimentos, Simulações, 3D, Boletins, Apontamentos e entrada no tema claro; Visão geral e Planejamento também no escuro; sem erros no console; `node tests/calc.test.js`: "Tudo certo.".
