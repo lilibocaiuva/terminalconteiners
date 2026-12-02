@@ -3,7 +3,7 @@
  * Estratégia: busca na rede primeiro e guarda a cópia; sem rede, usa a cópia guardada. O banco (Supabase) NUNCA passa pelo cache:
  * lançamento feito sem internet vai para a fila "pendente de envio" (IndexedDB, js/offline.js).
  */
-const CACHE = "lume-pcp-v17";
+const CACHE = "lume-pcp-v18";
 const ARQUIVOS = [
   "./", "./index.html", "./style.css", "./lume-ds.css", "./lume-ceramica.css", "./js/visual-ceramica.js", "./js/ui.js", "./config.js", "./env.js", "./manifest.json", "./marca/lume.svg", "./marca/lume-192.png", "./marca/lume-512.png",
   "./js/csv.js", "./js/calc.js", "./js/store.js", "./js/forms.js", "./js/semana.js", "./js/copiloto.js", "./js/modelo3d.js", "./js/modelo3d-visual.js", "./js/interativo.js", "./js/cenarios-simples.js", "./js/risco.js", "./js/gantt.js", "./js/restricoes-quadro.js", "./js/relatorio-semanal.js", "./js/sugestoes.js", "./js/leigo.js",
