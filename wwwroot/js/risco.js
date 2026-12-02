@@ -63,46 +63,42 @@
   let memo = { chave: null, r0: null, rM: null }, graf = null;
   // nunca mostrar 100% ou 0% sem ser literalmente todas ou nenhuma simulação
   const pctDe = x => (x >= 1 ? 100 : x <= 0 ? 0 : Math.min(99, Math.max(1, Math.round(100 * x))));
-  const corDe = p => (p >= 70 ? "#16a34a" : p >= 40 ? "#f59e0b" : "#dc2626");
-  const gauge = (r, titulo, sub) => { const p = pctDe(r.chance), c = corDe(p);
-    return `<div class="rk-col"><div class="rk-tit">${titulo}</div><div class="rk-gauge" style="--p:${p};--c:${c}"><div><b>${p}%</b><small>de chance</small></div></div>
-      <div class="rk-sub">${sub}</div><div class="rk-datas"><span>🎯 mais provável <b>${dbr(r.dataP50)}</b></span><span>🛡️ 80% de segurança <b>${dbr(r.dataP80)}</b></span></div></div>`; };
+  const st = p => (p >= 70 ? "ok" : p >= 40 ? "atencao" : "critico");
+  const kpi = (rot, val, det, s) => `<div class="lc-kpi"><div class="lc-kpi-rot">${rot}</div><div class="lc-kpi-val${s ? " " + s : ""}">${val}</div><div class="lc-kpi-det">${det || ""}</div></div>`;
   function cartao(det) {
     const ctx = det && det.ctx, vaga = document.getElementById("cenVagaRisco"); if (!vaga || !ctx || !ctx.M) return;
-    const melhor = det.melhor, nomeM = melhor ? (((root.CENSIMPLES && root.CENSIMPLES.AMIGO[melhor.c.id]) || {}).nome || melhor.c.nome) : null;
+    const melhor = det.melhor, nomeM = melhor ? melhor.c.nome : null;
     const chave = ctx.D + "|" + ctx.M.acts.length + "|" + (ctx.R && ctx.R.PV ? ctx.R.PV.fim : "") + "|" + (melhor ? melhor.c.id + melhor.r.fim : "");
     if (memo.chave !== chave) memo = { chave, r0: simular(ctx.M, ctx.P, ctx.D, { base: ctx.R && ctx.R.PV }), rM: melhor && melhor.c.id !== "S0" ? simular(ctx.M, ctx.P, ctx.D, { base: melhor.r.nivelada, piso: true }) : null };
     const r0 = memo.r0, rM = memo.rM, p0 = pctDe(r0.chance), pM = rM ? pctDe(rM.chance) : null;
-    const frase = rM ? (pM - p0 >= 30 ? `Sem ação, a chance de cumprir o contrato é de ${p0}%. Com a recomendação da Lume, sobe para ${pM}%.` : `Sem ação: ${p0}%. Com a recomendação: ${pM}%.`) : `Seguindo como está: ${p0}% de chance.`;
-    vaga.innerHTML = `<div class="card glass rk-card"><div class="card-header"><h3>🎲 Qual a chance de entregar até o prazo do contrato (${dbr(r0.dataContrato)})?</h3></div>
-      <p class="rk-frase">${frase}</p>
-      <div class="rk-corpo">
-        ${gauge(r0, "🐢 Seguindo como está", "")}
-        ${rM ? gauge(rM, `💡 Com a recomendação · ${esc(nomeM)}`, "") : ""}
-        <div class="rk-graf-col"><div class="rk-tit">Em que semana a obra termina nas ${r0.n.toLocaleString("pt-BR")} simulações</div><div class="rk-graf"><canvas id="rkGraf"></canvas></div>
-          <p class="rk-leg"><span class="bom">■</span> até o prazo &nbsp; <span class="ruim">■</span> depois do prazo · ${rM ? "barras cheias = com a recomendação; claras = seguindo como está" : ""}</p></div>
+    vaga.innerHTML = `<section class="lc-secao"><div class="lc-secao-cab"><h2>Chance de cumprir o contrato</h2><span class="lc-desc">Simulação de Monte Carlo · ${r0.n.toLocaleString("pt-BR")} sorteios · prazo ${dbr(r0.dataContrato)}</span></div>
+      <div class="lc-corpo rk-grade">
+        <div class="rk-kpis">
+          ${kpi("Seguindo como está", p0 + "%", `provável ${dbr(r0.dataP50)} · 80% de segurança ${dbr(r0.dataP80)}`, st(p0))}
+          ${rM ? kpi(`Com ${esc(nomeM)}`, pM + "%", `provável ${dbr(rM.dataP50)} · 80% de segurança ${dbr(rM.dataP80)}`, st(pM)) : ""}
+          ${r0.seguram.length ? `<div class="rk-seg"><div class="lc-kpi-rot">Tarefas que mais seguram a entrega</div><table class="lc-tabela"><tbody>${r0.seguram.slice(0, 3).map(s => `<tr><td><b>${esc(s.id)}</b> ${esc(s.nome)}</td><td class="num">${Math.round(100 * s.pct)}%</td></tr>`).join("")}</tbody></table></div>` : ""}
+        </div>
+        <div class="rk-graf-col"><div class="lc-kpi-rot">Semana de término nas simulações</div><div class="rk-graf"><canvas id="rkGraf"></canvas></div></div>
       </div>
-      ${r0.seguram.length ? `<p class="rk-seg">As tarefas que mais seguram a entrega hoje: ${r0.seguram.slice(0, 3).map(s => `<b>${esc(s.id)}</b> ${esc(s.nome)}`).join(" · ")}.</p>` : ""}
-      <p class="rk-nota">Como foi feito: simulamos a obra ${r0.n.toLocaleString("pt-BR")} vezes (método de Monte Carlo) sobre a mesma rede de atividades da previsão. Em cada simulação, cada tarefa que falta dura um pouco menos ou um pouco mais que o planejado, na mesma proporção em que as ${r0.premissas.concluidasUsadas} tarefas já concluídas desta obra variaram (de ${Math.round(100 * r0.premissas.faixaNova[0])}% a ${Math.round(100 * r0.premissas.faixaNova[2])}% do plano; o mais comum, ${Math.round(100 * r0.premissas.faixaNova[1])}%). Tarefas em andamento: o que falta, no ritmo real, de 85% a 125%.</p></div>`;
+      <p class="lc-nota">Cada tarefa que falta dura de ${Math.round(100 * r0.premissas.faixaNova[0])}% a ${Math.round(100 * r0.premissas.faixaNova[2])}% do planejado (mais provável ${Math.round(100 * r0.premissas.faixaNova[1])}%), a mesma variação das ${r0.premissas.concluidasUsadas} tarefas já concluídas desta obra; em andamento, o que falta varia de 85% a 125% no ritmo real. Mesma rede de atividades da previsão.</p></section>`;
     if (root.Chart) { if (graf) graf.destroy();
+      const escuro = document.documentElement.getAttribute("data-theme") === "dark", cTxt = escuro ? "#7c8591" : "#68707a", cGrade = escuro ? "#2a323c" : "#e4e4e0";
       const todas = [...new Set(r0.semanas.map(s => s.du).concat(rM ? rM.semanas.map(s => s.du) : []))].sort((a, b) => a - b);
-      const serie = r => todas.map(du => { const s = r.semanas.find(x => x.du === du); return s ? s.n : 0; }), noPrazo = du => du + 4 <= r0.duContrato;
-      const ds = [{ label: "Seguindo como está", data: serie(r0), backgroundColor: todas.map(du => noPrazo(du) ? "rgba(22,163,74,.35)" : "rgba(220,38,38,.35)"), borderRadius: 3 }];
-      if (rM) ds.push({ label: "Com a recomendação", data: serie(rM), backgroundColor: todas.map(du => noPrazo(du) ? "rgba(22,163,74,.9)" : "rgba(220,38,38,.9)"), borderRadius: 3 });
-      graf = new root.Chart(document.getElementById("rkGraf"), { type: "bar", data: { labels: todas.map(du => dbr(ctx.M.dataDeDu(du))), datasets: ds },
-        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => `Semana de ${it[0].label}`, label: c => `${c.dataset.label}: ${c.raw} de ${r0.n} simulações (${(100 * c.raw / r0.n).toFixed(1).replace(".", ",")}%)` } } },
-          scales: { x: { ticks: { maxTicksLimit: 8 } }, y: { ticks: { precision: 0 } } } } }); }
+      const serie = r => todas.map(du => { const s = r.semanas.find(x => x.du === du); return s ? s.n : 0; });
+      const ds = [{ label: "Seguindo como está", data: serie(r0), backgroundColor: escuro ? "#e5534b" : "#b42318", barPercentage: .9, categoryPercentage: .7 }];
+      if (rM) ds.push({ label: `Com ${nomeM}`, data: serie(rM), backgroundColor: escuro ? "#e6e8eb" : "#1f2a37", barPercentage: .9, categoryPercentage: .7 });
+      const cc = r0.duContrato, linha = { id: "rkContrato", afterDatasetsDraw(ch) { const x = ch.scales.x, a = ch.chartArea, g = ch.ctx; const i = todas.findIndex(du => du + 4 > cc); if (i < 0) return;
+        const px = i === 0 ? a.left : (x.getPixelForValue(i - 1) + x.getPixelForValue(i)) / 2; g.save(); g.strokeStyle = escuro ? "#e5534b" : "#b42318"; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(px, a.top); g.lineTo(px, a.bottom); g.stroke(); g.setLineDash([]);
+        g.fillStyle = g.strokeStyle; g.font = "500 11px 'IBM Plex Sans', Inter, sans-serif"; g.textAlign = "left"; g.fillText("prazo do contrato", px + 4, a.top + 10); g.restore(); } };
+      graf = new root.Chart(document.getElementById("rkGraf"), { type: "bar", plugins: [linha], data: { labels: todas.map(du => dbr(ctx.M.dataDeDu(du))), datasets: ds },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: "top", align: "end", labels: { boxWidth: 10, boxHeight: 2, color: cTxt, font: { size: 12 } } }, tooltip: { callbacks: { title: it => `Semana de ${it[0].label}`, label: c => `${c.dataset.label}: ${c.raw} de ${r0.n} (${(100 * c.raw / r0.n).toFixed(1).replace(".", ",")}%)` } } },
+          scales: { x: { ticks: { maxTicksLimit: 8, color: cTxt }, grid: { display: false } }, y: { ticks: { precision: 0, color: cTxt }, grid: { color: cGrade } } } } }); }
   }
   document.addEventListener("cenarios:pronto", e => cartao(e.detail));
   const s = document.createElement("style");
-  s.textContent = `.rk-card{padding:0}.rk-corpo{display:grid;grid-template-columns:repeat(2,minmax(200px,260px)) minmax(0,1fr);gap:20px;align-items:start;padding:4px 20px 4px}.rk-col{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.rk-tit{font-size:13px;font-weight:600}.rk-graf-col{min-width:0}.rk-leg{margin:4px 0 0;font-size:11.5px;color:var(--text-secondary)}.rk-leg .bom{color:#16a34a}.rk-leg .ruim{color:#dc2626}
-    .rk-gauge{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--surface-2) 0);display:flex;align-items:center;justify-content:center;position:relative}
-    .rk-gauge::before{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--surface)}
-    .rk-gauge div{position:relative;text-align:center;display:flex;flex-direction:column}.rk-gauge b{font-size:38px;line-height:1}.rk-gauge small{font-size:12px;color:var(--text-secondary)}
-    .rk-frase{margin:0;padding:0 20px 8px;font-size:15px;font-weight:600}
-    .rk-datas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.rk-datas span{background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:13px}
-    .rk-seg{margin:6px 0 0;padding:0 20px;font-size:13px;color:var(--text-secondary)}.rk-graf{height:200px}
-    .rk-nota{margin:0;padding:6px 20px 14px;font-size:11.5px;color:var(--text-tertiary)}
-    @media(max-width:1100px){.rk-corpo{grid-template-columns:1fr 1fr}.rk-graf-col{grid-column:1/-1}}`;
+  s.textContent = `.rk-grade{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:16px;align-items:start}
+    .rk-kpis{display:flex;flex-direction:column;gap:12px}.rk-seg .lc-tabela td{height:30px;font-size:13px;padding:0 8px}.rk-seg .lc-kpi-rot{margin-bottom:4px}
+    .rk-graf-col{min-width:0}.rk-graf{height:240px;margin-top:4px}
+    @media(max-width:1000px){.rk-grade{grid-template-columns:1fr}}`;
   document.head.appendChild(s);
 })(typeof window !== "undefined" ? window : globalThis);

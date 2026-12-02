@@ -795,3 +795,22 @@ Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defi
   - sem erros no console;
   - com `?recursos=0`, os gráficos voltam ao comportamento anterior e os cards não abrem painel;
   - `node tests/calc.test.js`: "Tudo certo.".
+
+### Entrada J49 — Onda 4: Simulações para leigos, chance de prazo, Cronograma, quadro de restrições e relatório da semana (01/12/2026, Claude Code)
+- **Pedido do Jorge:**
+  - "Deixe essa tela [Simulações de prazo] mais simples e intuitiva. [...] nós somos engenheiros e gerentes da Lume Consultoria e quem vai receber a informação são leigos";
+  - implementar os recursos 1, 2, 4, 5 e 6 da pesquisa de mercado.
+- **O que a IA fez** (um PR por item, cada um com chave em `config.js`):
+  - **#51 `cenariosSimples`:** recomendação, comparação e término de cada cenário; a tela técnica fica em "Ver detalhes".
+  - **#52 `risco`:** Monte Carlo com 2.000 sorteios, com a variação das durações calibrada pelas 8 tarefas já concluídas (89% a 123% do plano). Em 13/11: **0%** de chance de cumprir o contrato seguindo como está, contra **99%** com o S3 (data provável 09/04/2027). A tela nunca mostra 100% ou 0% sem ser literalmente todas ou nenhuma simulação.
+  - **#53 `gantt`:** tela nova "Cronograma", com o planejado × o previsto, o caminho crítico em vermelho, as linhas de hoje e do contrato, filtros e dica.
+  - **#54 `quadroRestricoes`:** quadro Last Planner. Arrastar para "Resolvidas" grava uma linha nova na tabela 22, em nome de quem entrou. Testado sem gravar no banco.
+  - **#55 `relatorioSemanal`:** boletim A4 de uma página com o que mudou na semana, a Curva S e o PPC em imagem; aviso semanal no Visão geral.
+  - O item 6 (Copiloto que sugere ação) ficou para depois: o Jorge interrompeu para corrigir o visual.
+- **O que a IA errou e como foi corrigido:**
+  - **Visual infantil:** a primeira versão da tela simples tinha emojis, barras grossas em degradê e cartões coloridos. O Jorge: "tá com muito cara de infantil [...] de apresentação de escola. Eu quero algo profissional. Use o mesmo design utilizado no projeto Cerâmica."
+    - A IA abriu o design system da Cerâmica (`tokens.css`, `estilo.css` e a página `Cenarios.tsx`): IBM Plex; laranja só para marca; vermelho só para crítico; KPI compacto (rótulo de 12 px, valor de 22 a 24 px); seção com cabeçalho e linha; tabela densa de 36 px com números alinhados à direita; selos pequenos com ponto.
+    - Refez a tela no mesmo esquema: frase-resposta, faixa de KPIs, seção "Comparação" (tabela) e "Término de cada cenário" (barras finas de 10 px, com a linha do contrato), e a chance de prazo como seção com dois KPIs e um histograma sóbrio. Sem emojis.
+  - **Chance de prazo:** a primeira faixa (de 15% menos a 60% mais) era uma premissa genérica. Foi trocada pela variação real das tarefas concluídas desta obra.
+  - **Chance de prazo exibida:** o 99,5% aparecia como "100%". Correção: limite em 99% quando não são todas as simulações.
+  - **Corrida até a entrega:** a data da última barra saía da tela. Esse visual foi substituído no redesign.
