@@ -25,7 +25,8 @@ window.RECURSOS = {
   modoApresentacao: true,   // roteiro guiado dos 4 minutos ao vivo + ensaio
   telaLogin: true,          // abre a tela de entrada por nome de usuário (login.html) antes do sistema
   visual3D: true,            // Obra em 3D mais elaborada (js/modelo3d-visual.js); false = volta ao 3D anterior (js/modelo3d.js)
-  interativo: true          // gráficos com dica ao passar o mouse (Curva S com IDP/IDC) e cards que abrem explicação + evolução (js/interativo.js)
+  interativo: true,          // gráficos com dica ao passar o mouse (Curva S com IDP/IDC) e cards que abrem explicação + evolução (js/interativo.js)
+  cenariosSimples: true     // Simulações de prazo para leigos: recomendação, corrida até a entrega e cartões (js/cenarios-simples.js)
 };
 (function () {
   let modo = null;
