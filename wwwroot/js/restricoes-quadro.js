@@ -19,9 +19,9 @@
     const ic = ICONE[r.tipo] || "⚠️", rem = coluna === "removidas";
     const chip = r.vencida ? `<span class="rq-chip ruim">atrasada ${r.diasAtraso} dias</span>` : r.proxima ? `<span class="rq-chip aviso">vence ${dbr(r.nec)}</span>` : rem ? `<span class="rq-chip bom">resolvida</span>` : `<span class="rq-chip">até ${dbr(r.nec)}</span>`;
     return `<div class="rq-cartao" ${rem ? "" : `draggable="true"`} data-id="${esc(r.id)}" title="${esc(r.atividade || "")}">
-      <div class="rq-top"><span class="rq-ic" aria-hidden="true">${ic}</span><b>${esc(r.id)}</b>${r.status === "BLOQUEIA" ? '<span class="rq-chip ruim">bloqueia</span>' : ""}${chip}</div>
+      <div class="rq-top"><b>${esc(r.id)}</b>${r.status === "BLOQUEIA" ? '<span class="rq-chip ruim">bloqueia</span>' : ""}${chip}</div>
       <div class="rq-atv">Falta <b>${esc(NOME[r.tipo] || r.tipo.toLowerCase())}</b> para <b>${esc(r.ida)}</b> · ${esc(r.atividade || "")}</div>
-      <div class="rq-pe"><span>👤 ${esc(r.resp || "—")}</span>${rem ? "" : `<button class="rq-ok" type="button" data-ok="${esc(r.id)}" title="Marcar como removida">✓ resolvida</button>`}</div></div>`;
+      <div class="rq-pe"><span>${esc(r.resp || "—")}</span>${rem ? "" : `<button class="rq-ok" type="button" data-ok="${esc(r.id)}" title="Marcar como removida">Resolvida</button>`}</div></div>`;
   }
 
   function desenhar() {
@@ -35,9 +35,9 @@
       removidas: RE.filter(r => !r.aberta).slice(-8).reverse()
     };
     const CAB = { vencidas: ["🔥", "Atrasadas", "a data passou e a tarefa não pode começar"], proximas: ["⏳", "Vencem em 15 dias", "resolver esta semana"], abertas: ["📋", "Em aberto, no prazo", "acompanhar"], removidas: ["✅", "Resolvidas", "arraste um cartão para cá"] };
-    alvo.innerHTML = `<div class="card-header"><h3>🧱 O que impede as próximas tarefas de começar</h3></div>
-      <p class="rq-como">Cada cartão é uma <b>restrição</b>: algo que falta (material, equipe, equipamento, projeto, licença) para uma tarefa poder começar. Resolveu? Arraste o cartão para <b>Resolvidas</b> ou clique em <b>✓ resolvida</b>. Fica registrado em nome de quem entrou, com a data de status (${dbr(ctx.D)}).</p>
-      <div class="rq-quadro">${Object.keys(col).map(k => `<div class="rq-col rq-${k}" data-col="${k}"><div class="rq-cab"><span>${CAB[k][0]}</span><b>${CAB[k][1]}</b><span class="rq-n">${col[k].length}</span><small>${CAB[k][2]}</small></div>
+    alvo.innerHTML = `<div class="card-header"><h3>O que impede as próximas tarefas de começar</h3></div>
+      <p class="rq-como">Cada cartão é uma <b>restrição</b>: algo que falta (material, equipe, equipamento, projeto, licença) para uma tarefa poder começar. Resolveu? Arraste o cartão para <b>Resolvidas</b> ou clique em <b>Resolvida</b>. Fica registrado em nome de quem entrou, com a data de status (${dbr(ctx.D)}).</p>
+      <div class="rq-quadro">${Object.keys(col).map(k => `<div class="rq-col rq-${k}" data-col="${k}"><div class="rq-cab"><b>${CAB[k][1]}</b><span class="rq-n">${col[k].length}</span><small>${CAB[k][2]}</small></div>
         <div class="rq-lista">${col[k].map(r => cartao(r, k)).join("") || '<div class="rq-vazio">nada aqui</div>'}</div></div>`).join("")}</div>`;
     alvo.querySelectorAll(".rq-cartao[draggable]").forEach(c => c.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", c.dataset.id); c.classList.add("arrastando"); }));
     alvo.querySelectorAll(".rq-cartao[draggable]").forEach(c => c.addEventListener("dragend", () => c.classList.remove("arrastando")));
@@ -71,19 +71,19 @@
     s.textContent = `#rqQuadro{margin-bottom:16px}.rq-como{margin:0 16px 10px;font-size:13px;color:var(--text-secondary)}
       .rq-quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 16px 16px}
       .rq-col{background:var(--surface-2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:160px;transition:box-shadow .15s}
-      .rq-col.alvo{box-shadow:0 0 0 2px #16a34a inset}
-      .rq-cab{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px}.rq-cab small{grid-column:1/-1;color:var(--text-tertiary);font-size:11.5px}
+      .rq-col.alvo{box-shadow:0 0 0 2px var(--ok) inset}
+      .rq-cab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.rq-cab small{grid-column:1/-1;color:var(--text-tertiary);font-size:11.5px}
       .rq-n{background:var(--surface);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
-      .rq-vencidas .rq-cab b{color:#dc2626}.rq-proximas .rq-cab b{color:#b45309}.rq-removidas .rq-cab b{color:#16a34a}
+      .rq-vencidas .rq-cab b{color:var(--crit)}.rq-proximas .rq-cab b{color:var(--warn)}.rq-removidas .rq-cab b{color:var(--ok)}
       .rq-lista{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
       .rq-cartao{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;cursor:grab}
       .rq-cartao.arrastando{opacity:.5}.rq-removidas .rq-cartao{cursor:default;opacity:.85}
       .rq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rq-ic{font-size:16px}
       .rq-chip{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--surface-2);margin-left:auto}
-      .rq-chip.ruim{background:rgba(220,38,38,.12);color:#dc2626}.rq-chip.aviso{background:rgba(245,158,11,.15);color:#b45309}.rq-chip.bom{background:rgba(22,163,74,.12);color:#16a34a}
+      .rq-chip.ruim{background:var(--crit-soft);color:var(--crit)}.rq-chip.aviso{background:var(--warn-soft);color:var(--warn)}.rq-chip.bom{background:var(--ok-soft);color:var(--ok)}
       .rq-chip + .rq-chip{margin-left:0}.rq-atv{color:var(--text-secondary);line-height:1.35}
       .rq-pe{display:flex;justify-content:space-between;align-items:center;color:var(--text-tertiary)}
-      .rq-ok{border:1px solid #16a34a;color:#16a34a;background:transparent;border-radius:6px;font-size:11px;padding:1px 6px;cursor:pointer}.rq-ok:hover{background:rgba(22,163,74,.1)}
+      .rq-ok{border:1px solid var(--ok);color:var(--ok);background:transparent;border-radius:6px;font-size:11px;padding:1px 6px;cursor:pointer}.rq-ok:hover{background:var(--ok-soft)}
       .rq-vazio{color:var(--text-tertiary);font-size:12px;text-align:center;padding:12px 0}
       @media(max-width:1100px){.rq-quadro{grid-template-columns:1fr 1fr}}`;
     document.head.appendChild(s);

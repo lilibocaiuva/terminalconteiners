@@ -40,7 +40,13 @@
     .secundario:hover { background: #F3F4F6; }
     .rodape { margin-top: 28px; font-size: 12px; color: var(--text-3); text-align: center; }
     @media (max-width: 900px) { body { grid-template-columns: 1fr; } .lado { display: none; } }
+    /* visual do projeto Cerâmica (chave visualCeramica) */
+    html.cer { --brand: #b4532a; --brand-hover: #94421f; --brand-fill: #b4532a; --bg: #f7f7f5; --border: #e4e4e0; --border-2: #d2d2cc; --text: #1f2a37; --text-2: #5b6472; --text-3: #68707a; --crit: #b42318; --crit-soft: #f8e9e8; }
+    html.cer body { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    html.cer .lado { background: #1f2a37; } html.cer .lado h2 { font-weight: 600; } html.cer .lado h2 span, html.cer .lado li svg { color: #e08a5c; }
+    html.cer input, html.cer button, html.cer .erro { border-radius: 6px; } html.cer input:focus { box-shadow: 0 0 0 3px rgba(180, 83, 42, .18); }
   </style>
+  <script src="config.js"></script><script src="js/visual-ceramica.js"></script>
 </head>
 <body>
   <aside class="lado">

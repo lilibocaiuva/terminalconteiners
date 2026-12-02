@@ -1,0 +1,65 @@
+/* =========================================================
+   Lume · visual do projeto Cerâmica em todas as telas (02/12/2026)
+   Só vale com a classe "cer" no <html> (js/visual-ceramica.js, chave RECURSOS.visualCeramica).
+   Copia os tokens do design system da Cerâmica (src/design/tokens.css e src/estilo.css):
+   neutros quentes, IBM Plex, laranja-cerâmica só para marca, vermelho só para crítico, raio de 6 px, sem sombra.
+   ========================================================= */
+html.cer[data-theme="light"], html.cer:not([data-theme]) {
+  --brand: #b4532a; --brand-hover: #94421f; --brand-fill: #b4532a; --brand-soft: #f7ede8; --brand-soft-text: #94421f; --on-brand: #fff;
+  --bg: #f7f7f5; --bg-2: #f2f2ef; --bg-3: #ecece8; --surface: #fff; --surface-2: #fafaf8; --surface-3: #f0f0ec; --zebra: #fafaf8;
+  --border: #e4e4e0; --border-2: #d2d2cc; --grid: #ececE8;
+  --text: #1f2a37; --text-secondary: #5b6472; --text-tertiary: #68707a;
+  --ok: #2f7d4f; --ok-soft: #eaf2ed; --warn: #946112; --warn-soft: #f8f1e7; --crit: #b42318; --crit-soft: #f8e9e8; --info: #44546a; --info-soft: #eef0f3;
+  --tip-bg: #1f2a37; --tip-text: #fff;
+  --shadow-sm: none; --shadow-md: 0 2px 8px rgba(31,42,55,.08); --shadow-lg: 0 8px 24px rgba(31,42,55,.14);
+  --serie-real: #1f2a37; --serie-plan: #8a919c; --serie-custo: #b42318; --serie-extra: #5b6472; --serie-meta: #b4532a;
+}
+html.cer[data-theme="dark"] {
+  --brand: #d4703f; --brand-hover: #e08a5c; --brand-fill: #d4703f; --brand-soft: #34231c; --brand-soft-text: #e9a27d; --on-brand: #0f1419;
+  --bg: #0f1419; --bg-2: #12181e; --bg-3: #161c23; --surface: #161c23; --surface-2: #1b222a; --surface-3: #222a33; --zebra: #192028;
+  --border: #2a323c; --border-2: #3a4450; --grid: #222a33;
+  --text: #e6e8eb; --text-secondary: #a8b0ba; --text-tertiary: #8b94a0;
+  --ok: #4caf7a; --ok-soft: #18291f; --warn: #d69e3c; --warn-soft: #2b2415; --crit: #e5534b; --crit-soft: #321b1c; --info: #a8b0ba; --info-soft: #222a33;
+  --tip-bg: #e6e8eb; --tip-text: #0f1419;
+  --shadow-sm: none;
+  --serie-real: #e6e8eb; --serie-plan: #7c8591; --serie-custo: #e5534b; --serie-extra: #a8b0ba; --serie-meta: #d4703f;
+}
+html.cer { --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --radius: 6px; --radius-sm: 6px; --radius-lg: 8px; }
+html.cer body { font-family: var(--font); font-feature-settings: normal; -webkit-font-smoothing: antialiased; }
+
+/* cabeçalho de tela */
+html.cer .section-title { font-size: 24px; line-height: 30px; }
+html.cer .section-sub { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+
+/* seção: cabeçalho com linha, como .secao-cabecalho da Cerâmica */
+html.cer .card { padding: 16px; }
+html.cer .card > .card-header:first-child { margin: -16px -16px 16px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+html.cer .card-header h3 { font-size: 16px; letter-spacing: -0.01em; }
+html.cer .card > .table-wrap, html.cer .card > div[style*="overflow-x:auto"] { margin-left: -16px; margin-right: -16px; }
+html.cer .card > .card-header:first-child + .table-wrap { margin-top: -16px; border-top: 0; }
+
+/* indicadores compactos */
+html.cer .kpi-card { padding: 12px 16px; min-height: 92px; }
+html.cer .kpi-card:hover { transform: none !important; box-shadow: none !important; border-color: var(--border-2) !important; }
+html.cer .kpi-label { font-weight: 400; }
+html.cer .kpi-value { font-size: 24px; line-height: 30px; letter-spacing: -0.01em; }
+
+/* tabela densa */
+html.cer .data-table { font-size: 14px; }
+html.cer .data-table th { font-weight: 500; }
+html.cer .data-table td { padding: 7px 12px; border-bottom-color: var(--border); }
+html.cer .data-table th:first-child, html.cer .data-table td:first-child { padding-left: 16px; }
+html.cer .data-table th:last-child, html.cer .data-table td:last-child { padding-right: 16px; }
+html.cer .data-table tbody tr:hover { background: var(--brand-soft); }
+
+/* selos em pílula com ponto */
+html.cer .chip { border-radius: 999px; font-weight: 500; }
+html.cer .nav-item { font-weight: 400; }
+html.cer .nav-item.active { font-weight: 500; }
+
+/* tela 3D: sai o emoji dos cartões, fica o número */
+html.cer #section-m3d .m3k-ic { display: none; }
+html.cer #section-m3d .m3k-n { font-size: 24px; font-weight: 600; }
+
+/* textos dentro da área de tabela (que vai de borda a borda) não encostam na borda do cartão */
+html.cer .card > div[style*="overflow-x:auto"] > :not(table):not(.table-wrap):not(div) { padding-left: 16px; padding-right: 16px; }

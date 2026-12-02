@@ -32,6 +32,8 @@
     const idp = v[0] ? v[1] / v[0] : NaN, idc = v[2] ? v[1] / v[2] : NaN;
     return [`IDP = VA ÷ VP = ${br(idp)} ${idp >= 1 ? "(no prazo)" : "(atrasado)"}`, `IDC = VA ÷ CR = ${br(idc)} ${idc >= 1 ? "(dentro do custo)" : "(acima do custo)"}`];
   };
+  // Pareto do Planejamento semanal (cPa): sem yAxisID, o Chart.js jogava as barras no eixo de 0 a 100% e elas quase sumiam
+  C.register({ id: "ivPareto", beforeInit(ch) { const d = ch.canvas && ch.canvas.id === "cPa" && ch.config.data.datasets[0]; if (d && !d.yAxisID) d.yAxisID = "y"; } });
   C.register({
     id: "ivGuia",
     afterDatasetsDraw(chart) {
