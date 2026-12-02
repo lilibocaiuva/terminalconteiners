@@ -140,19 +140,27 @@ class ErroCopiloto extends Error { constructor(msg: string, public status: numbe
 
 // Gemini (REST da Google AI Studio). A chave vai no cabeçalho, não na URL.
 async function perguntarGemini(chave: string, instrucao: string, conteudo: string, jsonSaida = false) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELO_GEMINI)}:generateContent`;
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: instrucao }] },
-      contents: [{ role: "user", parts: [{ text: conteudo }] }],
-      // folga: o raciocínio do modelo também conta nesse limite; no relatório, pede JSON
-      // no relatório (JSON) o raciocínio do Gemini 2.5 é desligado: ele só redige números prontos, e o raciocínio deixava a chamada lenta (30 a 70 s) e cortava o JSON
-      generationConfig: { temperature: 0.2, maxOutputTokens: jsonSaida ? 12000 : 4000, ...(jsonSaida ? { responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } } : {}) },
-    }),
-  });
-  const d = await r.json().catch(() => ({}));
+  // modelo principal e, se ele responder cota (429) ou sobrecarga (500/503), o reserva (mesma regra do modo ferramentas)
+  let r: Response | null = null, modeloUsado = MODELO_GEMINI;
+  // deno-lint-ignore no-explicit-any
+  let d: any = {};
+  for (const m of [MODELO_GEMINI, RESERVA]) {
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: instrucao }] },
+        contents: [{ role: "user", parts: [{ text: conteudo }] }],
+        // folga: o raciocínio do modelo também conta nesse limite; no relatório, pede JSON
+        // no relatório (JSON) o raciocínio do Gemini 2.5 é desligado: ele só redige números prontos, e o raciocínio deixava a chamada lenta (30 a 70 s) e cortava o JSON
+        generationConfig: { temperature: 0.2, maxOutputTokens: jsonSaida ? 12000 : 4000, ...(jsonSaida ? { responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } } : {}) },
+      }),
+    });
+    d = await r.json().catch(() => ({}));
+    modeloUsado = m;
+    if (r.ok || ![429, 500, 503].includes(r.status) || m === RESERVA) break;
+  }
+  if (!r) throw new ErroCopiloto("Erro do Gemini (sem resposta).", 502);
   if (!r.ok) {
     if (r.status === 400 && /API_KEY_INVALID|API key/i.test(JSON.stringify(d?.error || ""))) throw new ErroCopiloto("A chave do Gemini foi recusada.", 502);
     if (r.status === 400) throw new ErroCopiloto(`Pedido recusado pelo Gemini (${d?.error?.status || 400}).`, 502);
@@ -165,7 +173,7 @@ async function perguntarGemini(chave: string, instrucao: string, conteudo: strin
   const cand = d?.candidates?.[0];
   const texto = (cand?.content?.parts || []).map((p: { text?: string }) => p.text || "").join("").trim();
   if (!texto) throw new ErroCopiloto(`O Gemini não devolveu texto (${cand?.finishReason || "sem motivo"}).`, 502);
-  return { texto, modelo: MODELO_GEMINI, completo: cand?.finishReason === "STOP" };
+  return { texto, modelo: modeloUsado, completo: cand?.finishReason === "STOP" };
 }
 
 // Claude (SDK oficial). Fallback do servidor se o modelo recusar por política.
