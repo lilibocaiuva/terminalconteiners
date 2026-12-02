@@ -4,6 +4,13 @@
 
 **Sistema publicado:** https://lumeconsultoria.vercel.app · **Repositório:** https://github.com/lilibocaiuva/terminalconteiners
 
+## 📁 Arquivos do Projeto
+
+Todos os arquivos, documentos e materiais estão disponíveis na pasta do Google Drive:
+
+👉 [Acessar pasta no Google Drive](https://drive.google.com/drive/folders/1Nu_YNaDv_O-lea4BgNU-f8u0mGmBJg1M)
+
+
 > O banco já existe e já está carregado (schema `pcp` do Supabase, 31 tabelas, RLS ligado). **Nunca rode `supabase/schema.sql`:** ele começa com `drop schema if exists pcp cascade` e apaga tudo o que a equipe lançou. Ele fica no repositório só como registro de como o banco foi criado.
 
 Sistema web de acompanhamento de PCP da obra. Ele importa e trata os CSV do dossiê, calcula os indicadores, controla efetivo, suprimentos e equipamentos com alertas, mostra a obra evoluindo em 3D e responde perguntas sobre os números (Copiloto). A primeira versão é da Lígia; layout e tema vêm do VLTManager.
