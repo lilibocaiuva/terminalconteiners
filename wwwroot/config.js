@@ -28,7 +28,8 @@ window.RECURSOS = {
   interativo: true,          // gráficos com dica ao passar o mouse (Curva S com IDP/IDC) e cards que abrem explicação + evolução (js/interativo.js)
   cenariosSimples: true,     // Simulações de prazo para leigos: recomendação, corrida até a entrega e cartões (js/cenarios-simples.js)
   risco: true,               // chance de entregar no prazo (Monte Carlo com 2.000 simulações) em Simulações de prazo (js/risco.js)
-  gantt: true               // tela Cronograma: Gantt interativo planejado × previsto com caminho crítico (js/gantt.js)
+  gantt: true,               // tela Cronograma: Gantt interativo planejado × previsto com caminho crítico (js/gantt.js)
+  quadroRestricoes: true    // quadro de restrições (Last Planner) em Planejamento semanal: arrastar para Resolvidas grava na tabela 22 (js/restricoes-quadro.js)
 };
 (function () {
   let modo = null;
