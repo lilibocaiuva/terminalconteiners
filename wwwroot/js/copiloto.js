@@ -97,7 +97,7 @@
     if (!root.Store || !root.Store.client) { resp.textContent = "O Copiloto precisa do banco na nuvem (Supabase configurado)."; return null; }
     resp.textContent = "Pensando…"; b.disabled = true;
     try {
-      const { data, error } = await root.Store.client.functions.invoke("copiloto", { body: { pergunta: q, resumo: montarResumo(), ...(FERR() && estado ? { modo: "ferramentas", data: estado.D } : {}) } });
+      const { data, error } = await root.Store.client.functions.invoke("copiloto", { body: { pergunta: q, resumo: root.COPILOTO.montarResumo(), ...(FERR() && estado ? { modo: "ferramentas", data: estado.D } : {}) } });
       let r = data;
       if (error) { try { r = await error.context.json(); } catch (e) { r = { erro: error.message }; } }
       if (!r || r.erro) { resp.textContent = (r && r.erro) || "Sem resposta."; return r; }

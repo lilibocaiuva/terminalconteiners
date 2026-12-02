@@ -30,6 +30,7 @@ window.RECURSOS = {
   risco: true,               // chance de entregar no prazo (Monte Carlo com 2.000 simulações) em Simulações de prazo (js/risco.js)
   gantt: true,               // tela Cronograma: Gantt interativo planejado × previsto com caminho crítico (js/gantt.js)
   quadroRestricoes: true,    // quadro de restrições (Last Planner) em Planejamento semanal: arrastar para Resolvidas grava na tabela 22 (js/restricoes-quadro.js)
+  copilotoAcoes: true,      // ações sugeridas para recuperar o prazo, no Copiloto e em Simulações de prazo (js/sugestoes.js)
   visualCeramica: true,     // visual do projeto Cerâmica em todas as telas (js/visual-ceramica.js + lume-ceramica.css); false = visual de 28/11
   relatorioSemanal: true    // relatório da semana em PDF (aviso semanal no Visão geral + botão) (js/relatorio-semanal.js)
 };
