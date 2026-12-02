@@ -21,7 +21,7 @@ Arquivos por integrante nesta pasta:
 
 ### Como eu usei a IA (leitura rápida antes das entradas)
 
-Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defini os limites, revisei cada resultado na tela e no banco e mandei refazer quando não estava bom. As entradas J1 a J48 mostram, uma a uma, o que pedi, o que a IA fez, onde errou e como corrigimos. Este resumo junta o raciocínio.
+Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defini os limites, revisei cada resultado na tela e no banco e mandei refazer quando não estava bom. As entradas J1 a J50 mostram, uma a uma, o que pedi, o que a IA fez, onde errou e como corrigimos. Este resumo junta o raciocínio.
 
 **1. O que eu pensei antes de pedir código**
 - **Estudar antes de programar (J1, J2):** pedi para ler o enunciado, o dossiê e o sistema da Lígia e para conferir a base bruta contra a tratada e contra os números de controle. Só depois veio o código.
@@ -814,3 +814,16 @@ Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defi
   - **Chance de prazo:** a primeira faixa (de 15% menos a 60% mais) era uma premissa genérica. Foi trocada pela variação real das tarefas concluídas desta obra.
   - **Chance de prazo exibida:** o 99,5% aparecia como "100%". Correção: limite em 99% quando não são todas as simulações.
   - **Corrida até a entrega:** a data da última barra saía da tela. Esse visual foi substituído no redesign.
+
+### Entrada J50 — Visual da Cerâmica em todas as telas e Copiloto que sugere ação (02/12/2026, Claude Code)
+- **Pedido do Jorge:** levar o visual do projeto Cerâmica para as outras telas, com prioridade máxima, e terminar o Copiloto que sugere ação.
+- **O que a IA fez:**
+  - **PR #57, chave `visualCeramica`:** `lume-ceramica.css` + `js/visual-ceramica.js`. Os tokens da Cerâmica valem em todas as telas e na entrada, no claro e no escuro. O Cronograma, o quadro de restrições, o relatório da semana e o 3D seguem a mesma paleta.
+  - **Chave `copilotoAcoes`:** `js/sugestoes.js` testa hora extra e segunda equipe em cada tarefa que falta, com o `cenario()` e as premissas do D12. Mostra as três melhores ações e procura a melhor combinação. Aparece em Simulações de prazo e no Copiloto, com conta local, e vai no resumo enviado à IA.
+  - **Resultado em 13/11:** a melhor combinação encontrada entrega em 23/03/2027, custa R$ 195.597 e tem saldo de R$ 1.953.899, com pico de 185 pessoas. O S3 do D12 entrega em 31/03/2027, com saldo de R$ 1.670.650. A busca é heurística, então a tela não a chama de ótima. Ela combina hora extra e segunda equipe na mesma tarefa, o que nenhum cenário do D12 faz: o grupo precisa validar antes de recomendar.
+- **O que a IA errou e como foi corrigido:**
+  - **Sugestão sem sentido de engenharia:** o primeiro teste sugeria segunda equipe na A37 (vistorias e AVCB) e na A38 (partida assistida), e a IA chegou a citar a A38 ao Jorge. As duas têm duração FIXA na tabela 03: mais gente não as encurta. Agora ficam de fora.
+  - **Busca presa:** partindo só do zero, a busca parava em R$ 1,55 mi, pior que o S3. Agora parte também dos cenários prontos.
+  - **Pareto:** as barras de "Motivos de não cumprir" usavam o eixo de 0 a 100% e quase sumiam. Era um erro antigo, corrigido por plugin, sem mexer no `app.js`.
+  - **3D:** a primeira cor clara do terreno estourava para branco; foi escurecida.
+- **Teste:** Visão geral, Avanço, Planejamento, Cronograma, Suprimentos, Simulações, 3D, Boletins, Apontamentos e entrada no tema claro; Visão geral e Planejamento também no escuro; sem erros no console; `node tests/calc.test.js`: "Tudo certo.".

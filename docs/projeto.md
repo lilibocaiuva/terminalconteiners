@@ -156,6 +156,7 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 29/11/2026: J44, entrada por nome de usuário, botão do menu corrigido e nome Lume Consultoria.
 - 29/11/2026: J45, 3D rodada 1 (chave visual3D) e domínio antigo removido (M8 feita).
 - 29/11/2026: J46, 3D rodada 2 (menos texto, mais imagem).
+- 02/12/2026: J50, visual da Cerâmica em todas as telas (chave `visualCeramica`) e ações sugeridas (chave `copilotoAcoes`).
 - 01/12/2026: J49, onda 4 (cenários para leigos no padrão visual da Cerâmica, chance de prazo, Cronograma, quadro de restrições, relatório da semana).
 - 01/12/2026: J48, gráficos e cards interativos (chave `interativo`) e seção "Como eu usei a IA" no diário.
 - 01/12/2026: J47, diário do Jorge em .md no Drive, reserva do Copiloto no modo resumo e retrato do sistema atualizado.
