@@ -21,7 +21,7 @@ Arquivos por integrante nesta pasta:
 
 ### Como eu usei a IA (leitura rápida antes das entradas)
 
-Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defini os limites, revisei cada resultado na tela e no banco e mandei refazer quando não estava bom. As entradas J1 a J50 mostram, uma a uma, o que pedi, o que a IA fez, onde errou e como corrigimos. Este resumo junta o raciocínio.
+Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defini os limites, revisei cada resultado na tela e no banco e mandei refazer quando não estava bom. As entradas J1 a J51 mostram, uma a uma, o que pedi, o que a IA fez, onde errou e como corrigimos. Este resumo junta o raciocínio.
 
 **1. O que eu pensei antes de pedir código**
 - **Estudar antes de programar (J1, J2):** pedi para ler o enunciado, o dossiê e o sistema da Lígia e para conferir a base bruta contra a tratada e contra os números de controle. Só depois veio o código.
@@ -828,3 +828,12 @@ Usei a IA como **executora sob regras minhas**, não como autora. Planejei, defi
   - **3D:** a primeira cor clara do terreno estourava para branco; foi escurecida.
   - **Histograma da chance de prazo:** a linha do contrato caía no meio de uma semana, e parte das simulações dentro do prazo aparecia depois dela (visto no site, já com a semana de campo digitada). As semanas agora são contadas a partir do contrato.
 - **Teste:** Visão geral, Avanço, Planejamento, Cronograma, Suprimentos, Simulações, 3D, Boletins, Apontamentos e entrada no tema claro; Visão geral e Planejamento também no escuro; sem erros no console; `node tests/calc.test.js`: "Tudo certo.".
+
+### Entrada J51 — Curva S legível (02/12/2026, Claude Code)
+- **Pedido do Jorge:** a dica do mouse não pode tampar a Curva S, e a escala deve ser encurtada para a curva aparecer melhor.
+- **O que a IA fez:** os valores da semana (planejado, agregado, custo real, IDP e IDC) foram para uma faixa fixa acima do gráfico. A curva abre até a data de status mais duas semanas, com o eixo em cerca de R$ 16 mi em vez de R$ 45 mi. O botão "Obra inteira" mostra a curva completa.
+- **O que a IA errou e como foi corrigido:**
+  - no tema escuro, o rodapé da dica saía branco sobre fundo claro, na Curva S e no Cronograma (erro da J48, visto pelo Jorge no print): agora segue a cor do texto da dica;
+  - uma regra antiga limitava todo gráfico a 220 px e deixava espaço vazio no cartão: foi anulada;
+  - a legenda cortava "Custo real" quando a fonte chegava depois do desenho: os gráficos se medem de novo quando a fonte carrega.
+- **Teste (local):** claro e escuro, "Até hoje" e "Obra inteira", semana passada e futura, card de indicador; sem erros no console; `node tests/calc.test.js`: "Tudo certo.".
