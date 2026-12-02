@@ -23,11 +23,14 @@
   };
   const acao = c => ACAO[c.id] || c.desc || "Cenário montado pela equipe.";
   let ctx = null, timer = null, graf = null;
+  // premissa do canteiro: sem limite de pessoas (a do D12 e do relatório ao comitê) ou até 185 pessoas; a tela sempre diz qual está em uso
+  let livre = true; try { livre = localStorage.getItem("lume_canteiro") !== "185"; } catch (e) { /* vale a do D12 */ }
+  const LIM = () => (livre ? 9999 : 185);
 
   const lista = () => { try { const c = JSON.parse(localStorage.getItem(LS)); if (Array.isArray(c) && c.length) return c; } catch (e) { /* padrão */ } return root.CENARIOS.PADRAO(); };
   function calcular() {
-    const { M, P, D, R } = ctx, base = R && R.PV ? R.PV : P.previsao(M, D), s0 = P.previsaoNivelada(M, D, { base });
-    return lista().map(c => ({ c, r: P.cenario(M, D, c, { base, s0 }) }));
+    const { M, P, D, R } = ctx, base = R && R.PV ? R.PV : P.previsao(M, D), s0 = P.previsaoNivelada(M, D, { base, limite: LIM() });
+    return lista().map(c => ({ c, r: P.cenario(M, D, c, { base, s0, limite: LIM() }) }));
   }
   const selo = r => r.atrasoContrato > 0 ? `<span class="lc-selo critico">+${r.atrasoContrato} du</span>` : r.atrasoContrato < 0 ? `<span class="lc-selo ok">${-r.atrasoContrato} du antes</span>` : `<span class="lc-selo ok">no prazo</span>`;
   const kpi = (rot, val, det, st) => `<div class="lc-kpi"><div class="lc-kpi-rot">${rot}</div><div class="lc-kpi-val${st ? " " + st : ""}">${val}</div><div class="lc-kpi-det">${det || ""}</div></div>`;
@@ -40,7 +43,8 @@
     const retorno = m.custoAdicional > 0 ? (m.multaEvitada + m.ganhoOperacional + m.admLocal) / m.custoAdicional : NaN;
     alvo.innerHTML = `
       <p class="lc-resposta${z.atrasoContrato > 0 ? " critico" : ""}">Seguindo como está, a obra termina em <strong>${dbr(z.dataFim)}</strong>${z.atrasoContrato > 0 ? `, <strong>${z.atrasoContrato} dias úteis além do contrato</strong>, com multa de ${rs(z.multa)}` : ", dentro do contrato"}.
-        A melhor opção entre os ${res.length} cenários é <b>${esc(melhor.c.nome)}</b>: entrega em ${dbr(m.dataFim)}, custo de ${mi(m.custoAdicional)} e saldo de ${mi(m.saldo)} para a empresa.</p>
+        A melhor opção entre os ${res.length} cenários é <b>${esc(melhor.c.nome)}</b>: entrega em ${dbr(m.dataFim)}, custo de ${mi(m.custoAdicional)} e saldo de ${mi(m.saldo)} para a empresa.${m.nivelada.picoEfetivo > 185 ? ` Exige até ${m.nivelada.picoEfetivo} pessoas no canteiro, acima do limite de 185.` : ""}</p>
+      <div class="lc-prem"><span>Canteiro:</span><div class="seg" role="group" aria-label="Premissa do canteiro"><button class="btn btn-xs${livre ? " on" : ""}" type="button" data-lim="livre">Sem limite de pessoas (D12)</button><button class="btn btn-xs${livre ? "" : " on"}" type="button" data-lim="185">Até 185 pessoas</button></div></div>
       <div class="lc-kpis">
         ${kpi("Término seguindo como está", dbr(z.dataFim), z.atrasoContrato > 0 ? `+${z.atrasoContrato} du · multa ${mi(z.multa)}` : "dentro do contrato", z.atrasoContrato > 0 ? "critico" : "ok")}
         ${kpi("Prazo do contrato", dbr(contrato), "data contratual de entrega")}
@@ -50,15 +54,16 @@
         ${kpi("Saldo para a empresa", mi(m.saldo), isFinite(retorno) ? `retorno de ${retorno.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} × o custo` : "", m.saldo >= 0 ? "ok" : "critico")}
       </div>
       <div id="cenVagaRisco"></div>
-      <section class="lc-secao"><div class="lc-secao-cab"><h2>Comparação</h2><span class="lc-desc">Término pela previsão nivelada a 185 pessoas; custo e benefícios com as premissas do D12, na data ${dbr(ctx.D)}.</span></div>
-        <div class="lc-rolagem"><table class="lc-tabela"><thead><tr><th>Cenário</th><th>O que se faz</th><th>Término</th><th>Contra o contrato</th><th class="num">Multa</th><th class="num">Custo adicional</th><th class="num">Saldo</th></tr></thead><tbody>
+      <section class="lc-secao"><div class="lc-secao-cab"><h2>Comparação</h2><span class="lc-desc">${livre ? "Término sem limite de pessoas no canteiro (premissa do D12)" : "Término com o canteiro limitado a 185 pessoas"}; custo e benefícios com as premissas do D12, na data ${dbr(ctx.D)}.</span></div>
+        <div class="lc-rolagem"><table class="lc-tabela"><thead><tr><th>Cenário</th><th>O que se faz</th><th>Término</th><th>Contra o contrato</th><th class="num">Pico de pessoas</th><th class="num">Multa</th><th class="num">Custo adicional</th><th class="num">Saldo</th></tr></thead><tbody>
         ${res.slice().sort((a, b) => b.r.saldo - a.r.saldo).map(({ c, r }) => `<tr class="${c.id === melhor.c.id ? "sel" : ""}"><td><b>${esc(c.nome)}</b>${c.id === melhor.c.id ? ' <span class="lc-selo ok">recomendado</span>' : ""}</td><td class="quebra">${esc(acao(c))}</td>
-          <td class="num">${dbr(r.dataFim)}</td><td>${selo(r)}</td><td class="num">${rs(r.multa)}</td><td class="num">${rs(r.custoAdicional)}</td><td class="num"><strong class="${r.saldo > 0 ? "ok" : r.saldo < 0 ? "critico" : ""}">${rs(r.saldo)}</strong></td></tr>`).join("")}
+          <td class="num">${dbr(r.dataFim)}</td><td>${selo(r)}</td><td class="num">${r.nivelada.picoEfetivo}</td><td class="num">${rs(r.multa)}</td><td class="num">${rs(r.custoAdicional)}</td><td class="num"><strong class="${r.saldo > 0 ? "ok" : r.saldo < 0 ? "critico" : ""}">${rs(r.saldo)}</strong></td></tr>`).join("")}
         </tbody></table></div>
         <p class="lc-nota">Saldo = multa evitada + dias de operação ganhos + administração local economizada − custo adicional, sempre contra "seguir como está".</p></section>
       <section class="lc-secao"><div class="lc-secao-cab"><h2>Término de cada cenário</h2><span class="lc-desc">Da data de status até a entrega; a linha tracejada é o prazo do contrato.</span></div>
         <div class="lc-corpo"><div style="height:${res.length * 34 + 50}px"><canvas id="lcTermino"></canvas></div></div></section>
       <div id="cenVagaSugestoes"></div>`;
+    alvo.querySelectorAll("[data-lim]").forEach(b => (b.onclick = () => { livre = b.dataset.lim === "livre"; try { localStorage.setItem("lume_canteiro", livre ? "livre" : "185"); } catch (e) { /* só nesta aba */ } montar(); }));
     desenharTermino(res, melhor, contrato);
     alvo.dispatchEvent(new CustomEvent("cenarios:pronto", { bubbles: true, detail: { ctx, res, melhor } }));
   }
@@ -84,7 +89,7 @@
     const box = $("#cenBox"); if (!box) return;
     const sec = $("#section-cenarios"); sec.classList.add("lc");
     const simples = document.createElement("div"); simples.id = "cenSimples";
-    const det = document.createElement("details"); det.id = "cenDetalhes"; det.className = "lc-secao"; det.innerHTML = '<summary class="lc-secao-cab"><h2>Detalhes técnicos e montagem de cenários</h2><span class="lc-ver">Ver detalhes</span></summary>';
+    const det = document.createElement("details"); det.id = "cenDetalhes"; det.className = "lc-secao"; det.innerHTML = '<summary class="lc-secao-cab"><h2>Detalhes técnicos e montagem de cenários (canteiro até 185 pessoas)</h2><span class="lc-ver">Ver detalhes</span></summary>';
     const corpo = document.createElement("div"); corpo.className = "lc-corpo"; det.appendChild(corpo);
     box.parentNode.insertBefore(simples, box); box.parentNode.insertBefore(det, box); corpo.appendChild(box);
     det.addEventListener("toggle", () => { det.querySelector(".lc-ver").textContent = det.open ? "Esconder" : "Ver detalhes"; });
@@ -101,6 +106,7 @@
       #section-cenarios.lc .section-title{font-family:inherit;font-size:24px;font-weight:600;letter-spacing:-.01em}
       #cenSimples{display:flex;flex-direction:column;gap:24px;margin-bottom:24px}
       .lc-resposta{margin:0;font-size:16px;line-height:1.5;color:var(--lc-txt);max-width:1100px}.lc-resposta strong{font-weight:600}.lc-resposta.critico strong{color:var(--lc-crit)}
+      .lc-prem{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--lc-txt2);margin-top:-12px}
       .lc-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
       .lc-kpi{background:var(--lc-sup);border:1px solid var(--lc-borda);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
       .lc-kpi-rot{font-size:12px;color:var(--lc-txt2)}.lc-kpi-val{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

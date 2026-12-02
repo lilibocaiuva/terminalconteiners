@@ -64,7 +64,7 @@
 
   function naTela() { // seção em Simulações de prazo
     const v = document.getElementById("cenVagaSugestoes"), d = v && dados(); if (!d) return;
-    v.innerHTML = `<section class="lc-secao"><div class="lc-secao-cab"><h2>Ações sugeridas</h2><span class="lc-desc">O efeito de cada ação sozinha; os dias não se somam.</span></div>${corpo(d)}<p class="lc-nota">Fonte: ${esc(FONTE)}. Tarefas de duração fixa (vistorias, licenças, partida assistida) ficam de fora: mais gente não as encurta.</p></section>`;
+    v.innerHTML = `<section class="lc-secao"><div class="lc-secao-cab"><h2>Ações sugeridas (canteiro até 185 pessoas)</h2><span class="lc-desc">O efeito de cada ação sozinha; os dias não se somam.</span></div>${corpo(d)}<p class="lc-nota">Fonte: ${esc(FONTE)}. Tarefas de duração fixa (vistorias, licenças, partida assistida) ficam de fora: mais gente não as encurta.</p></section>`;
     ligar(v);
   }
   function noCopiloto() { // botão e resposta local no painel do Copiloto (funciona mesmo sem cota de IA)
