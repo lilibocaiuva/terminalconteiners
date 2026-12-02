@@ -692,3 +692,14 @@ Arquivos por integrante nesta pasta:
   - **Anéis:** na primeira versão, o miolo era escuro, e todo anel com 0% parecia igual. Correção: o miolo leva a cor da situação.
   - **Layout dos anéis:** o `display:block` posto pelo laço de etiquetas desmontava o anel. Correção: o conteúdo foi para um bloco interno.
 - **Teste (local, 1536 × 860):** as vistas Geral e Galpão estão limpas, sem erros no console; `node tests/calc.test.js`: "Tudo certo.".
+
+### Entrada J47 — Diário em .md no Drive e reserva do Copiloto (01/12/2026, Claude Code)
+- **Pedido do Jorge:** retomar o projeto pelas correções pendentes. O grupo avisou que o diário de prompts precisa ser em Markdown: o do Jorge estava no Drive como Google Docs, e os outros (Caíque, Lívia) são `.md`.
+- **O que a IA fez:**
+  - Gerou `diario_de_prompts_G4_Jorge.md` no mesmo modelo do diário do Caíque: cabeçalho com disciplina, grupo, período e escopo; as entradas J1 a J47; e a tabela de conferências obrigatórias, com caminho crítico, valor agregado de 16/10, OEE do PT03 e controles de 06/11.
+  - Enviou o arquivo para a pasta do grupo no Drive como arquivo de texto Markdown, sem converter para Google Docs. Antes de subir, conferiu que o texto não tem nenhuma chave de API (só os prefixos citados nas entradas J21 e J25).
+  - O Google Docs antigo (que parou na J11) não foi apagado: a decisão fica com o Jorge.
+  - **Copiloto:** a pendência anotada na onda 3 era que, no modo resumo (o usado quando as ferramentas estão desligadas, e também no relatório), não havia modelo reserva. Com cota esgotada (429) ou sobrecarga (500/503), o Copiloto falhava. Agora esse modo também tenta o `gemini-2.5-flash-lite`, como o modo ferramentas já fazia. A função foi publicada como versão 14 no Supabase.
+  - O retrato do sistema no projeto.md estava desatualizado: ainda dizia "pcp-vlt também funciona", "0 linhas lançadas" e o 3D antigo. Foi corrigido.
+- **Teste:** uma pergunta à função publicada voltou "Avanço físico real: 20%; previsto: 36%", com fonte, pelo `gemini-2.5-flash`. Não deu para forçar um 429 para ver o reserva entrar; a regra é a mesma do modo ferramentas, que já foi testada na J40.
+- **Banco em 01/12:** só 5 linhas lançadas pela tela (Lígia). A semana de campo B1 a B10 continua por digitar, e o controle de 13/11 ainda não confere.

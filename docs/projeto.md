@@ -13,20 +13,20 @@
 
 | Item | Situação |
 |---|---|
-| Site publicado | ✅ No ar na Vercel (conta do Jorge). Abre direto, sem login. O endereço antigo `pcp-vlt.vercel.app` também funciona. |
+| Site publicado | ✅ No ar em lumeconsultoria.vercel.app (Vercel, conta do Jorge). Entrada pelo primeiro nome (J44). O endereço antigo `pcp-vlt.vercel.app` foi removido (J45). |
 | Banco | ✅ Supabase do LifeOS, schema `pcp` (31 tabelas), separado de `public` (LifeOS) e `ceramica`. |
 | Base carregada | ✅ 30 tabelas, 4.706 linhas, todas `origem = IMPORTACAO`. |
 | Controles de 06/11 | ✅ Conferem por SQL e na tela: 459 linhas · 38.667,4 HH · R$ 9.107.934,43 · 112 pedidos. |
 | Controles de 13/11 | ⏳ Ainda DIFERE (38.667,4 × 42.194,4 HH; R$ 9,11 mi × R$ 10,06 mi) até a semana de campo ser lançada. |
-| Semana de campo (B1 a B10) | ⏳ Nada lançado pela tela até agora (0 linhas com `origem = TELA`). |
+| Semana de campo (B1 a B10) | ⏳ Em 01/12, só 5 linhas lançadas pela tela (3 de mão de obra e 2 de produção, da Lígia). |
 | Caderno (M1, M3, M4) | ✅ M1 com caminho crítico A23 → A26 → A35 → A36 (117 du), M3 com OEE de 30,8% e M4 por fase em 16/10. |
-| 3D (R12) | ✅ Modelo 3D unificado (Lígia + J17 + ideias do Felipe Motta): frase-resumo, semáforo de cores, painel de barras por área, etiquetas, máquinas do dia, crítica atrasada, "Hoje" e "Ver a obra crescer" (J26). |
+| 3D (R12) | ✅ Versão visual (chave `visual3D`, J45 e J46): vistas com voo, contêineres, anéis de progresso, cartões e Tour. `?3d=0` volta ao 3D anterior. |
 | Cenários | ✅ S0, S1, S2, S3 e Lívia editáveis; S1, S3 e Lívia batem com o D12; S2 só sem o limite do canteiro (J29). |
 | Testes | ✅ `node tests/calc.test.js` → "Tudo certo." |
 | Tempo real | ✅ Lançamento de um integrante aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime). |
 | Repositório | ✅ PRs #1 a #17 mesclados na `main` (25/11: nome de quem lança, tempo real, Semana de campo, Copiloto, 3D, docs). |
 | Teste R1 a R12 | ✅ 12 de 12 conferem no site publicado (J20). Ressalva no R1: sem login, o banco recusa importação. |
-| Copiloto | ✅ Gemini (gemini-2.5-flash) desde 25/11; as 5 perguntas de teste conferem com o sistema (J25). |
+| Copiloto | ✅ Gemini (gemini-2.5-flash, reserva gemini-2.5-flash-lite nos dois modos desde a J47); as 5 perguntas de teste conferem (J25). |
 
 ## 2. Decisões tomadas (e por quê)
 
@@ -156,3 +156,4 @@ Mudança em `wwwroot/` → PR e merge na `main` → no terminal onde a Vercel es
 - 29/11/2026: J44, entrada por nome de usuário, botão do menu corrigido e nome Lume Consultoria.
 - 29/11/2026: J45, 3D rodada 1 (chave visual3D) e domínio antigo removido (M8 feita).
 - 29/11/2026: J46, 3D rodada 2 (menos texto, mais imagem).
+- 01/12/2026: J47, diário do Jorge em .md no Drive, reserva do Copiloto no modo resumo e retrato do sistema atualizado.
