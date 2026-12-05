@@ -5,6 +5,8 @@
 //     chave sk-ant-... em ANTHROPIC_API_KEY                                          → Claude (claude-sonnet-5-5)
 // - As chaves ficam nos secrets do projeto (nunca no repositório nem no site).
 // - Limite: 10 perguntas por minuto (por IP e no total desta instância da função).
+// - Modo público (05/12/2026): no máximo 5 perguntas por dia por IP e 100 por dia no total, contadas em pcp.copiloto_uso
+//   (supabase/migrations/20261205_modo_publico.sql). Guarda só o hash do IP (SHA-256 com sal), nunca o IP. Respostas curtas (até 600 tokens).
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import "./ferramentas.js"; // define globalThis.FERRAMENTAS (onda 3, item 4)
@@ -44,6 +46,38 @@ const json = (corpo: unknown, status = 200) =>
 const JANELA_MS = 60_000, LIMITE = 10;
 const porIp = new Map<string, number[]>();
 let geral: number[] = [];
+// ---------- Modo público: cota diária (5 por IP, 100 no total) ----------
+const LIMITE_IP_DIA = 5, LIMITE_GERAL_DIA = 100, MAX_TOKENS = 600;
+const hojeBrasilia = () => new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
+async function hashIp(ip: string) {
+  const sal = Deno.env.get("COPILOTO_SAL") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "lume";
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sal + "|" + ip));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+// reserva na memória da instância, usada só se a tabela/função do banco ainda não existir (migração não aplicada)
+const usoMemoria = { dia: "", geral: 0, porIp: new Map<string, number>() };
+function cotaNaMemoria(h: string) {
+  const d = hojeBrasilia(); if (usoMemoria.dia !== d) { usoMemoria.dia = d; usoMemoria.geral = 0; usoMemoria.porIp.clear(); }
+  const n = usoMemoria.porIp.get(h) ?? 0;
+  if (n >= LIMITE_IP_DIA) return { ok: false, motivo: "ip" };
+  if (usoMemoria.geral >= LIMITE_GERAL_DIA) return { ok: false, motivo: "geral" };
+  usoMemoria.porIp.set(h, n + 1); usoMemoria.geral++; return { ok: true, motivo: null };
+}
+async function consumirCota(ip: string): Promise<{ ok: boolean; motivo: string | null }> {
+  const h = await hashIp(ip);
+  try {
+    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { db: { schema: "pcp" }, auth: { persistSession: false } });
+    const { data, error } = await sb.rpc("copiloto_consumir", { p_ip_hash: h, p_limite_ip: LIMITE_IP_DIA, p_limite_geral: LIMITE_GERAL_DIA });
+    if (error) throw error;
+    // deno-lint-ignore no-explicit-any
+    const r = (Array.isArray(data) ? data[0] : data) as any;
+    return { ok: !!r?.ok, motivo: r?.motivo ?? null };
+  } catch (e) {
+    console.warn("cota no banco indisponível, usando a da memória:", e instanceof Error ? e.message : JSON.stringify(e));
+    return cotaNaMemoria(h);
+  }
+}
+
 function permitido(ip: string): boolean {
   const agora = Date.now();
   geral = geral.filter((t) => agora - t < JANELA_MS);
@@ -109,7 +143,7 @@ async function perguntarComFerramentas(chave: string, pergunta: string, resumo: 
       r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: INSTRUCAO_FERRAMENTAS }] }, contents, tools: [{ functionDeclarations: F.DECLARACOES }],
-          generationConfig: { temperature: 0.2, maxOutputTokens: 4000, thinkingConfig: { thinkingBudget: 512 } } }),
+          generationConfig: { temperature: 0.2, maxOutputTokens: MAX_TOKENS, thinkingConfig: { thinkingBudget: 0 } } }),
       });
       d = await r.json().catch(() => ({}));
       if (r.ok || ![429, 500, 503].includes(r.status) || m === RESERVA) { modelo = m; break; }
@@ -153,7 +187,7 @@ async function perguntarGemini(chave: string, instrucao: string, conteudo: strin
         contents: [{ role: "user", parts: [{ text: conteudo }] }],
         // folga: o raciocínio do modelo também conta nesse limite; no relatório, pede JSON
         // no relatório (JSON) o raciocínio do Gemini 2.5 é desligado: ele só redige números prontos, e o raciocínio deixava a chamada lenta (30 a 70 s) e cortava o JSON
-        generationConfig: { temperature: 0.2, maxOutputTokens: jsonSaida ? 12000 : 4000, ...(jsonSaida ? { responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } } : {}) },
+        generationConfig: { temperature: 0.2, maxOutputTokens: jsonSaida ? 12000 : MAX_TOKENS, thinkingConfig: { thinkingBudget: 0 }, ...(jsonSaida ? { responseMimeType: "application/json" } : {}) },
       }),
     });
     d = await r.json().catch(() => ({}));
@@ -182,7 +216,7 @@ async function perguntarClaude(chave: string, instrucao: string, conteudo: strin
   try {
     const resp = await client.beta.messages.create({
       model: MODELO_CLAUDE,
-      max_tokens: jsonSaida ? 8000 : 2000,
+      max_tokens: jsonSaida ? 8000 : MAX_TOKENS,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       output_config: { effort: "low" },
@@ -226,6 +260,9 @@ Deno.serve(async (req) => {
   if (!pergunta || !resumo) return json({ erro: "Envie a pergunta e o resumo." }, 400);
   if (pergunta.length > 500) return json({ erro: "Pergunta longa demais (máximo de 500 caracteres)." }, 400);
   if (resumo.length > 60_000) return json({ erro: "Resumo grande demais." }, 400);
+  // cota diária: conta antes de chamar a IA (pergunta válida conta mesmo se a IA falhar)
+  const cota = await consumirCota(ip);
+  if (!cota.ok) return json({ erro: "Limite diário do copiloto atingido. Veja as perguntas de exemplo abaixo.", codigo: "limite_diario", motivo: cota.motivo }, 429);
 
   try {
     const perguntar = (instrucao: string, conteudo: string, js = false) =>
