@@ -10,7 +10,10 @@ window.CFG = {
     "2026-11-13": { hh: 42194.4, custo: 10055668.57 }
   },
   // Parâmetros da regra de data-limite de pedido (D12): margem de segurança em dias úteis
-  MARGEM_DU: 5, MARGEM_F03_DU: 10, ALERTA_DU: 10
+  MARGEM_DU: 5, MARGEM_F03_DU: 10, ALERTA_DU: 10,
+  // Modo demonstração para visitantes públicos (05/12/2026, js/demo.js): true = os lançamentos ficam só na aba do navegador e nada é gravado no banco.
+  // false = volta a gravar no banco (exige também desfazer o item 1 de supabase/migrations/20261205_modo_publico.sql).
+  MODO_DEMO: true
 };
 
 // Onda 3 (26/11/2026): cada recurso novo tem uma chave. false = o recurso some da tela e o sistema volta a ser o das ondas 1 e 2.

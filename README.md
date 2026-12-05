@@ -2,7 +2,40 @@
 
 [![Testes](https://github.com/lilibocaiuva/terminalconteiners/actions/workflows/testes.yml/badge.svg)](https://github.com/lilibocaiuva/terminalconteiners/actions/workflows/testes.yml)
 
-**Sistema publicado:** https://lumeconsultoria.vercel.app · **Repositório:** https://github.com/lilibocaiuva/terminalconteiners
+**👉 Abra o sistema: https://lumeconsultoria.vercel.app** (entre com "Entrar só para consultar")
+
+Sistema web de planejamento e controle (PCP) da obra do Terminal Baía Norte, feito pela **Lume Consultoria** (Grupo 4).
+Ele lê os apontamentos do canteiro e mostra prazo, custo, PPC, produtividade, compras e equipamentos, com alertas e a obra em 3D.
+Um Copiloto de IA responde perguntas sobre esses números, sempre citando de onde veio cada um.
+
+| Curva S (valor agregado) | Obra em 3D |
+|---|---|
+| ![Visão geral com a Curva S](docs/img/curva-s.jpg) | ![Obra em 3D com o semáforo de cores](docs/img/obra-3d.jpg) |
+| **Copiloto** | **Lançamentos (apontamentos do canteiro)** |
+| ![Copiloto respondendo o término previsto](docs/img/copiloto.jpg) | ![Tela de apontamentos](docs/img/lancamentos.jpg) |
+
+## Modo público (para visitantes)
+- **Modo demonstração ligado:** as telas de lançamento funcionam, mas o que o visitante lança fica só na aba do navegador e some ao fechar. Nada vai para o banco. Uma faixa no canto avisa: "Modo demonstração: os lançamentos não são salvos." Chave `MODO_DEMO` em `wwwroot/config.js` (`js/demo.js`).
+- **Dados reais, só leitura:** gráficos, 3D e Auditoria leem o banco de verdade.
+- **Copiloto com trava:** até 5 perguntas novas por dia por pessoa e 100 por dia no total; perguntas de até 500 caracteres e respostas curtas. As perguntas de exemplo têm resposta salva (geradas com os dados reais de 13/11/2026) e funcionam sem a IA, mesmo depois do limite.
+- **Banco:** `supabase/migrations/20261205_modo_publico.sql` tira do visitante sem login o direito de gravar (fica só a leitura) e cria o contador do Copiloto (`pcp.copiloto_uso`, guarda só o hash do IP).
+
+## Equipe (Grupo 4 · ENG037 Planejamento e Controle da Produção · UFBA · prof. Lucas Magalhães)
+- Caíque S. Barreto
+- Daniele S. C. de Andrade
+- Jorge L. S. Santos Jr.
+- Ligia V. Bocaiuva (primeira versão do sistema)
+- Livia S. de Carvalho
+- Luma B. F. da Silva
+
+Layout e tema vêm do VLTManager.
+
+## Stack
+- **Site sem build:** HTML, CSS e JavaScript puro em `wwwroot/`, publicado na **Vercel**. O único passo de build é `scripts/gerar-env.js`, que grava a URL e a chave pública (`anon`) do Supabase em `wwwroot/env.js` na hora da publicação.
+- **Gráficos:** Chart.js 4. **3D:** Three.js r128. **Banco:** supabase-js 2 (todos por CDN).
+- **Banco na nuvem:** Supabase (PostgreSQL), schema `pcp`, uma tabela por CSV do dossiê, RLS ligado, auditoria por gatilho e tempo real.
+- **IA:** Edge Functions do Supabase (Deno): `copiloto` (perguntas), `ler-boletim` (boletim por foto) e `boletim-diario`. Usam o **Gemini** (`gemini-2.5-flash`); a chave fica só nos secrets do Supabase, nunca no site nem no Git.
+- **Testes:** `node tests/calc.test.js`, rodando no GitHub Actions a cada PR.
 
 ## 📁 Arquivos do Projeto
 
@@ -10,22 +43,16 @@ Todos os arquivos, documentos e materiais estão disponíveis na pasta do Google
 
 👉 [Acessar pasta no Google Drive](https://drive.google.com/drive/folders/1Nu_YNaDv_O-lea4BgNU-f8u0mGmBJg1M)
 
-
 > O banco já existe e já está carregado (schema `pcp` do Supabase, 31 tabelas, RLS ligado). **Nunca rode `supabase/schema.sql`:** ele começa com `drop schema if exists pcp cascade` e apaga tudo o que a equipe lançou. Ele fica no repositório só como registro de como o banco foi criado.
 
-Sistema web de acompanhamento de PCP da obra. Ele importa e trata os CSV do dossiê, calcula os indicadores, controla efetivo, suprimentos e equipamentos com alertas, mostra a obra evoluindo em 3D e responde perguntas sobre os números (Copiloto). A primeira versão é da Lígia; layout e tema vêm do VLTManager.
-
-- **Sem build:** tudo em `wwwroot/` (HTML, CSS e JS puro). Gráficos com Chart.js, 3D com Three.js r128 e banco com supabase-js, carregados por CDN. O único passo de build é `scripts/gerar-env.js`, que grava as chaves em `wwwroot/env.js` na hora da publicação.
+## Como funciona por dentro
 - **Banco:** schema `pcp` dentro do projeto Supabase do Jorge. O mesmo projeto guarda `public` (LifeOS) e `ceramica` (ENGN62), e nada se mistura. É uma tabela por CSV (`15_rdo_mao_de_obra` → `pcp.rdo_mao_de_obra`), com as colunas do dicionário e mais quatro colunas de controle:
   - `origem`: IMPORTACAO ou TELA;
   - `lancado_por` e `lancado_em`;
   - `hash`: impede lançar a mesma linha duas vezes.
-- **Acesso livre, sem login:** qualquer pessoa abre o site e vê tudo. Para lançar, escolha **Seu nome** no topo da tela Lançamentos (Caíque, Daniele, Jorge, Lígia, Lívia ou Luma); o nome vai para `lancado_por`. O banco, sem login:
-  - só aceita linhas `origem = 'TELA'` com um desses nomes;
-  - só deixa apagar linhas lançadas pela tela; a base importada fica protegida.
-  - Quem tem usuário no Supabase ainda pode entrar por `login.html`.
+- **Lançar de verdade (equipe):** com `MODO_DEMO: false`, escolha **Seu nome** no topo da tela Lançamentos (Caíque, Daniele, Jorge, Lígia, Lívia ou Luma); o nome vai para `lancado_por`. Depois da migração do modo público, gravar exige login (`login.html`) ou desfazer o item 1 da migração.
 - **Tempo real:** o que um integrante lança aparece na hora para os outros, com o aviso "Novo lançamento de <nome>" (Supabase Realtime).
-- **Modo demonstração:** sem as chaves do Supabase, o site lê `dados/*.csv` e guarda os lançamentos só no navegador.
+- **Sem as chaves do Supabase:** o site lê `dados/*.csv` e guarda os lançamentos só no navegador.
 
 ## Requisitos do enunciado (R1 a R12) → onde estão no sistema
 | Req. | Onde |
@@ -73,7 +100,7 @@ Para o boletim surpresa: use o RDO do dia, que já traz a equipe prevista; ajust
 - **Como funciona:** o botão **Copiloto** abre um painel lateral. O site monta um resumo dos cálculos (`calc.js`) na data escolhida no topo, em blocos `[tabela; filtro]`: término, valor agregado geral e por fase, PPC por semana, fornecedores, OEE, RUP, efetivo e equipamentos. Esse resumo e a pergunta vão para a Edge Function `copiloto` do Supabase (`supabase/functions/copiloto/index.ts`).
 - **O que a função faz:** chama a API do **Gemini** (modelo `gemini-2.5-flash`, que pode ser trocado pelo secret `GEMINI_MODEL`) com uma instrução fixa: responder só com o resumo e terminar com `Fonte: tabela, filtro`. O grupo escolheu o Gemini por custo; o código ainda aceita uma chave da Anthropic (`sk-ant-...`), e aí usa o Claude.
 - **Chave:** fica no secret `GEMINI_API_KEY` do Supabase (Edge Functions > Secrets); a função também lê `ANTHROPIC_API_KEY`. Nunca vai para o repositório nem para o site.
-- **Limite:** 10 perguntas por minuto.
+- **Limite:** 10 perguntas por minuto e, no modo público, 5 perguntas novas por dia por pessoa (hash do IP) e 100 por dia no total, contadas em `pcp.copiloto_uso`. Respostas de até 600 tokens. As perguntas de exemplo respondem com texto salvo, sem chamar a IA (`js/copiloto-exemplos.js`).
 
 ## Publicar uma nova versão
 1. Mudança numa branch → PR → `node tests/calc.test.js` tem de dar "Tudo certo." → merge na `main`.
