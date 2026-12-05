@@ -52,7 +52,7 @@
       document.body.appendChild(el);
     }
     const n = root.DEMO.linhas;
-    el.innerHTML = "Modo demonstração: os lançamentos não são salvos." + (n ? ` <span style="opacity:.75">(${n} nesta visita · <a href="#" id="demoLimpar" style="color:inherit">limpar</a>)</span>` : "");
+    el.innerHTML = "<span class=\"df-l\">Modo demonstração: os lançamentos não são salvos.</span><span class=\"df-c\" style=\"display:none\">Demonstração: nada é salvo</span>" + (n ? ` <span style="opacity:.75">(${n} nesta visita · <a href="#" id="demoLimpar" style="color:inherit">limpar</a>)</span>` : "");
     const a = document.getElementById("demoLimpar"); if (a) a.onclick = e => { e.preventDefault(); root.DEMO.limpar(); };
   }
   function semGravarNoServidor() { // sino: "Gerar agora" chama a função que grava o boletim no banco
