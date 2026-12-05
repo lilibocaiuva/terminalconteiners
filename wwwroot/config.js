@@ -35,7 +35,8 @@ window.RECURSOS = {
   quadroRestricoes: true,    // quadro de restrições (Last Planner) em Planejamento semanal: arrastar para Resolvidas grava na tabela 22 (js/restricoes-quadro.js)
   copilotoAcoes: true,      // ações sugeridas para recuperar o prazo, no Copiloto e em Simulações de prazo (js/sugestoes.js)
   visualCeramica: true,     // visual do projeto Cerâmica em todas as telas (js/visual-ceramica.js + lume-ceramica.css); false = visual de 28/11
-  relatorioSemanal: true    // relatório da semana em PDF (aviso semanal no Visão geral + botão) (js/relatorio-semanal.js)
+  relatorioSemanal: true,   // relatório da semana em PDF (aviso semanal no Visão geral + botão) (js/relatorio-semanal.js)
+  celular: true             // ajustes para celular e aviso "feito para computador" (js/celular.js + lume-celular.css); no computador nada muda
 };
 (function () {
   let modo = null;
